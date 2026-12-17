@@ -56,21 +56,12 @@
       line-height: 1.5;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
     .container {
       width: 100%;
-      max-width: 1312px;
+      max-width: 1440px;
       margin: 0 auto;
       padding-left: 20px;
       padding-right: 20px;
@@ -80,7 +71,6 @@
       .container {
         padding-left: 64px;
         padding-right: 64px;
-        max-width: 1440px;
       }
     }
 
@@ -94,8 +84,8 @@
     .wordmark {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(54px, 17vw, 210px);
-      line-height: 0.92;
+      font-size: clamp(54px, 16.5vw, 232px);
+      line-height: 0.9;
       letter-spacing: -0.045em;
       color: var(--ink);
       user-select: none;
@@ -104,7 +94,7 @@
     .hero-rule {
       height: 1px;
       background: var(--blue);
-      margin-top: 14px;
+      margin-top: 16px;
       margin-bottom: 14px;
     }
 
@@ -113,14 +103,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      position: relative;
     }
 
     .tagline {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      gap: 10px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted);
     }
@@ -140,9 +129,7 @@
       color: var(--ink);
     }
 
-    .nav-links a:hover {
-      color: var(--blue);
-    }
+    .nav-links a:hover { color: var(--blue); }
 
     .menu-toggle {
       display: flex;
@@ -167,9 +154,7 @@
       margin-top: 10px;
     }
 
-    .mobile-drawer.open {
-      display: flex;
-    }
+    .mobile-drawer.open { display: flex; }
 
     .mobile-drawer a {
       font-family: var(--font-mono);
@@ -189,7 +174,7 @@
     .hero-copy h1 {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: clamp(32px, 4.2vw, 46px);
+      font-size: clamp(32px, 4vw, 46px);
       line-height: 1.12;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -197,7 +182,7 @@
 
     .hero-copy p {
       margin-top: 16px;
-      font-size: clamp(15px, 1.5vw, 17px);
+      font-size: clamp(15px, 1.4vw, 17px);
       line-height: 1.55;
       color: var(--muted);
       max-width: 480px;
@@ -208,7 +193,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
     .btn-primary {
@@ -258,26 +243,19 @@
 
     .hero-visual img {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       height: auto;
       display: block;
     }
 
     @media (min-width: 1024px) {
-      .hero-section {
-        padding-top: 20px;
-        padding-bottom: 56px;
-      }
-      .nav-links {
-        display: flex;
-      }
-      .menu-toggle, .mobile-drawer {
-        display: none !important;
-      }
+      .hero-section { padding-top: 22px; padding-bottom: 56px; }
+      .nav-links { display: flex; }
+      .menu-toggle, .mobile-drawer { display: none !important; }
       .hero-grid {
-        grid-template-columns: 1fr 1.25fr;
-        gap: 40px;
-        margin-top: 48px;
+        grid-template-columns: 0.92fr 1.25fr;
+        gap: 32px;
+        margin-top: 44px;
       }
     }
 
@@ -305,11 +283,7 @@
       display: block;
     }
 
-    .pill-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .cert-pill {
       display: inline-flex;
@@ -345,11 +319,12 @@
       }
     }
 
-    /* ================= 02 · CORE SERVICES ================= */
+    /* ================= 02 · CORE SERVICES — 3D CURVED CAROUSEL ================= */
     .services-section {
-      background: var(--bg-dark-services);
+      background: radial-gradient(ellipse at 50% 45%, #0c1736 0%, #050711 72%);
       color: var(--bg-white);
       padding: 56px 0 64px;
+      overflow: hidden;
     }
 
     .section-kicker {
@@ -364,7 +339,7 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     .services-top h2 {
@@ -375,11 +350,7 @@
       margin-top: 6px;
     }
 
-    .service-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .service-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .srv-tab {
       font-family: var(--font-mono);
@@ -387,8 +358,8 @@
       font-weight: 500;
       padding: 8px 14px;
       border-radius: 999px;
-      background: var(--bg-dark-work);
-      border: 1px solid var(--bg-dark-btn);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       color: var(--muted-light);
       transition: all 0.15s ease;
     }
@@ -399,73 +370,147 @@
       color: var(--bg-white);
     }
 
-    .service-stage {
-      border: 1px solid var(--bg-dark-btn);
-      background: var(--bg-dark-work);
-      overflow: hidden;
+    .carousel-3d {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
     }
 
-    .service-stage-media {
+    .carousel-side-card {
+      display: none;
       position: relative;
-      width: 100%;
-      height: clamp(200px, 34vw, 420px);
+      height: 360px;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      background: linear-gradient(160deg, rgba(16, 29, 66, 0.72), rgba(5, 7, 17, 0.92));
       overflow: hidden;
-      background: #02040a;
+      padding: 20px;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .service-stage-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.88;
+    .carousel-side-card.left {
+      transform: perspective(1100px) rotateY(18deg) scale(0.92);
+    }
+
+    .carousel-side-card.right {
+      transform: perspective(1100px) rotateY(-18deg) scale(0.92);
+    }
+
+    .carousel-side-card:hover {
+      border-color: rgba(147, 197, 253, 0.65);
+    }
+
+    .side-glass-label {
+      background: rgba(8, 14, 30, 0.85);
+      border: 1px solid rgba(223, 241, 253, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .side-glass-label span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--blue-border);
       display: block;
     }
 
-    .service-stage-overlay {
+    .side-glass-label strong {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--bg-white);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .carousel-center-stage {
+      position: relative;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      background: #02040a;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(29, 78, 216, 0.22);
+    }
+
+    .carousel-center-media {
+      position: relative;
+      height: clamp(220px, 34vw, 430px);
+      overflow: hidden;
+    }
+
+    .carousel-center-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .carousel-center-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(5, 7, 17, 0.15) 0%, rgba(5, 7, 17, 0.88) 100%);
+      background: radial-gradient(circle at 50% 42%, rgba(29, 78, 216, 0.14) 0%, rgba(5, 7, 17, 0.88) 85%);
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: flex-end;
-      padding: 24px;
+      text-align: center;
+      padding: 28px 20px;
     }
 
-    .service-stage-overlay .srv-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--blue-border);
-      letter-spacing: 0.08em;
-    }
-
-    .service-stage-overlay h3 {
+    .center-display-title {
       font-family: var(--font-display);
-      font-size: clamp(24px, 3.5vw, 38px);
+      font-weight: 700;
+      font-size: clamp(22px, 3vw, 42px);
+      letter-spacing: 0.14em;
+      color: var(--bg-white);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .center-pill-sub {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: rgba(8, 14, 30, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--blue-border);
+    }
+
+    .services-bottom {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .services-bottom-info h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
       font-weight: 700;
       margin-top: 6px;
     }
 
-    .service-meta-bar {
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      border-top: 1px solid var(--bg-dark-btn);
-    }
-
-    .service-meta-bar p {
+    .services-bottom-info p {
+      margin-top: 8px;
       font-size: 14px;
       color: var(--muted-light);
-      max-width: 600px;
+      max-width: 560px;
     }
 
-    .service-meta-bottom {
+    .services-bottom-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .dark-tag {
@@ -473,34 +518,61 @@
       font-size: 10px;
       padding: 5px 9px;
       border-radius: 4px;
-      background: var(--bg-dark-services);
+      background: var(--bg-dark-work);
       border: 1px solid var(--bg-dark-btn);
       color: var(--blue-border);
     }
+
+    .pager-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--bg-white);
+    }
+
+    .pager-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--bg-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pager-btn:hover { background: rgba(255, 255, 255, 0.1); }
 
     .discuss-link {
       font-size: 13px;
       font-weight: 500;
       color: var(--bg-white);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
       padding-bottom: 2px;
     }
 
     @media (min-width: 1024px) {
-      .services-section {
-        padding: 80px 0 88px;
-      }
+      .services-section { padding: 80px 0 88px; }
       .services-top {
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
       }
-      .service-meta-bar {
-        padding: 26px 32px;
+      .carousel-3d {
+        grid-template-columns: 240px 1fr 240px;
+        gap: 24px;
+      }
+      .carousel-side-card { display: flex; }
+      .services-bottom {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
       }
     }
 
-    /* ================= 03 · SELECTED WORK ================= */
+    /* ================= 03 · SELECTED WORK — STICKY SCROLL STAGE ================= */
     .work-section {
       background: var(--bg-work);
       padding: 56px 0 64px;
@@ -508,31 +580,35 @@
       overflow: hidden;
     }
 
-    .work-header {
+    .work-topbar {
       display: flex;
-      align-items: baseline;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
       margin-bottom: 24px;
     }
 
-    .work-header .kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
+    .work-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
-    .work-header .watermark {
+    .work-watermark-bg {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(32px, 10vw, 128px);
-      line-height: 0.88;
+      font-size: 32px;
       letter-spacing: -0.04em;
       color: var(--ink);
-      opacity: 0.92;
+      line-height: 0.88;
     }
 
-    .work-grid {
+    .work-cards-stack {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
@@ -541,15 +617,16 @@
     .work-card-primary {
       background: var(--blue);
       color: var(--bg-white);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
+      box-shadow: 0 24px 60px rgba(11, 17, 32, 0.16);
     }
 
     .work-card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
     }
@@ -570,17 +647,18 @@
     .work-preview-box {
       background: var(--bg-preview);
       color: var(--ink);
-      padding: 28px 20px;
+      padding: 40px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 10px;
+      position: relative;
     }
 
     .work-preview-box h4 {
       font-family: var(--font-display);
-      font-size: clamp(18px, 2.2vw, 24px);
+      font-size: clamp(20px, 2.2vw, 26px);
       font-weight: 700;
       line-height: 1.2;
     }
@@ -592,31 +670,25 @@
     }
 
     .view-pill {
-      margin-top: 6px;
+      margin-top: 8px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
       background: var(--ink);
       color: var(--bg-white);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .work-card-desc {
-      font-size: 13px;
-      line-height: 1.5;
-      opacity: 0.92;
-    }
-
-    .work-secondary-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
+    .work-card-desc { font-size: 14px; line-height: 1.5; opacity: 0.92; }
 
     .work-card-dark {
       background: var(--bg-dark-work);
       color: var(--bg-white);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -627,7 +699,7 @@
       background: var(--bg-white);
       border: 1px solid var(--border-slate);
       color: var(--ink);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -635,12 +707,38 @@
     }
 
     @media (min-width: 1024px) {
-      .work-section {
-        padding: 80px 0 88px;
+      .work-section { padding: 48px 0 88px; }
+      .work-stage {
+        min-height: 680px;
+        display: block;
       }
-      .work-grid {
-        grid-template-columns: 1.25fr 1fr;
+      .work-watermark-bg {
+        font-size: clamp(180px, 23vw, 340px);
+        position: absolute;
+        left: -10px;
+        top: 60px;
+        pointer-events: none;
+        user-select: none;
+      }
+      .work-cards-stack {
+        position: relative;
+        z-index: 2;
+        grid-template-columns: 1fr 1fr;
         gap: 24px;
+        align-items: start;
+      }
+      .work-card-primary {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+      .work-card-dark {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 140px;
+      }
+      .work-card-light {
+        grid-column: 1;
+        grid-row: 3;
       }
     }
 
@@ -672,9 +770,7 @@
       gap: 8px;
     }
 
-    .process-row:last-child {
-      border-bottom: 1px solid var(--border-slate);
-    }
+    .process-row:last-child { border-bottom: 1px solid var(--border-slate); }
 
     .process-title-wrap {
       display: flex;
@@ -683,65 +779,30 @@
       gap: 12px;
     }
 
-    .process-num-title {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .process-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--blue);
-    }
-
-    .process-title {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .process-week {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .process-desc {
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .process-num-title { display: flex; align-items: baseline; gap: 14px; }
+    .process-num { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--blue); }
+    .process-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+    .process-week { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .process-desc { font-size: 14px; color: var(--muted); }
 
     @media (min-width: 1024px) {
-      .process-section {
-        padding: 80px 0;
-      }
+      .process-section { padding: 80px 0; }
       .process-head {
         flex-direction: row;
         align-items: baseline;
         justify-content: space-between;
       }
       .process-row {
-        grid-template-columns: 300px 1fr 110px;
+        grid-template-columns: 320px 1fr 110px;
         align-items: center;
         gap: 24px;
         padding: 24px 0;
       }
-      .process-week-mobile {
-        display: none;
-      }
-      .process-week-desktop {
-        display: block;
-        text-align: right;
-      }
+      .process-week-mobile { display: none; }
+      .process-week-desktop { display: block; text-align: right; }
     }
 
-    @media (max-width: 1023px) {
-      .process-week-desktop {
-        display: none;
-      }
-    }
+    @media (max-width: 1023px) { .process-week-desktop { display: none; } }
 
     /* ================= 05 · TESTIMONIALS BENTO ================= */
     .clients-section {
@@ -792,7 +853,7 @@
       background: var(--bg-white);
       border: 1px solid var(--border-slate);
       border-radius: 12px;
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -804,7 +865,7 @@
       border: 1px solid var(--bg-dark-work);
       color: var(--bg-white);
       border-radius: 12px;
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -815,11 +876,22 @@
       background: var(--bg-blue-soft);
       border: 1px solid var(--blue-light-border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .bento-card-share {
+      background: var(--bg-white);
+      border: 1.5px dashed var(--blue-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .bento-top {
@@ -843,11 +915,7 @@
       line-height: 1.5;
     }
 
-    .author-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .author-row { display: flex; align-items: center; gap: 10px; }
 
     .avatar {
       width: 34px;
@@ -871,36 +939,55 @@
       color: var(--blue-border);
     }
 
-    .author-name {
-      font-size: 13px;
+    .author-name { font-size: 13px; font-weight: 600; }
+    .author-role { font-size: 12px; color: var(--muted); }
+    .bento-card-dark .author-role { color: var(--muted-light); }
+
+    .share-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .share-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-slate);
+      background: var(--bg-slate);
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .share-input:focus { border-color: var(--blue); }
+
+    .share-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--blue-bright);
+      color: var(--bg-white);
+      font-size: 12px;
       font-weight: 600;
     }
 
-    .author-role {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .bento-card-dark .author-role {
-      color: var(--muted-light);
-    }
-
     @media (min-width: 1024px) {
-      .clients-section {
-        padding: 80px 0 88px;
-      }
+      .clients-section { padding: 80px 0 88px; }
       .clients-head {
         flex-direction: row;
         align-items: baseline;
         justify-content: space-between;
       }
       .bento-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(12, 1fr);
         gap: 20px;
       }
-      .span-2 {
-        grid-column: span 2;
-      }
+      .bento-col-7 { grid-column: span 7; }
+      .bento-col-5 { grid-column: span 5; }
+      .bento-col-4 { grid-column: span 4; }
+      .bento-col-3 { grid-column: span 3; }
     }
 
     /* ================= 06 · ABOUT & TECH STACK ================= */
@@ -949,17 +1036,8 @@
       gap: 6px;
     }
 
-    .engage-card h3 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .engage-card p {
-      margin-top: 2px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .engage-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .engage-card p { margin-top: 2px; font-size: 13px; color: var(--muted); }
 
     .stack-matrix {
       background: var(--bg-blue-card);
@@ -971,12 +1049,7 @@
       gap: 16px;
     }
 
-    .matrix-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .matrix-title { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); }
 
     .matrix-group-label {
       font-family: var(--font-mono);
@@ -998,19 +1071,12 @@
     }
 
     @media (min-width: 768px) {
-      .engagement-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .engagement-grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (min-width: 1024px) {
-      .about-section {
-        padding: 80px 0 88px;
-      }
-      .about-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-      }
+      .about-section { padding: 80px 0 88px; }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
     }
 
     /* ================= 07 · CONTACT CTA & FOOTER ================= */
@@ -1050,12 +1116,7 @@
       max-width: 560px;
     }
 
-    .footer-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
-    }
+    .footer-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
     .btn-email {
       display: inline-flex;
@@ -1082,20 +1143,9 @@
       color: var(--muted-light);
     }
 
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .footer-links a:hover {
-      color: var(--bg-white);
-    }
+    .footer-copy { font-family: var(--font-mono); font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--bg-white); }
 
     @media (min-width: 1024px) {
       .footer-bottom {
@@ -1144,7 +1194,7 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>Production ML &amp; AI systems, built to ship.</h1>
+          <h1>Production ML &amp; AI systems,<br />built to ship.</h1>
           <p>Designing and deploying reliable LLM pipelines, computer vision, and MLOps for product teams.</p>
           <div class="hero-cta-row">
             <a href="#contact" class="btn-primary">Book a Discovery Call &nbsp;↗</a>
@@ -1188,7 +1238,7 @@
     </div>
   </section>
 
-  <!-- 02 · CORE SERVICES -->
+  <!-- 02 · CORE SERVICES — CURVED 3D CAROUSEL -->
   <section class="services-section" id="services">
     <div class="container">
       <div class="services-top">
@@ -1197,78 +1247,113 @@
           <h2>What I build.</h2>
         </div>
         <div class="service-tabs" role="tablist">
-          <button class="srv-tab active" data-service="llm" role="tab" aria-selected="true">01 AI &amp; LLM</button>
-          <button class="srv-tab" data-service="vision" role="tab" aria-selected="false">02 Computer Vision</button>
-          <button class="srv-tab" data-service="automation" role="tab" aria-selected="false">03 Automation</button>
+          <button class="srv-tab active" data-index="0" role="tab" aria-selected="true">01 AI &amp; LLM</button>
+          <button class="srv-tab" data-index="1" role="tab" aria-selected="false">02 Computer Vision</button>
+          <button class="srv-tab" data-index="2" role="tab" aria-selected="false">03 Automation</button>
         </div>
       </div>
 
-      <div class="service-stage">
-        <div class="service-stage-media">
-          <img src="./assets/core-services.png" alt="Core Services Infrastructure Preview" />
-          <div class="service-stage-overlay">
-            <span class="srv-badge" id="srvBadge">01 · RAG &amp; AGENTS</span>
-            <h3 id="srvTitle">Custom AI &amp; LLM Systems</h3>
+      <div class="carousel-3d">
+        <div class="carousel-side-card left" id="sideLeft">
+          <div class="side-glass-label">
+            <span id="sideLeftKicker">03 · AUTOMATION</span>
+            <strong id="sideLeftTitle">Workflow Automation</strong>
           </div>
         </div>
-        <div class="service-meta-bar">
-          <p id="srvDesc">Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.</p>
-          <div class="service-meta-bottom">
-            <div class="pill-wrap" id="srvTags">
-              <span class="dark-tag">LangGraph</span>
-              <span class="dark-tag">vLLM</span>
-              <span class="dark-tag">Qdrant</span>
-              <span class="dark-tag">RAGAS Eval</span>
+
+        <div class="carousel-center-stage">
+          <div class="carousel-center-media">
+            <img src="./assets/core-services.png" alt="Core Services Infrastructure Preview" />
+            <div class="carousel-center-overlay">
+              <div class="center-display-title" id="centerDisplay">CUSTOM AI &amp; LLM</div>
+              <div class="center-pill-sub" id="centerPill">01 · RAG &amp; AGENTS &nbsp;·&nbsp; Production Systems /</div>
             </div>
-            <a href="#contact" class="discuss-link">Discuss this service ↗</a>
           </div>
+        </div>
+
+        <div class="carousel-side-card right" id="sideRight">
+          <div class="side-glass-label">
+            <span id="sideRightKicker">02 · VISION</span>
+            <strong id="sideRightTitle">Computer Vision</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-bottom">
+        <div class="services-bottom-info">
+          <span class="section-kicker" id="srvBadge">01 / 03 · AI &amp; LLM SYSTEMS</span>
+          <h3 id="srvTitle">Custom AI &amp; LLM Systems</h3>
+          <p id="srvDesc">Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.</p>
+          <div class="pill-wrap" id="srvTags" style="margin-top: 14px;">
+            <span class="dark-tag">LangGraph</span>
+            <span class="dark-tag">vLLM</span>
+            <span class="dark-tag">Qdrant</span>
+            <span class="dark-tag">RAGAS Eval</span>
+          </div>
+        </div>
+
+        <div class="services-bottom-actions">
+          <div class="pager-controls">
+            <button class="pager-btn" id="prevSrv" aria-label="Previous service">←</button>
+            <span id="srvCounter">01 / 03</span>
+            <button class="pager-btn" id="nextSrv" aria-label="Next service">→</button>
+          </div>
+          <a href="#contact" class="discuss-link">Discuss this service ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 · SELECTED WORK -->
+  <!-- 03 · SELECTED WORK — STICKY STAGE -->
   <section class="work-section" id="work">
     <div class="container">
-      <div class="work-header">
-        <span class="kicker">SELECTED WORK (04)</span>
-        <span class="watermark">WORK</span>
+      <div class="work-topbar">
+        <span>01 / VERISCAN VISION &nbsp;·&nbsp; 60 FPS EDGE AI &nbsp;·&nbsp; -41% FALSE REJECTS</span>
+        <span>SELECTED WORK (04) &nbsp;·&nbsp; SCROLL TO EXPLORE</span>
       </div>
 
-      <div class="work-grid">
-        <article class="work-card-primary">
-          <div class="work-card-top">
-            <div>
-              <h3>FinPulse RAG</h3>
-              <span class="work-metric-tag">LLM &amp; Agentic AI · Fintech</span>
+      <div class="work-stage">
+        <div class="work-watermark-bg">WORK</div>
+
+        <div class="work-cards-stack">
+          <article class="work-card-primary">
+            <div class="work-card-top">
+              <div>
+                <h3>FinPulse RAG</h3>
+                <span class="work-metric-tag">LLM &amp; Agentic AI · Fintech</span>
+              </div>
+              <span class="work-metric-tag">68% FASTER RESEARCH</span>
             </div>
-            <span class="work-metric-tag">68% FASTER RESEARCH</span>
-          </div>
 
-          <div class="work-preview-box">
-            <h4>96.4% GROUNDED<br />CITATION ACCURACY</h4>
-            <span class="mono-sub">LANGGRAPH · VLLM · QDRANT · RAGAS</span>
-            <span class="view-pill">View</span>
-          </div>
+            <div class="work-preview-box">
+              <h4>96.4% GROUNDED<br />CITATION ACCURACY</h4>
+              <span class="mono-sub">LANGGRAPH · VLLM · QDRANT · RAGAS</span>
+              <span class="view-pill">View</span>
+            </div>
 
-          <p class="work-card-desc">Multi-document regulatory compliance assistant with hybrid vector search serving 400+ fintech analysts.</p>
-        </article>
+            <p class="work-card-desc">Multi-document regulatory compliance assistant with hybrid vector search serving 400+ fintech analysts.</p>
+          </article>
 
-        <div class="work-secondary-col">
           <article class="work-card-dark">
             <div class="work-card-top">
-              <h3>DemandOS Forecast</h3>
+              <div>
+                <h3>DemandOS Forecast</h3>
+                <span class="work-metric-tag" style="color: var(--muted-light);">Time-Series ML · Retail</span>
+              </div>
               <span class="work-metric-tag" style="color: var(--blue-border);">$1.4M SAVED / YR</span>
             </div>
-            <p class="work-card-desc" style="color: var(--muted-light);">Time-Series ML · Retail — SKU-level demand forecasting pipeline reducing excess inventory across warehouses.</p>
+            <p class="work-card-desc" style="color: var(--muted-light);">SKU-level demand forecasting pipeline reducing excess inventory across multi-region warehouses.</p>
           </article>
 
           <article class="work-card-light">
             <div class="work-card-top">
-              <h3>VeriScan Vision</h3>
+              <div>
+                <h3>VeriScan Vision</h3>
+                <span class="work-metric-tag" style="color: var(--muted);">Computer Vision · Edge</span>
+              </div>
               <span class="work-metric-tag" style="color: var(--blue);">60 FPS EDGE AI</span>
             </div>
-            <p class="work-card-desc" style="color: var(--muted);">Computer Vision · -41% False Rejects — TensorRT-accelerated quality inspection deployed at the factory edge.</p>
+            <p class="work-card-desc" style="color: var(--muted);">TensorRT-accelerated quality inspection deployed at the factory edge with -41% false rejects.</p>
           </article>
         </div>
       </div>
@@ -1351,25 +1436,28 @@
         <span class="section-kicker" style="color: var(--blue);">VERIFIED PRODUCTION ENGAGEMENTS</span>
       </div>
 
-      <div class="bento-grid">
-        <article class="bento-card span-2">
+      <div class="bento-grid" id="bentoGrid">
+        <article class="bento-card bento-col-7">
           <div class="bento-top">
             <span class="quote-mark">“</span>
             <span class="cert-pill" style="font-size: 10px;">96.4% CITATION ACCURACY</span>
           </div>
           <p class="quote-text">Bisma took our compliance RAG assistant from a fragile prototype to 96.4% grounded citation accuracy in six weeks. Our analysts immediately cut research time by two-thirds.</p>
-          <div class="author-row">
-            <div class="avatar">SC</div>
-            <div>
-              <div class="author-name">Sarah Chen</div>
-              <div class="author-role">VP of Engineering · FinPulse</div>
+          <div class="bento-top">
+            <div class="author-row">
+              <div class="avatar">SC</div>
+              <div>
+                <div class="author-name">Sarah Chen</div>
+                <div class="author-role">VP of Engineering · FinPulse</div>
+              </div>
             </div>
+            <span class="strip-label" style="margin: 0;">FINTECH · RAG PIPELINE</span>
           </div>
         </article>
 
-        <article class="bento-card-dark">
+        <article class="bento-card-dark bento-col-5">
           <div class="bento-top">
-            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 700;">60 FPS</span>
+            <span style="font-family: var(--font-display); font-size: 28px; font-weight: 700;">60 FPS</span>
             <span class="dark-tag" style="border-radius: 999px;">EDGE VISION</span>
           </div>
           <p class="quote-text">“A rare ML engineer who masters both deep learning research and clean production software. The edge vision pipeline shipped at 60 FPS on day one with zero downtime.”</p>
@@ -1382,7 +1470,7 @@
           </div>
         </article>
 
-        <article class="bento-card span-2">
+        <article class="bento-card bento-col-4">
           <div class="bento-top">
             <span class="quote-mark">“</span>
             <span class="cert-pill" style="font-size: 10px;">$1.4M SAVED / YR</span>
@@ -1397,13 +1485,25 @@
           </div>
         </article>
 
-        <article class="bento-card-rating">
+        <article class="bento-card-rating bento-col-3">
           <div>
             <span class="strip-label">CLIENT RATING</span>
-            <div style="font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--blue);">5.0</div>
+            <div style="font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--blue);">5.0</div>
             <div style="color: var(--blue); font-size: 16px; letter-spacing: 2px;">★★★★★</div>
           </div>
           <p style="font-size: 13px; color: var(--ink);">100% on-time production delivery across 12+ ML &amp; LLM engagements.</p>
+        </article>
+
+        <article class="bento-card-share bento-col-5">
+          <div>
+            <span class="section-kicker" style="color: var(--blue); font-size: 10px;">+ &nbsp;WORKED TOGETHER? LEAVE A NOTE</span>
+            <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-top: 8px;">Share your experience.</h3>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 6px;">Shipped an AI or ML project together? Add a short testimonial about our collaboration and measurable results.</p>
+          </div>
+          <form class="share-form" id="testimonialForm">
+            <input class="share-input" id="testimonialInput" type="text" placeholder="Write a short testimonial..." required />
+            <button class="share-btn" type="submit">Add Testimonial ↗</button>
+          </form>
         </article>
       </div>
     </div>
@@ -1524,49 +1624,82 @@
       });
     });
 
-    // Interactive Core Services tabs
-    const servicesData = {
-      llm: {
-        badge: '01 · RAG & AGENTS',
+    // Interactive 3D Core Services Carousel
+    const services = [
+      {
+        kicker: '01 · RAG & AGENTS',
+        display: 'CUSTOM AI & LLM',
+        sub: '01 · RAG & AGENTS · Production Systems /',
+        badge: '01 / 03 · AI & LLM SYSTEMS',
         title: 'Custom AI & LLM Systems',
         desc: 'Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.',
         tags: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS Eval']
       },
-      vision: {
-        badge: '02 · VISION',
+      {
+        kicker: '02 · VISION',
+        display: 'COMPUTER VISION',
+        sub: '02 · VISION · 60 FPS Edge Inference /',
+        badge: '02 / 03 · COMPUTER VISION',
         title: 'Computer Vision',
         desc: 'Real-time object detection, OCR, and defect inspection optimized for edge GPUs with TensorRT and ONNX.',
         tags: ['PyTorch', 'YOLOWorld', 'TensorRT', 'OpenCV']
       },
-      automation: {
-        badge: '03 · AUTOMATION',
+      {
+        kicker: '03 · AUTOMATION',
+        display: 'WORKFLOW AUTOMATION',
+        sub: '03 · AUTOMATION · Agentic Pipelines /',
+        badge: '03 / 03 · WORKFLOW AUTOMATION',
         title: 'Workflow Automation',
         desc: 'End-to-end agentic document processing, routing, and evaluation pipelines integrated into your existing APIs.',
         tags: ['FastAPI', 'Airflow', 'PostgreSQL', 'Docker']
       }
-    };
+    ];
 
+    let currentSrv = 0;
     const tabs = document.querySelectorAll('.srv-tab');
-    const srvBadge = document.getElementById('srvBadge');
-    const srvTitle = document.getElementById('srvTitle');
-    const srvDesc = document.getElementById('srvDesc');
-    const srvTags = document.getElementById('srvTags');
+    const sideLeft = document.getElementById('sideLeft');
+    const sideRight = document.getElementById('sideRight');
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
+    function renderService(idx) {
+      currentSrv = (idx + services.length) % services.length;
+      const s = services[currentSrv];
+      const left = services[(currentSrv + 2) % services.length];
+      const right = services[(currentSrv + 1) % services.length];
 
-        const data = servicesData[tab.dataset.service];
-        srvBadge.textContent = data.badge;
-        srvTitle.textContent = data.title;
-        srvDesc.textContent = data.desc;
-        srvTags.innerHTML = data.tags.map(tag => `<span class="dark-tag">${tag}</span>`).join('');
+      document.getElementById('centerDisplay').textContent = s.display;
+      document.getElementById('centerPill').textContent = s.sub;
+      document.getElementById('srvBadge').textContent = s.badge;
+      document.getElementById('srvTitle').textContent = s.title;
+      document.getElementById('srvDesc').textContent = s.desc;
+      document.getElementById('srvCounter').textContent = `0${currentSrv + 1} / 03`;
+      document.getElementById('srvTags').innerHTML = s.tags.map(t => `<span class="dark-tag">${t}</span>`).join('');
+
+      document.getElementById('sideLeftKicker').textContent = left.kicker;
+      document.getElementById('sideLeftTitle').textContent = left.title;
+      document.getElementById('sideRightKicker').textContent = right.kicker;
+      document.getElementById('sideRightTitle').textContent = right.title;
+
+      tabs.forEach((t, i) => {
+        t.classList.toggle('active', i === currentSrv);
+        t.setAttribute('aria-selected', String(i === currentSrv));
       });
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => renderService(Number(t.dataset.index))));
+    document.getElementById('prevSrv').addEventListener('click', () => renderService(currentSrv - 1));
+    document.getElementById('nextSrv').addEventListener('click', () => renderService(currentSrv + 1));
+    sideLeft.addEventListener('click', () => renderService(currentSrv - 1));
+    sideRight.addEventListener('click', () => renderService(currentSrv + 1));
+
+    // Share your experience form
+    const form = document.getElementById('testimonialForm');
+    const input = document.getElementById('testimonialInput');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      input.placeholder = 'Thanks! Note received.';
     });
   </script>
 </body>
