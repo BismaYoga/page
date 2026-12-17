@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BismaYoga. — Independent Machine Learning Engineer</title>
+  <meta name="description" content="Designing and deploying reliable LLM pipelines, computer vision, and MLOps for product teams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-hero: #f4f6fa;
+      --bg-work: #f0f3f7;
+      --bg-preview: #f7f8fb;
+      --bg-white: #ffffff;
+      --bg-slate: #f8fafc;
+      --bg-blue-card: #f8faff;
+      --bg-blue-soft: #eff6ff;
+      --bg-dark-services: #050711;
+      --bg-dark-work: #080e1c;
+      --bg-dark-footer: #0b1120;
+      --bg-dark-pill: #172554;
+      --bg-dark-btn: #1e293b;
+      --ink: #0b1120;
+      --muted: #475569;
+      --muted-light: #94a3b8;
+      --blue: #1d4ed8;
+      --blue-bright: #2563eb;
+      --blue-border: #93c5fd;
+      --blue-light-border: #bfdbfe;
+      --border-slate: #e2e8f0;
+      --green: #16a34a;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-serif: 'Newsreader', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-hero);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1312px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding-left: 64px;
+        padding-right: 64px;
+        max-width: 1440px;
+      }
+    }
+
+    /* ================= 01 · HERO ================= */
+    .hero-section {
+      background: var(--bg-hero);
+      padding-top: 16px;
+      padding-bottom: 40px;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(54px, 17vw, 210px);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .hero-rule {
+      height: 1px;
+      background: var(--blue);
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+
+    .tagline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tagline-bars {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0 8px;
+      border-bottom: 1px solid var(--border-slate);
+      margin-top: 10px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      padding: 4px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-copy p {
+      margin-top: 16px;
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-bright);
+      color: var(--bg-white);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-slate);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero-visual {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        padding-top: 20px;
+        padding-bottom: 56px;
+      }
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle, .mobile-drawer {
+        display: none !important;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 40px;
+        margin-top: 48px;
+      }
+    }
+
+    /* ================= 01B · CERTS & STACK STRIP ================= */
+    .strip-section {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-slate);
+      border-bottom: 1px solid var(--border-slate);
+      padding: 22px 0;
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .strip-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cert-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-blue-soft);
+      border: 1px solid var(--blue-border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    .stack-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-slate);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    @media (min-width: 1024px) {
+      .strip-grid {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+    }
+
+    /* ================= 02 · CORE SERVICES ================= */
+    .services-section {
+      background: var(--bg-dark-services);
+      color: var(--bg-white);
+      padding: 56px 0 64px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--blue-border);
+    }
+
+    .services-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .services-top h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+
+    .service-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .srv-tab {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-dark-work);
+      border: 1px solid var(--bg-dark-btn);
+      color: var(--muted-light);
+      transition: all 0.15s ease;
+    }
+
+    .srv-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--bg-white);
+    }
+
+    .service-stage {
+      border: 1px solid var(--bg-dark-btn);
+      background: var(--bg-dark-work);
+      overflow: hidden;
+    }
+
+    .service-stage-media {
+      position: relative;
+      width: 100%;
+      height: clamp(200px, 34vw, 420px);
+      overflow: hidden;
+      background: #02040a;
+    }
+
+    .service-stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      display: block;
+    }
+
+    .service-stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 17, 0.15) 0%, rgba(5, 7, 17, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .service-stage-overlay .srv-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue-border);
+      letter-spacing: 0.08em;
+    }
+
+    .service-stage-overlay h3 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.5vw, 38px);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .service-meta-bar {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 1px solid var(--bg-dark-btn);
+    }
+
+    .service-meta-bar p {
+      font-size: 14px;
+      color: var(--muted-light);
+      max-width: 600px;
+    }
+
+    .service-meta-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dark-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: var(--bg-dark-services);
+      border: 1px solid var(--bg-dark-btn);
+      color: var(--blue-border);
+    }
+
+    .discuss-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg-white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      padding-bottom: 2px;
+    }
+
+    @media (min-width: 1024px) {
+      .services-section {
+        padding: 80px 0 88px;
+      }
+      .services-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .service-meta-bar {
+        padding: 26px 32px;
+      }
+    }
+
+    /* ================= 03 · SELECTED WORK ================= */
+    .work-section {
+      background: var(--bg-work);
+      padding: 56px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .work-header .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .work-header .watermark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(32px, 10vw, 128px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      opacity: 0.92;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .work-card-primary {
+      background: var(--blue);
+      color: var(--bg-white);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .work-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .work-card-top h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .work-metric-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .work-preview-box {
+      background: var(--bg-preview);
+      color: var(--ink);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .work-preview-box h4 {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .work-preview-box .mono-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .view-pill {
+      margin-top: 6px;
+      background: var(--ink);
+      color: var(--bg-white);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .work-card-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0.92;
+    }
+
+    .work-secondary-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .work-card-dark {
+      background: var(--bg-dark-work);
+      color: var(--bg-white);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .work-card-light {
+      background: var(--bg-white);
+      border: 1px solid var(--border-slate);
+      color: var(--ink);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .work-section {
+        padding: 80px 0 88px;
+      }
+      .work-grid {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ================= 04 · PROCESS SWISS LEDGER ================= */
+    .process-section {
+      background: var(--bg-white);
+      padding: 56px 0 64px;
+    }
+
+    .process-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .process-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .process-row {
+      border-top: 1px solid var(--border-slate);
+      padding: 20px 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .process-row:last-child {
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .process-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .process-num-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .process-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .process-week {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .process-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 1024px) {
+      .process-section {
+        padding: 80px 0;
+      }
+      .process-head {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .process-row {
+        grid-template-columns: 300px 1fr 110px;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 0;
+      }
+      .process-week-mobile {
+        display: none;
+      }
+      .process-week-desktop {
+        display: block;
+        text-align: right;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .process-week-desktop {
+        display: none;
+      }
+    }
+
+    /* ================= 05 · TESTIMONIALS BENTO ================= */
+    .clients-section {
+      background: var(--bg-hero);
+      padding: 56px 0 64px;
+    }
+
+    .client-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0 36px;
+      border-bottom: 1px solid var(--border-slate);
+      margin-bottom: 36px;
+    }
+
+    .client-logos span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .clients-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .clients-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-slate);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bento-card-dark {
+      background: var(--bg-dark-work);
+      border: 1px solid var(--bg-dark-work);
+      color: var(--bg-white);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bento-card-rating {
+      background: var(--bg-blue-soft);
+      border: 1px solid var(--blue-light-border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1;
+      color: var(--blue);
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-blue-soft);
+      border: 1px solid var(--blue-light-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .avatar-dark {
+      background: var(--bg-dark-pill);
+      border-color: var(--blue);
+      color: var(--blue-border);
+    }
+
+    .author-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .author-role {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bento-card-dark .author-role {
+      color: var(--muted-light);
+    }
+
+    @media (min-width: 1024px) {
+      .clients-section {
+        padding: 80px 0 88px;
+      }
+      .clients-head {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    /* ================= 06 · ABOUT & TECH STACK ================= */
+    .about-section {
+      background: var(--bg-white);
+      padding: 56px 0 64px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+
+    .about-copy p {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .engagement-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .engage-card {
+      background: var(--bg-blue-card);
+      border: 1px solid var(--blue-light-border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .engage-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .engage-card p {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack-matrix {
+      background: var(--bg-blue-card);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .matrix-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .matrix-group-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .matrix-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-slate);
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .engagement-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .about-section {
+        padding: 80px 0 88px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* ================= 07 · CONTACT CTA & FOOTER ================= */
+    .footer-section {
+      background: var(--bg-dark-footer);
+      color: var(--bg-white);
+      padding: 64px 0 36px;
+    }
+
+    .booking-pill {
+      display: inline-flex;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-dark-pill);
+      border: 1px solid #3b82f6;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--blue-border);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-cta-block h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-top: 18px;
+      max-width: 680px;
+    }
+
+    .footer-cta-block p {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--muted-light);
+      max-width: 560px;
+    }
+
+    .footer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--bg-dark-btn);
+      border: 1.5px solid #60a5fa;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg-white);
+    }
+
+    .footer-bottom {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--bg-white);
+    }
+
+    @media (min-width: 1024px) {
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 01 · HERO -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="wordmark">BismaYoga.</div>
+      <div class="hero-rule"></div>
+
+      <nav class="nav-bar" aria-label="Primary">
+        <div class="tagline">
+          <span class="tagline-bars">///</span>
+          <span>Independent Machine Learning Engineer — Production AI &amp; LLM Systems</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#services">services</a>
+          <a href="#work">work</a>
+          <a href="#process">process</a>
+          <a href="#about">about</a>
+          <a href="#contact">contact</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#services">01 · services</a>
+        <a href="#work">02 · work</a>
+        <a href="#process">03 · process</a>
+        <a href="#about">04 · about</a>
+        <a href="#contact">05 · contact</a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Production ML &amp; AI systems, built to ship.</h1>
+          <p>Designing and deploying reliable LLM pipelines, computer vision, and MLOps for product teams.</p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn-primary">Book a Discovery Call &nbsp;↗</a>
+            <span class="avail-pill"><span class="avail-dot"></span>Available Q2 2026</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="./assets/hero-isometric.svg" alt="Minimalist ML Neural Tensor Architecture" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 01B · CERTIFICATIONS & CORE TECH STACK -->
+  <section class="strip-section" aria-label="Certifications and Core Tech Stack">
+    <div class="container">
+      <div class="strip-grid">
+        <div>
+          <span class="strip-label">CERTIFICATIONS</span>
+          <div class="pill-wrap">
+            <span class="cert-pill">AWS ML Specialty</span>
+            <span class="cert-pill">GCP Pro ML Engineer</span>
+            <span class="cert-pill">TensorFlow Certified</span>
+            <span class="cert-pill">DeepLearning.AI</span>
+          </div>
+        </div>
+        <div>
+          <span class="strip-label">CORE TECH STACK</span>
+          <div class="pill-wrap">
+            <span class="stack-badge">PyTorch</span>
+            <span class="stack-badge">LangGraph</span>
+            <span class="stack-badge">vLLM</span>
+            <span class="stack-badge">TensorRT</span>
+            <span class="stack-badge">Qdrant</span>
+            <span class="stack-badge">Kubernetes</span>
+            <span class="stack-badge">FastAPI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · CORE SERVICES -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="services-top">
+        <div>
+          <span class="section-kicker">CORE SERVICES</span>
+          <h2>What I build.</h2>
+        </div>
+        <div class="service-tabs" role="tablist">
+          <button class="srv-tab active" data-service="llm" role="tab" aria-selected="true">01 AI &amp; LLM</button>
+          <button class="srv-tab" data-service="vision" role="tab" aria-selected="false">02 Computer Vision</button>
+          <button class="srv-tab" data-service="automation" role="tab" aria-selected="false">03 Automation</button>
+        </div>
+      </div>
+
+      <div class="service-stage">
+        <div class="service-stage-media">
+          <img src="./assets/core-services.png" alt="Core Services Infrastructure Preview" />
+          <div class="service-stage-overlay">
+            <span class="srv-badge" id="srvBadge">01 · RAG &amp; AGENTS</span>
+            <h3 id="srvTitle">Custom AI &amp; LLM Systems</h3>
+          </div>
+        </div>
+        <div class="service-meta-bar">
+          <p id="srvDesc">Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.</p>
+          <div class="service-meta-bottom">
+            <div class="pill-wrap" id="srvTags">
+              <span class="dark-tag">LangGraph</span>
+              <span class="dark-tag">vLLM</span>
+              <span class="dark-tag">Qdrant</span>
+              <span class="dark-tag">RAGAS Eval</span>
+            </div>
+            <a href="#contact" class="discuss-link">Discuss this service ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · SELECTED WORK -->
+  <section class="work-section" id="work">
+    <div class="container">
+      <div class="work-header">
+        <span class="kicker">SELECTED WORK (04)</span>
+        <span class="watermark">WORK</span>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card-primary">
+          <div class="work-card-top">
+            <div>
+              <h3>FinPulse RAG</h3>
+              <span class="work-metric-tag">LLM &amp; Agentic AI · Fintech</span>
+            </div>
+            <span class="work-metric-tag">68% FASTER RESEARCH</span>
+          </div>
+
+          <div class="work-preview-box">
+            <h4>96.4% GROUNDED<br />CITATION ACCURACY</h4>
+            <span class="mono-sub">LANGGRAPH · VLLM · QDRANT · RAGAS</span>
+            <span class="view-pill">View</span>
+          </div>
+
+          <p class="work-card-desc">Multi-document regulatory compliance assistant with hybrid vector search serving 400+ fintech analysts.</p>
+        </article>
+
+        <div class="work-secondary-col">
+          <article class="work-card-dark">
+            <div class="work-card-top">
+              <h3>DemandOS Forecast</h3>
+              <span class="work-metric-tag" style="color: var(--blue-border);">$1.4M SAVED / YR</span>
+            </div>
+            <p class="work-card-desc" style="color: var(--muted-light);">Time-Series ML · Retail — SKU-level demand forecasting pipeline reducing excess inventory across warehouses.</p>
+          </article>
+
+          <article class="work-card-light">
+            <div class="work-card-top">
+              <h3>VeriScan Vision</h3>
+              <span class="work-metric-tag" style="color: var(--blue);">60 FPS EDGE AI</span>
+            </div>
+            <p class="work-card-desc" style="color: var(--muted);">Computer Vision · -41% False Rejects — TensorRT-accelerated quality inspection deployed at the factory edge.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · PROCESS SWISS LEDGER -->
+  <section class="process-section" id="process">
+    <div class="container">
+      <div class="process-head">
+        <h2>How we work.</h2>
+        <span class="section-kicker" style="color: var(--blue);">04 PHASES · TYPICAL TIMELINE 2–6 WEEKS</span>
+      </div>
+
+      <div class="process-list">
+        <div class="process-row">
+          <div class="process-title-wrap">
+            <div class="process-num-title">
+              <span class="process-num">01</span>
+              <span class="process-title">Audit &amp; Scope</span>
+            </div>
+            <span class="process-week process-week-mobile">Week 1</span>
+          </div>
+          <p class="process-desc">Inspect your data, define target accuracy &amp; latency KPIs, and confirm ML feasibility.</p>
+          <span class="process-week process-week-desktop">Week 1</span>
+        </div>
+
+        <div class="process-row">
+          <div class="process-title-wrap">
+            <div class="process-num-title">
+              <span class="process-num">02</span>
+              <span class="process-title">Baseline Model</span>
+            </div>
+            <span class="process-week process-week-mobile">Weeks 2–3</span>
+          </div>
+          <p class="process-desc">Build a fast benchmark with automated evaluation metrics before over-engineering.</p>
+          <span class="process-week process-week-desktop">Weeks 2–3</span>
+        </div>
+
+        <div class="process-row">
+          <div class="process-title-wrap">
+            <div class="process-num-title">
+              <span class="process-num">03</span>
+              <span class="process-title">Production Ship</span>
+            </div>
+            <span class="process-week process-week-mobile">Weeks 4–6</span>
+          </div>
+          <p class="process-desc">Optimize inference, containerize APIs, and deploy with guardrails &amp; CI/CD.</p>
+          <span class="process-week process-week-desktop">Weeks 4–6</span>
+        </div>
+
+        <div class="process-row">
+          <div class="process-title-wrap">
+            <div class="process-num-title">
+              <span class="process-num">04</span>
+              <span class="process-title">Handover</span>
+            </div>
+            <span class="process-week process-week-mobile">Ongoing</span>
+          </div>
+          <p class="process-desc">Clean documentation, drift alerts, and smooth knowledge transfer to your team.</p>
+          <span class="process-week process-week-desktop">Ongoing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CLIENT LOGOS & BENTO TESTIMONIALS -->
+  <section class="clients-section">
+    <div class="container">
+      <div class="client-logos">
+        <span>FINPULSE</span>
+        <span>VERISCAN</span>
+        <span>DEMANDOS</span>
+        <span>VOICEGUARD</span>
+        <span>NEXALABS</span>
+      </div>
+
+      <div class="clients-head">
+        <h2>Client perspectives.</h2>
+        <span class="section-kicker" style="color: var(--blue);">VERIFIED PRODUCTION ENGAGEMENTS</span>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card span-2">
+          <div class="bento-top">
+            <span class="quote-mark">“</span>
+            <span class="cert-pill" style="font-size: 10px;">96.4% CITATION ACCURACY</span>
+          </div>
+          <p class="quote-text">Bisma took our compliance RAG assistant from a fragile prototype to 96.4% grounded citation accuracy in six weeks. Our analysts immediately cut research time by two-thirds.</p>
+          <div class="author-row">
+            <div class="avatar">SC</div>
+            <div>
+              <div class="author-name">Sarah Chen</div>
+              <div class="author-role">VP of Engineering · FinPulse</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card-dark">
+          <div class="bento-top">
+            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 700;">60 FPS</span>
+            <span class="dark-tag" style="border-radius: 999px;">EDGE VISION</span>
+          </div>
+          <p class="quote-text">“A rare ML engineer who masters both deep learning research and clean production software. The edge vision pipeline shipped at 60 FPS on day one with zero downtime.”</p>
+          <div class="author-row">
+            <div class="avatar avatar-dark">MW</div>
+            <div>
+              <div class="author-name">Marcus Weber</div>
+              <div class="author-role">Head of Data · VeriScan Robotics</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-2">
+          <div class="bento-top">
+            <span class="quote-mark">“</span>
+            <span class="cert-pill" style="font-size: 10px;">$1.4M SAVED / YR</span>
+          </div>
+          <p class="quote-text">Instead of pitching AI hype, Bisma audited our SKU data, built a rock-solid forecasting baseline, and saved us over $1.4M in excess inventory in the very first year.</p>
+          <div class="author-row">
+            <div class="avatar">DK</div>
+            <div>
+              <div class="author-name">Dina Kartika</div>
+              <div class="author-role">CTO · DemandOS</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card-rating">
+          <div>
+            <span class="strip-label">CLIENT RATING</span>
+            <div style="font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--blue);">5.0</div>
+            <div style="color: var(--blue); font-size: 16px; letter-spacing: 2px;">★★★★★</div>
+          </div>
+          <p style="font-size: 13px; color: var(--ink);">100% on-time production delivery across 12+ ML &amp; LLM engagements.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · ABOUT, ENGAGEMENT & TECH STACK -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-copy">
+          <span class="section-kicker" style="color: var(--blue);">ABOUT &amp; ENGAGEMENT</span>
+          <h2>Senior ML engineering without the full-time overhead.</h2>
+          <p>I partner directly with founders, CTOs, and engineering leads to turn ambitious AI initiatives into reliable production systems. 6+ years shipping NLP, Computer Vision, and MLOps.</p>
+
+          <div class="engagement-grid">
+            <div class="engage-card">
+              <span class="section-kicker" style="color: var(--blue); font-size: 10px;">FIXED-SCOPE SPRINT</span>
+              <h3>2–6 Weeks</h3>
+              <p>Ideal for MVP RAG assistants, vision pipelines, or ML architecture audits with fixed deliverables.</p>
+            </div>
+            <div class="engage-card">
+              <span class="section-kicker" style="color: var(--blue); font-size: 10px;">FRACTIONAL ML LEAD</span>
+              <h3>Monthly Retainer</h3>
+              <p>Embedded senior ML partner for ongoing model iteration, MLOps scaling, and team enablement.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-matrix">
+          <div class="matrix-title">[ FIG.002 — FULL ML &amp; INFRASTRUCTURE STACK ]</div>
+
+          <div>
+            <span class="matrix-group-label">DEEP LEARNING &amp; ML</span>
+            <div class="pill-wrap">
+              <span class="matrix-pill">PyTorch</span>
+              <span class="matrix-pill">Transformers</span>
+              <span class="matrix-pill">scikit-learn</span>
+              <span class="matrix-pill">XGBoost / LightGBM</span>
+              <span class="matrix-pill">ONNX / TensorRT</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="matrix-group-label">LLM, RAG &amp; AGENTS</span>
+            <div class="pill-wrap">
+              <span class="matrix-pill">LangGraph</span>
+              <span class="matrix-pill">vLLM</span>
+              <span class="matrix-pill">Qdrant / pgvector</span>
+              <span class="matrix-pill">RAGAS / DeepEval</span>
+              <span class="matrix-pill">OpenAI / Claude / Gemini</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="matrix-group-label">MLOPS &amp; CLOUD</span>
+            <div class="pill-wrap">
+              <span class="matrix-pill">Docker</span>
+              <span class="matrix-pill">Kubernetes</span>
+              <span class="matrix-pill">AWS SageMaker</span>
+              <span class="matrix-pill">GCP Vertex AI</span>
+              <span class="matrix-pill">MLflow &amp; DVC</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="matrix-group-label">DATA &amp; BACKEND</span>
+            <div class="pill-wrap">
+              <span class="matrix-pill">Python</span>
+              <span class="matrix-pill">FastAPI</span>
+              <span class="matrix-pill">PostgreSQL</span>
+              <span class="matrix-pill">dbt / Airflow</span>
+              <span class="matrix-pill">Redis &amp; Kafka</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · CONTACT CTA & FOOTER -->
+  <footer class="footer-section" id="contact">
+    <div class="container">
+      <div class="footer-cta-block">
+        <span class="booking-pill">BOOKING PROJECTS FOR Q2 2026 · RESPONSE &lt; 24H</span>
+        <h2>Have an AI problem worth solving?</h2>
+        <p>Tell me about your data, goals, and timeline. I will reply within 24 hours with honest feasibility feedback and next steps.</p>
+
+        <div class="footer-buttons">
+          <a href="mailto:hello@bisma.ml?subject=Discovery%20Call%20—%20ML%20Engineering" class="btn-primary">Schedule a 30-Min Call &nbsp;↗</a>
+          <a href="mailto:hello@bisma.ml" class="btn-email">hello@bisma.ml</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 bisma.ml &nbsp;·&nbsp; Jakarta, ID / Remote Worldwide</span>
+        <div class="footer-links">
+          <a href="https://github.com/BismaYoga" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="#" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="#" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+          <a href="#" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Interactive Core Services tabs
+    const servicesData = {
+      llm: {
+        badge: '01 · RAG & AGENTS',
+        title: 'Custom AI & LLM Systems',
+        desc: 'Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.',
+        tags: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS Eval']
+      },
+      vision: {
+        badge: '02 · VISION',
+        title: 'Computer Vision',
+        desc: 'Real-time object detection, OCR, and defect inspection optimized for edge GPUs with TensorRT and ONNX.',
+        tags: ['PyTorch', 'YOLOWorld', 'TensorRT', 'OpenCV']
+      },
+      automation: {
+        badge: '03 · AUTOMATION',
+        title: 'Workflow Automation',
+        desc: 'End-to-end agentic document processing, routing, and evaluation pipelines integrated into your existing APIs.',
+        tags: ['FastAPI', 'Airflow', 'PostgreSQL', 'Docker']
+      }
+    };
+
+    const tabs = document.querySelectorAll('.srv-tab');
+    const srvBadge = document.getElementById('srvBadge');
+    const srvTitle = document.getElementById('srvTitle');
+    const srvDesc = document.getElementById('srvDesc');
+    const srvTags = document.getElementById('srvTags');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const data = servicesData[tab.dataset.service];
+        srvBadge.textContent = data.badge;
+        srvTitle.textContent = data.title;
+        srvDesc.textContent = data.desc;
+        srvTags.innerHTML = data.tags.map(tag => `<span class="dark-tag">${tag}</span>`).join('');
+      });
+    });
+  </script>
+</body>
+</html>
