@@ -325,7 +325,8 @@
 
     @media (min-width: 1024px) {
       .strip-grid {
-        grid-template-columns: 1.15fr 1fr;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
         gap: 32px;
         align-items: center;
       }
@@ -409,42 +410,60 @@
     .carousel-side-card {
       display: none;
       position: relative;
-      flex: 0 0 21vw;
+      flex: 0 0 22vw;
       max-width: 340px;
-      height: 370px;
-      border: 1px solid rgba(147, 197, 253, 0.28);
-      background:
-        linear-gradient(180deg, rgba(8, 14, 30, 0.15) 0%, rgba(5, 7, 17, 0.9) 100%),
-        url('./assets/core-services.png') center/cover no-repeat;
+      height: 380px;
+      border: 1px solid rgba(147, 197, 253, 0.32);
+      background-color: #080e1e;
       overflow: hidden;
       padding: 20px;
       flex-direction: column;
       justify-content: flex-end;
       cursor: pointer;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, opacity 0.25s ease;
-      opacity: 0.78;
+      opacity: 0.85;
+    }
+
+    .carousel-side-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+
+    .carousel-side-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 17, 0.1) 0%, rgba(5, 7, 17, 0.82) 100%);
+      pointer-events: none;
     }
 
     .carousel-side-card.left {
-      transform: rotateY(32deg) translateZ(-40px);
+      transform: translateY(-44px) rotateY(28deg) translateZ(-30px);
       transform-origin: right center;
-      margin-left: -4vw;
+      margin-left: -3.5vw;
     }
 
     .carousel-side-card.right {
-      transform: rotateY(-32deg) translateZ(-40px);
+      transform: translateY(44px) rotateY(-28deg) translateZ(-30px);
       transform-origin: left center;
-      margin-right: -4vw;
+      margin-right: -3.5vw;
     }
 
     .carousel-side-card:hover {
-      border-color: rgba(147, 197, 253, 0.75);
+      border-color: rgba(147, 197, 253, 0.8);
       opacity: 1;
     }
 
     .side-glass-label {
-      background: rgba(8, 14, 30, 0.85);
-      border: 1px solid rgba(223, 241, 253, 0.28);
+      position: relative;
+      z-index: 2;
+      background: rgba(8, 14, 30, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(223, 241, 253, 0.3);
       border-radius: 10px;
       padding: 12px 14px;
     }
@@ -625,9 +644,17 @@
     /* ================= 03 · SELECTED WORK — STICKY SCROLL STAGE ================= */
     .work-section {
       background: var(--bg-work);
-      padding: 56px 0 64px;
+      padding: 0 0 64px;
       position: relative;
       overflow: hidden;
+    }
+
+    .work-topbar-wrap {
+      background: var(--bg-dark-services);
+      color: var(--muted-light);
+      padding: 16px 0;
+      margin-bottom: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .work-topbar {
@@ -638,8 +665,7 @@
       gap: 10px;
       font-family: var(--font-mono);
       font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 24px;
+      letter-spacing: 0.06em;
     }
 
     .work-stage {
@@ -1307,6 +1333,7 @@
     <div class="carousel-3d-fullbleed" id="carouselStage">
       <div class="carousel-3d">
         <div class="carousel-side-card left" id="sideLeft">
+          <img id="sideLeftImg" src="./assets/service-automation.png" alt="Workflow Automation" />
           <div class="side-glass-label">
             <span id="sideLeftKicker">03 · AUTOMATION</span>
             <strong id="sideLeftTitle">Workflow Automation</strong>
@@ -1315,7 +1342,7 @@
 
         <div class="carousel-center-stage">
           <div class="carousel-center-media">
-            <img src="./assets/core-services.png" alt="Core Services Infrastructure Preview" />
+            <img id="centerImg" src="./assets/core-services.png" alt="Core Services Infrastructure Preview" />
             <div class="carousel-center-overlay">
               <div class="center-display-title" id="centerDisplay">CUSTOM AI &amp; LLM</div>
               <div class="center-pill-sub" id="centerPill">01 · RAG &amp; AGENTS &nbsp;·&nbsp; Production Systems /</div>
@@ -1324,6 +1351,7 @@
         </div>
 
         <div class="carousel-side-card right" id="sideRight">
+          <img id="sideRightImg" src="./assets/service-vision.png" alt="Computer Vision" />
           <div class="side-glass-label">
             <span id="sideRightKicker">02 · VISION</span>
             <strong id="sideRightTitle">Computer Vision</strong>
@@ -1360,11 +1388,16 @@
 
   <!-- 03 · SELECTED WORK — STICKY STAGE -->
   <section class="work-section" id="work">
-    <div class="container">
-      <div class="work-topbar">
-        <span>01 / VERISCAN VISION &nbsp;·&nbsp; 60 FPS EDGE AI &nbsp;·&nbsp; -41% FALSE REJECTS</span>
-        <span>SELECTED WORK (04) &nbsp;·&nbsp; SCROLL TO EXPLORE</span>
+    <div class="work-topbar-wrap">
+      <div class="container">
+        <div class="work-topbar">
+          <span>01 / VERISCAN VISION &nbsp;·&nbsp; 60 FPS EDGE AI &nbsp;·&nbsp; -41% FALSE REJECTS</span>
+          <span>SELECTED WORK (04) &nbsp;·&nbsp; SCROLL TO EXPLORE</span>
+        </div>
       </div>
+    </div>
+
+    <div class="container">
 
       <div class="work-stage">
         <div class="work-watermark-bg">WORK</div>
@@ -1687,7 +1720,8 @@
         badge: '01 / 03 · AI & LLM SYSTEMS',
         title: 'Custom AI & LLM Systems',
         desc: 'Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.',
-        tags: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS Eval']
+        tags: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS Eval'],
+        img: './assets/core-services.png'
       },
       {
         kicker: '02 · VISION',
@@ -1696,7 +1730,8 @@
         badge: '02 / 03 · COMPUTER VISION',
         title: 'Computer Vision',
         desc: 'Real-time object detection, OCR, and defect inspection optimized for edge GPUs with TensorRT and ONNX.',
-        tags: ['PyTorch', 'YOLOWorld', 'TensorRT', 'OpenCV']
+        tags: ['PyTorch', 'YOLOWorld', 'TensorRT', 'OpenCV'],
+        img: './assets/service-vision.png'
       },
       {
         kicker: '03 · AUTOMATION',
@@ -1705,7 +1740,8 @@
         badge: '03 / 03 · WORKFLOW AUTOMATION',
         title: 'Workflow Automation',
         desc: 'End-to-end agentic document processing, routing, and evaluation pipelines integrated into your existing APIs.',
-        tags: ['FastAPI', 'Airflow', 'PostgreSQL', 'Docker']
+        tags: ['FastAPI', 'Airflow', 'PostgreSQL', 'Docker'],
+        img: './assets/service-automation.png'
       }
     ];
 
@@ -1719,6 +1755,10 @@
       const s = services[currentSrv];
       const left = services[(currentSrv + 2) % services.length];
       const right = services[(currentSrv + 1) % services.length];
+
+      document.getElementById('centerImg').src = s.img;
+      document.getElementById('sideLeftImg').src = left.img;
+      document.getElementById('sideRightImg').src = right.img;
 
       document.getElementById('centerDisplay').textContent = s.display;
       document.getElementById('centerPill').textContent = s.sub;
