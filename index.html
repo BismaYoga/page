@@ -7,34 +7,42 @@
   <meta name="description" content="Designing and deploying reliable LLM pipelines, computer vision, and MLOps for product teams." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-hero: #f4f6fa;
-      --bg-work: #f0f3f7;
-      --bg-preview: #f7f8fb;
+      --bg-work: #eceff5;
+      --bg-preview: #f8f9fc;
       --bg-white: #ffffff;
       --bg-slate: #f8fafc;
-      --bg-blue-card: #f8faff;
+      --bg-blue-card: #f5f8ff;
       --bg-blue-soft: #eff6ff;
-      --bg-dark-services: #050711;
+      --bg-dark-services: #050814;
       --bg-dark-work: #080e1c;
       --bg-dark-footer: #0b1120;
-      --bg-dark-pill: #172554;
-      --bg-dark-btn: #1e293b;
+      --bg-dark-pill: #13224a;
+      --bg-dark-btn: #182338;
+
       --ink: #0b1120;
+      --ink-soft: #1e293b;
       --muted: #475569;
       --muted-light: #94a3b8;
       --blue: #1d4ed8;
       --blue-bright: #2563eb;
+      --blue-ice: #60a5fa;
       --blue-border: #93c5fd;
       --blue-light-border: #bfdbfe;
-      --border-slate: #e2e8f0;
-      --green: #16a34a;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --border-slate: #dce3ee;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
       --font-serif: 'Newsreader', Georgia, serif;
+
+      --container-max: 100%;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -45,103 +53,257 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-hero);
+      background: var(--bg-hero);
       color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
 
     html::-webkit-scrollbar,
-    body::-webkit-scrollbar,
-    *::-webkit-scrollbar {
+    body::-webkit-scrollbar {
       display: none;
       width: 0;
       height: 0;
     }
 
     body {
-      overflow-x: hidden;
-      line-height: 1.5;
+      overflow-x: clip;
+      line-height: 1.55;
+      background: var(--bg-hero);
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { max-width: 100%; display: block; }
 
     .container {
       width: 100%;
-      max-width: 100%;
+      max-width: var(--container-max);
       margin: 0 auto;
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: clamp(20px, 4.4vw, 64px);
+      padding-right: clamp(20px, 4.4vw, 64px);
     }
 
-    @media (min-width: 1024px) {
-      .container {
-        padding-left: clamp(32px, 4.5vw, 72px);
-        padding-right: clamp(32px, 4.5vw, 72px);
-      }
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* ================= 01 · HERO ================= */
+    /* =========================================================================
+       00 · FIXED PROGRESSIVE-BLUR NAVBAR (SEAMLESS MERIDIAN FEATHERED BLUR, NO FRAME!)
+    ========================================================================= */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 20px 0;
+      background: transparent;
+      border: none;
+      transition: padding 0.35s var(--ease-out), color 0.3s ease;
+    }
+
+    /* Seamless progressive backdrop blur veil — ZERO hard edge, ZERO border! */
+    .site-nav::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 132px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.32) 48%, rgba(255, 255, 255, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+      transition: opacity 0.35s var(--ease-out), background 0.35s ease;
+    }
+
+    .site-nav.is-scrolled {
+      padding: 16px 0;
+    }
+
+    .site-nav.is-scrolled::before {
+      opacity: 1;
+    }
+
+    /* Seamless dark progressive blur when scrolled over dark sections (Core Services / Footer) */
+    .site-nav.is-dark {
+      color: #ffffff;
+    }
+
+    .site-nav.is-dark::before {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.28) 50%, rgba(5, 8, 20, 0) 100%);
+    }
+
+    .site-nav.is-dark .brand-mark,
+    .site-nav.is-dark .nav-links {
+      color: #ffffff;
+    }
+
+    .site-nav.is-dark .menu-toggle span {
+      background: #ffffff;
+    }
+
+    .site-nav.is-dark .nav-pill-outline {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .site-nav.is-dark .nav-pill-arrow {
+      background: #ffffff;
+      color: #0a0a0a;
+    }
+
+    .site-nav.is-dark .nav-pill-solid {
+      background: #ffffff;
+      color: #0a0a0a;
+    }
+
+    .site-nav.is-dark .nav-pill-solid:hover {
+      background: var(--blue-ice);
+      color: #050814;
+    }
+
+    /* =========================================================================
+       01 · HERO — MERIDIAN-INSPIRED FULL-VIEWPORT MINIMALIST TOP
+    ========================================================================= */
     .hero-section {
-      background: var(--bg-hero);
-      padding-top: 16px;
-      padding-bottom: 40px;
-    }
-
-    .wordmark {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(54px, 16.5vw, 232px);
-      line-height: 0.9;
-      letter-spacing: -0.045em;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 44%, #ffffff 0%, #f7f8fb 64%, #ffffff 100%);
       color: var(--ink);
-      user-select: none;
-    }
-
-    .hero-rule {
-      height: 1px;
-      background: var(--blue);
-      margin-top: 16px;
-      margin-bottom: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 84px;
+      padding-bottom: 48px;
+      overflow: hidden;
     }
 
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
-    .tagline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .tagline-bars {
-      font-family: var(--font-mono);
+    .brand-mark {
+      font-family: var(--font-sans);
       font-weight: 700;
-      color: var(--blue);
+      font-size: 17px;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: flex-start;
+      user-select: none;
+    }
+
+    .brand-mark sup {
+      font-size: 13px;
+      line-height: 1;
+      margin-left: 2px;
+      color: var(--blue-bright);
     }
 
     .nav-links {
       display: none;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
       font-size: 14px;
       font-weight: 500;
       color: var(--ink);
     }
 
-    .nav-links a:hover { color: var(--blue); }
+    .nav-links a {
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-bright);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 7px 0 18px;
+      border-radius: 999px;
+      border: 1px solid #18181b;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .nav-pill-outline:hover {
+      background: #f4f6fa;
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .nav-pill-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .nav-pill-solid:hover {
+      background: var(--blue-bright);
+      transform: translateY(-1px);
+    }
 
     .menu-toggle {
       display: flex;
@@ -152,16 +314,17 @@
 
     .menu-toggle span {
       display: block;
-      width: 20px;
+      width: 22px;
       height: 1.5px;
       background: var(--ink);
+      transition: transform 0.25s ease;
     }
 
     .mobile-drawer {
       display: none;
       flex-direction: column;
       gap: 12px;
-      padding: 16px 0 8px;
+      padding: 18px 0 12px;
       border-bottom: 1px solid var(--border-slate);
       margin-top: 10px;
     }
@@ -175,145 +338,662 @@
       padding: 4px 0;
     }
 
-    .hero-grid {
+    .hero-center-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(56px, 10vh, 112px) 0 clamp(32px, 5vh, 64px);
+    }
+
+    .hero-headline {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(44px, 7.8vw, 134px);
+      line-height: 1.04;
+      letter-spacing: -0.048em;
+      color: #0a0a0a;
+      max-width: 1580px;
+    }
+
+    /* Meridian-exact word-by-word masked rise on load */
+    .hcl-rise {
+      display: block;
+    }
+
+    .hcl-wd {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+
+    .hcl-wd > span {
+      display: inline-block;
+      animation: hclRise 1.1s cubic-bezier(0.7, 0, 0.3, 1) calc(0.1s + var(--n, 0) * 0.09s) both;
+    }
+
+    @keyframes hclRise {
+      from { transform: translateY(115%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Meridian-exact simultaneous vertical slot-machine swap + animated width morph */
+    .hcl-line2 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .hcl-w {
+      position: relative;
+      display: inline-block;
+      height: 1.28em;
+      overflow: hidden;
+      vertical-align: bottom;
+      transition: width 0.75s cubic-bezier(0.7, 0, 0.3, 1);
+    }
+
+    .hcl-item {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4vw, 20px);
+      white-space: nowrap;
+      height: 1.28em;
+      font-style: normal;
+      transform: translate(-50%, 0);
+      opacity: 1;
+      transition: transform 0.75s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.6s ease;
+    }
+
+    .hcl-item.is-incoming {
+      transform: translate(-50%, 118%);
+      opacity: 0;
+      transition: none;
+    }
+
+    .hcl-item.is-outgoing {
+      transform: translate(-50%, -118%);
+      opacity: 0;
+    }
+
+    /* Glossy iOS-style squircle badge with Meridian's exact bouncy spring pop (cubic-bezier(0.3, 1.6, 0.5, 1)) */
+    .hero-squircle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(50px, 7.1vw, 114px);
+      height: clamp(50px, 7.1vw, 114px);
+      border-radius: 24%;
+      color: #ffffff;
+      box-shadow:
+        0 14px 30px -6px var(--sq-shadow, rgba(37, 99, 235, 0.42)),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      background: var(--sq-bg, linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%));
+      flex-shrink: 0;
+      animation: hclPop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 0.14s both;
+    }
+
+    @keyframes hclPop {
+      0% { transform: scale(0.42) rotate(-18deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+
+    .hero-squircle svg {
+      width: 56%;
+      height: 56%;
+    }
+
+    /* Onlines-inspired interactive ML Canvas backdrop (Hero only) */
+    .hero-section {
+      background: #ffffff;
+    }
+
+    .hero-grid-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-grid-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 42% at 50% 48%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.25) 62%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 84%, #ffffff 100%);
+    }
+
+    .hero-center-stage {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-ml-stage {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1120px) {
+      .hero-ml-stage {
+        display: block;
+      }
+    }
+
+    /* Dynamic Figma-style drawn frames (sharp 0px corners, overlapping concurrent turns) */
+    .hero-frame-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-figma-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      border: 1.25px solid color-mix(in srgb, var(--frame-accent, #2563eb) 52%, transparent);
+      background: color-mix(in srgb, var(--frame-accent, #2563eb) 4%, transparent);
+      border-radius: 0;
+      pointer-events: none;
+      will-change: transform, width, height, opacity;
+      transition: opacity 0.6s var(--ease-out), background 0.3s ease;
+    }
+
+    .hero-figma-frame.is-drawing {
+      opacity: 1;
+      transition: none;
+    }
+
+    .hero-figma-frame.is-revealed {
+      opacity: 1;
+      border-radius: 0;
+      background: rgba(248, 250, 252, 0.72);
+      border-color: color-mix(in srgb, var(--frame-accent, #2563eb) 40%, transparent);
+    }
+
+    .hero-figma-frame.is-fading {
+      opacity: 0;
+      transition: opacity 0.65s var(--ease-out);
+    }
+
+    .figma-frame-label {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 5px);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      color: #94a3b8;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-figma-frame.is-revealed .figma-frame-label {
+      opacity: 0.92;
+    }
+
+    .figma-frame-dim {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 7px);
+      transform: translateX(-50%);
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--frame-accent, #2563eb) 88%, #ffffff);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero-figma-frame.is-drawing .figma-frame-dim {
+      opacity: 0.94;
+    }
+
+    .figma-handle {
+      position: absolute;
+      width: 5.5px;
+      height: 5.5px;
+      background: #ffffff;
+      border: 1.25px solid color-mix(in srgb, var(--frame-accent, #2563eb) 65%, transparent);
+      border-radius: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .hero-figma-frame.is-drawing .figma-handle,
+    .hero-figma-frame.is-revealed .figma-handle {
+      opacity: 0.95;
+    }
+
+    .figma-handle--tl { top: -3.25px; left: -3.25px; }
+    .figma-handle--tr { top: -3.25px; right: -3.25px; }
+    .figma-handle--bl { bottom: -3.25px; left: -3.25px; }
+    .figma-handle--br { bottom: -3.25px; right: -3.25px; }
+
+    .figma-frame-media {
+      position: absolute;
+      inset: 2px;
+      border-radius: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+      background: #f1f5f9;
+    }
+
+    .hero-figma-frame.is-revealed .figma-frame-media {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .figma-frame-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: none;
+    }
+
+    /* 4 Balanced Collaborator Cursors */
+    .hero-ml-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      align-items: flex-start;
+      will-change: transform, opacity;
+      opacity: 0;
+      z-index: 5;
+      transition: opacity 0.55s ease;
+    }
+
+    .hero-ml-cursor.is-ready {
+      opacity: 0.72;
+    }
+
+    .hero-ml-cursor.is-ready.is-active {
+      opacity: 0.96;
+    }
+
+    .hero-ml-cursor-arrow {
+      width: 14px;
+      height: 16px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1.5px 3px rgba(15, 23, 42, 0.16));
+    }
+
+    .hero-ml-cursor-tag {
+      margin-top: 12px;
+      margin-left: 2px;
+      padding: 3px 9.5px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.22);
+    }
+
+    .cursor-ml .hero-ml-cursor-tag        { background: #2563eb; }
+    .cursor-fullstack .hero-ml-cursor-tag { background: #10b981; }
+    .cursor-consult .hero-ml-cursor-tag   { background: #f97316; }
+    .cursor-architect .hero-ml-cursor-tag { background: #8b5cf6; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ml-stage { display: none !important; }
+    }
+
+    /* =========================================================================
+       01A · ABOUT ME — MERIDIAN-INSPIRED PARALLAX EDITORIAL INTRO
+    ========================================================================= */
+    .about-me-section {
+      position: relative;
+      background: #ffffff;
+      color: #0a0a0a;
+      padding: clamp(88px, 12vh, 152px) 0 clamp(96px, 13vh, 160px);
+      overflow: hidden;
+    }
+
+    .about-me-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: clamp(32px, 4.5vw, 68px);
       align-items: center;
-      margin-top: 32px;
+      max-width: 1220px;
+      margin: 0 auto;
     }
 
-    .hero-copy h1 {
+    .founder-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .about-me-copy {
+      will-change: transform;
+    }
+
+    .founder-portrait {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 3 / 4;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background: #f1f5f9;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+    }
+
+    .founder-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .founder-portrait-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(191, 219, 254, 0.8);
+    }
+
+    .founder-portrait-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .founder-monogram {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      background: rgba(37, 99, 235, 0.16);
+      display: grid;
+      place-items: center;
       font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(32px, 4vw, 46px);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: var(--ink);
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.28);
     }
 
-    .hero-copy p {
-      margin-top: 16px;
-      font-size: clamp(15px, 1.4vw, 17px);
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 480px;
+    .founder-portrait-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.85);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 14px;
+    }
+
+    .founder-caption {
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .founder-caption strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0a0a0a;
+    }
+
+    .founder-caption span {
+      display: block;
+      font-size: 13px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    .about-me-copy h2 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(38px, 4.8vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      color: #0a0a0a;
+    }
+
+    .about-me-lead {
+      margin-top: 20px;
+      font-size: clamp(16px, 1.45vw, 19px);
+      line-height: 1.65;
+      color: #52525b;
+      max-width: 560px;
+    }
+
+    .about-me-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid #e4e4e7;
+      max-width: 560px;
+    }
+
+    .about-stat strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0a0a0a;
+    }
+
+    .about-stat span {
+      display: block;
+      font-size: 12px;
+      color: #71717a;
+      margin-top: 3px;
+    }
+
+    @media (min-width: 960px) {
+      .about-me-grid {
+        grid-template-columns: 0.92fr 1.15fr;
+        gap: 72px;
+      }
+      .founder-card {
+        align-items: flex-start;
+      }
+      .founder-caption {
+        width: 100%;
+        max-width: 400px;
+      }
     }
 
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
-      margin-top: 26px;
+      margin-top: clamp(30px, 4.2vh, 46px);
+    }
+
+    .btn-meridian-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 56px;
+      padding: 0 32px;
+      border-radius: 999px;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(10, 10, 10, 0.14);
+      transition: background 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+    }
+
+    .btn-meridian-dark:hover {
+      background: var(--blue-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-meridian-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 56px;
+      padding: 0 30px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d4d8e2;
+      color: #18181b;
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .btn-meridian-light:hover {
+      border-color: #0a0a0a;
+      background: #f8fafc;
+      transform: translateY(-2px);
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
       background: var(--blue-bright);
       color: var(--bg-white);
       font-weight: 600;
       font-size: 14px;
-      padding: 13px 22px;
+      padding: 0 26px;
       border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
+      transition: background 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
     }
 
     .btn-primary:hover {
       background: var(--blue);
-      transform: translateY(-1px);
-    }
-
-    .avail-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-white);
-      border: 1px solid var(--border-slate);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(29, 78, 216, 0.3);
     }
 
     .avail-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulseDot 2.2s infinite;
     }
 
-    .hero-visual {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-visual img {
-      width: 100%;
-      max-width: 760px;
-      height: auto;
-      display: block;
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     @media (min-width: 1024px) {
-      .hero-section { padding-top: 22px; padding-bottom: 56px; }
-      .nav-links { display: flex; }
+      .nav-links,
+      .nav-actions { display: flex; }
       .menu-toggle, .mobile-drawer { display: none !important; }
-      .hero-grid {
-        grid-template-columns: 0.92fr 1.25fr;
-        gap: 32px;
-        margin-top: 44px;
-      }
     }
 
-    /* ================= 01B · CERTS & STACK STRIP ================= */
+    /* =========================================================================
+       01B · CERTIFICATIONS & STACK STRIP
+    ========================================================================= */
     .strip-section {
       background: var(--bg-white);
       border-top: 1px solid var(--border-slate);
       border-bottom: 1px solid var(--border-slate);
-      padding: 22px 0;
+      padding: 24px 0;
     }
 
     .strip-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 20px;
     }
 
     .strip-label {
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       color: var(--muted);
       margin-bottom: 10px;
       display: block;
     }
 
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .cert-pill {
       display: inline-flex;
       align-items: center;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: var(--bg-blue-soft);
-      border: 1px solid var(--blue-border);
+      border: 1px solid var(--blue-light-border);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 500;
       color: var(--blue);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cert-pill:hover {
+      border-color: var(--blue);
+      transform: translateY(-1px);
     }
 
     .stack-badge {
       display: inline-flex;
       align-items: center;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 6px;
       background: var(--bg-slate);
       border: 1px solid var(--border-slate);
@@ -321,6 +1001,12 @@
       font-size: 11px;
       font-weight: 500;
       color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .stack-badge:hover {
+      border-color: var(--blue-border);
+      background: var(--bg-blue-soft);
     }
 
     @media (min-width: 1024px) {
@@ -332,521 +1018,656 @@
       }
     }
 
-    /* ================= 02 · CORE SERVICES — 3D CURVED CYLINDRICAL ROOM ================= */
-    .services-section {
-      position: relative;
-      background-color: #050711;
-      background-image:
-        radial-gradient(ellipse at 50% 48%, rgba(29, 78, 216, 0.22) 0%, rgba(5, 7, 17, 0.94) 68%),
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-      color: var(--bg-white);
-      padding: 56px 0 64px;
-      overflow: hidden;
-    }
-
+    /* =========================================================================
+       02 · SHARED KICKER
+    ========================================================================= */
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--blue-border);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
     }
 
-    .services-top {
+    /* =========================================================================
+       03 · SELECTED WORK — BEAU KELSEY INSPIRED STACKED CARD DECK
+    ========================================================================= */
+    .deck-work-section {
+      position: relative;
+      background: #f4f4f2;
+      color: var(--ink);
+      height: 360vh;
+    }
+
+    .deck-work-section.is-grid-mode {
+      height: auto;
+    }
+
+    .deck-sticky-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 680px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      margin-bottom: 28px;
+      justify-content: center;
+      overflow: hidden;
+      padding: 64px 0 36px;
     }
 
-    .services-top h2 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 4vw, 44px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-top: 6px;
+    .deck-work-section.is-grid-mode .deck-sticky-stage {
+      position: relative;
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      padding: clamp(88px, 8.5vw, 118px) 0 clamp(76px, 8vw, 108px);
     }
 
-    .service-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .srv-tab {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: var(--muted-light);
-      transition: all 0.15s ease;
-    }
-
-    .srv-tab.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: var(--bg-white);
-    }
-
-    .carousel-3d-fullbleed {
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 12px 20px;
-    }
-
-    .carousel-3d {
+    .deck-work-header {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: clamp(20px, 2.8vw, 32px);
+    }
+
+    .deck-work-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      color: #0b1120;
+    }
+
+    /* Stacked Deck Stage */
+    .deck-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      height: clamp(380px, 48vw, 495px);
+      margin: 0 auto;
+    }
+
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transform-origin: center bottom;
+      box-shadow:
+        0 28px 66px rgba(15, 23, 42, 0.14),
+        0 6px 18px rgba(15, 23, 42, 0.07);
+      will-change: transform, opacity;
+    }
+
+    .deck-card.is-front {
+      box-shadow:
+        0 32px 72px rgba(15, 23, 42, 0.17),
+        0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top-right circular frosted ↗ button */
+    .deck-open-btn {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      z-index: 12;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      perspective: 1400px;
-      transform-style: preserve-3d;
-      width: 100%;
+      transition: transform 0.25s var(--ease-out), background 0.22s ease;
     }
 
-    .carousel-side-card {
-      display: none;
-      position: relative;
-      flex: 0 0 22vw;
-      max-width: 340px;
-      height: 380px;
-      border: 1px solid rgba(147, 197, 253, 0.32);
-      background-color: #080e1e;
-      overflow: hidden;
-      padding: 20px;
-      flex-direction: column;
-      justify-content: flex-end;
-      cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, opacity 0.25s ease;
-      opacity: 0.85;
+    .deck-card--light .deck-open-btn {
+      background: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.12);
     }
 
-    .carousel-side-card img {
+    .deck-open-btn:hover {
+      transform: scale(1.08) translate(1px, -1px);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .deck-card--light .deck-open-btn:hover {
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    /* Bottom-left floating white pill (matches Beau Kelsey reference) */
+    .deck-caption-pill {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.72;
+      left: 24px;
+      bottom: 24px;
+      z-index: 12;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+      max-width: calc(100% - 48px);
+      transition: transform 0.3s var(--ease-out);
     }
 
-    .carousel-side-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(5, 7, 17, 0.1) 0%, rgba(5, 7, 17, 0.82) 100%);
+    .deck-card[data-pos="0"]:hover .deck-caption-pill {
+      transform: translateY(-2px);
+    }
+
+    .deck-caption-title {
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 1.35vw, 15.5px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #111827;
+    }
+
+    .deck-caption-brand {
+      font-family: var(--font-sans);
+      font-size: clamp(12.5px, 1.2vw, 14.5px);
+      font-weight: 400;
+      color: #71717a;
+    }
+
+    /* Hide pills on deeper cards in stacked mode so edges stay super clean */
+    .deck-stage:not(.is-grid) .deck-card:not(.is-front) .deck-caption-pill,
+    .deck-stage:not(.is-grid) .deck-card:not(.is-front) .deck-open-btn {
+      opacity: 0;
       pointer-events: none;
     }
 
-    .carousel-side-card.left {
-      transform: translateY(-44px) rotateY(28deg) translateZ(-30px);
-      transform-origin: right center;
-      margin-left: -3.5vw;
+    .deck-caption-pill,
+    .deck-open-btn {
+      transition: opacity 0.28s ease, transform 0.28s var(--ease-out), background 0.22s ease;
     }
 
-    .carousel-side-card.right {
-      transform: translateY(44px) rotateY(-28deg) translateZ(-30px);
-      transform-origin: left center;
-      margin-right: -3.5vw;
+    /* ---- Card Theme 01: FinPulse RAG (Deep Midnight Indigo — matches reference top card) ---- */
+    .deck-card--indigo {
+      background: radial-gradient(circle at 50% 0%, #2a2146 0%, #161426 68%, #100e1c 100%);
+      color: #ffffff;
     }
 
-    .carousel-side-card:hover {
-      border-color: rgba(147, 197, 253, 0.8);
-      opacity: 1;
-    }
-
-    .side-glass-label {
-      position: relative;
-      z-index: 2;
-      background: rgba(8, 14, 30, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(223, 241, 253, 0.3);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .side-glass-label span {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--blue-border);
-      display: block;
-    }
-
-    .side-glass-label strong {
-      font-family: var(--font-display);
-      font-size: 15px;
-      color: var(--bg-white);
-      margin-top: 2px;
-      display: block;
-    }
-
-    .carousel-center-stage {
-      flex: 1 1 100%;
-      max-width: 100%;
-      position: relative;
-      border: 1px solid rgba(147, 197, 253, 0.38);
-      background: #02040a;
-      overflow: hidden;
-      box-shadow: 0 32px 100px rgba(29, 78, 216, 0.28);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .carousel-center-media {
-      position: relative;
-      height: clamp(240px, 38vw, 480px);
-      overflow: hidden;
-    }
-
-    .carousel-center-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.92;
-      display: block;
-    }
-
-    .carousel-center-overlay {
+    .deck-ui-phone {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 42%, rgba(29, 78, 216, 0.14) 0%, rgba(5, 7, 17, 0.88) 86%);
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(510px, 78%);
+      background: linear-gradient(180deg, #322a52 0%, #272042 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.45);
+      padding: 20px clamp(20px, 3vw, 34px) 96px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      text-align: center;
-      padding: 32px 24px;
     }
 
-    .center-display-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(22px, 3.2vw, 46px);
-      letter-spacing: 0.16em;
-      color: var(--bg-white);
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
-    }
-
-    .center-pill-sub {
-      margin-top: 10px;
+    .deck-ui-notch {
+      align-self: center;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: 6px;
-      background: rgba(8, 14, 30, 0.88);
-      border: 1px solid rgba(147, 197, 253, 0.38);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--blue-border);
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(235, 232, 255, 0.92);
+      color: #1e1836;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+      box-shadow: 0 0 0 12px rgba(192, 38, 211, 0.14);
     }
 
-    .services-bottom {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    .deck-ui-rows {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      flex: 1;
     }
 
-    .services-bottom-info h3 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .services-bottom-info p {
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--muted-light);
-      max-width: 620px;
-    }
-
-    .services-bottom-actions {
+    .deck-ui-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: clamp(13px, 1.3vw, 15.5px);
+      font-weight: 500;
+      color: rgba(248, 250, 252, 0.92);
+    }
+
+    .deck-ui-row:last-child {
+      border-bottom: none;
+    }
+
+    .deck-ui-muted {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(203, 213, 225, 0.56);
+    }
+
+    .deck-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(241, 245, 249, 0.9);
+    }
+
+    .deck-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .deck-dot--green { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.65); }
+    .deck-dot--amber { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.65); }
+
+    /* ---- Card Theme 02: VeriScan Vision (Warm Architectural Stone — light contrast peeking card) ---- */
+    .deck-card--stone {
+      background: linear-gradient(160deg, #efede8 0%, #e2dfd7 100%);
+      color: #0f172a;
+    }
+
+    .deck-vision-grid {
+      position: absolute;
+      inset: 34px 34px 96px 34px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 16px;
     }
 
-    .dark-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 5px 9px;
-      border-radius: 4px;
-      background: var(--bg-dark-work);
-      border: 1px solid var(--bg-dark-btn);
-      color: var(--blue-border);
-    }
-
-    .pager-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--bg-white);
-    }
-
-    .pager-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: var(--bg-white);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pager-btn:hover { background: rgba(255, 255, 255, 0.1); }
-
-    .discuss-link {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--bg-white);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-      padding-bottom: 2px;
-    }
-
-    @media (min-width: 1024px) {
-      .services-section { padding: 72px 0 80px; }
-      .services-top {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-      .carousel-3d-fullbleed {
-        padding: 16px 0;
-        overflow: hidden;
-      }
-      .carousel-3d {
-        justify-content: space-between;
-        gap: 3vw;
-      }
-      .carousel-side-card { display: flex; }
-      .carousel-center-stage {
-        flex: 0 0 54vw;
-        max-width: 960px;
-      }
-      .services-bottom {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-    }
-
-    /* ================= 03 · SELECTED WORK — STICKY SCROLL STAGE ================= */
-    .work-section {
-      background: var(--bg-work);
-      padding: 0 0 64px;
+    .deck-vision-panel {
+      background: #111827;
+      border-radius: 18px;
+      padding: 22px;
+      color: #f8fafc;
       position: relative;
       overflow: hidden;
-    }
-
-    .work-topbar-wrap {
-      background: var(--bg-dark-services);
-      color: var(--muted-light);
-      padding: 16px 0;
-      margin-bottom: 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .work-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.06em;
-    }
-
-    .work-stage {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .work-watermark-bg {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      line-height: 0.88;
-    }
-
-    .work-cards-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .work-card-primary {
-      background: var(--blue);
-      color: var(--bg-white);
-      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      box-shadow: 0 24px 60px rgba(11, 17, 32, 0.16);
+      justify-content: space-between;
+      border: 1px solid rgba(15, 23, 42, 0.08);
     }
 
-    .work-card-top {
+    .deck-vision-scan {
+      position: relative;
+      flex: 1;
+      margin: 14px 0;
+      border-radius: 12px;
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(56, 189, 248, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
+        radial-gradient(circle at 60% 45%, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.92));
+      display: grid;
+      place-items: center;
+    }
+
+    .deck-bbox {
+      width: 66%;
+      height: 58%;
+      border: 1.5px solid #38bdf8;
+      border-radius: 6px;
+      position: relative;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+    }
+
+    .deck-bbox::before {
+      content: 'DEFECT_01 · 99.4% · 14.2ms';
+      position: absolute;
+      top: -22px;
+      left: -1px;
+      background: #0284c7;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .deck-vision-side {
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .deck-metric-tile {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
+    }
+
+    .deck-metric-tile span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .deck-metric-tile strong {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+
+    /* ---- Card Theme 03: DemandOS Forecast (Vibrant Editorial Dusk Gradient — rich 3rd peeking edge) ---- */
+    .deck-card--dusk {
+      background:
+        radial-gradient(circle at 18% 85%, rgba(244, 63, 94, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 82% 22%, rgba(59, 130, 246, 0.78) 0%, transparent 52%),
+        linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+      color: #ffffff;
+    }
+
+    .deck-forecast-window {
+      position: absolute;
+      left: 50%;
+      top: 38px;
+      transform: translateX(-50%);
+      width: min(640px, 84%);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 24px 26px;
+      color: #0f172a;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.28);
+    }
+
+    .deck-forecast-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .deck-forecast-top strong {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .deck-forecast-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .deck-forecast-bars {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      align-items: end;
+      gap: 10px;
+      height: 150px;
+      padding: 14px 10px 8px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .deck-bar {
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, #2563eb 0%, #60a5fa 100%);
+      position: relative;
+    }
+
+    .deck-bar.is-pred {
+      background: linear-gradient(180deg, #10b981 0%, #34d399 100%);
+    }
+
+    .deck-forecast-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .deck-forecast-stats b {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* ---- Card Theme 04: VoiceGuard ASR (Crisp Studio White — clean 4th peeking edge) ---- */
+    .deck-card--studio {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .deck-voice-panel {
+      position: absolute;
+      left: 50%;
+      top: 40px;
+      transform: translateX(-50%);
+      width: min(620px, 84%);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+    }
+
+    .deck-wave-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .deck-waveform {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 54px;
+      margin: 14px 0 18px;
+      padding: 0 14px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .deck-waveform i {
+      display: block;
+      width: 4px;
+      border-radius: 99px;
+      background: #2563eb;
+    }
+
+    .deck-transcript-line {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 3px solid #10b981;
+    }
+
+    /* Bottom Circular ⊞ Grid Toggle Button (Beau Kelsey signature) */
+    .deck-controls {
+      margin-top: 98px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 12px;
     }
 
-    .work-card-top h3 {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .work-metric-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.9;
-    }
-
-    .work-preview-box {
-      background: var(--bg-preview);
-      color: var(--ink);
-      padding: 40px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      position: relative;
-    }
-
-    .work-preview-box h4 {
-      font-family: var(--font-display);
-      font-size: clamp(20px, 2.2vw, 26px);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .work-preview-box .mono-sub {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .view-pill {
-      margin-top: 8px;
-      width: 58px;
-      height: 58px;
+    .deck-grid-toggle {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: var(--ink);
-      color: var(--bg-white);
-      font-size: 12px;
-      font-weight: 600;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.25s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .work-card-desc { font-size: 14px; line-height: 1.5; opacity: 0.92; }
-
-    .work-card-dark {
-      background: var(--bg-dark-work);
-      color: var(--bg-white);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+    .deck-grid-toggle:hover {
+      transform: scale(1.07);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
     }
 
-    .work-card-light {
-      background: var(--bg-white);
-      border: 1px solid var(--border-slate);
-      color: var(--ink);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+    .deck-grid-toggle[aria-pressed="true"] {
+      background: #0f172a;
+      color: #ffffff;
     }
 
-    @media (min-width: 1024px) {
-      .work-section { padding: 48px 0 88px; }
-      .work-stage {
-        min-height: 680px;
-        display: block;
-      }
-      .work-watermark-bg {
-        font-size: clamp(180px, 23vw, 340px);
-        position: absolute;
-        left: -10px;
-        top: 60px;
-        pointer-events: none;
-        user-select: none;
-      }
-      .work-cards-stack {
-        position: relative;
-        z-index: 2;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        align-items: start;
-      }
-      .work-card-primary {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-      }
-      .work-card-dark {
-        grid-column: 1;
-        grid-row: 2;
-        margin-top: 140px;
-      }
-      .work-card-light {
-        grid-column: 1;
-        grid-row: 3;
+    .deck-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #64748b;
+    }
+
+    /* ---- 2x2 Grid Mode (.is-grid) ---- */
+    .deck-stage.is-grid {
+      max-width: 1140px;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .deck-stage.is-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    /* ================= 04 · PROCESS SWISS LEDGER ================= */
+    .deck-stage.is-grid .deck-card {
+      position: relative;
+      inset: auto;
+      height: 390px;
+      transform: none !important;
+      opacity: 1 !important;
+      z-index: 1 !important;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+    }
+
+    .deck-stage.is-grid .deck-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 26px 56px rgba(15, 23, 42, 0.15);
+    }
+
+    .deck-stage.is-grid .deck-caption-pill,
+    .deck-stage.is-grid .deck-open-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .deck-stage.is-grid ~ .deck-controls {
+      margin-top: 38px;
+    }
+
+    @media (max-width: 640px) {
+      .deck-stage {
+        height: 410px;
+      }
+      .deck-vision-grid {
+        grid-template-columns: 1fr;
+        inset: 22px 20px 88px 20px;
+      }
+      .deck-vision-side {
+        display: none;
+      }
+      .deck-caption-pill {
+        left: 16px;
+        bottom: 16px;
+        padding: 10px 16px;
+      }
+      .deck-open-btn {
+        top: 16px;
+        right: 16px;
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    /* =========================================================================
+       04 · PROCESS — SWISS LEDGER
+    ========================================================================= */
     .process-section {
       background: var(--bg-white);
-      padding: 56px 0 64px;
+      padding: clamp(64px, 7vw, 104px) 0;
     }
 
     .process-head {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 36px;
     }
 
     .process-head h2 {
       font-family: var(--font-display);
-      font-size: clamp(28px, 3.6vw, 40px);
+      font-size: clamp(30px, 3.8vw, 44px);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
 
     .process-row {
       border-top: 1px solid var(--border-slate);
-      padding: 20px 0;
+      padding: 22px 12px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 10px;
+      transition: background 0.25s ease, padding-left 0.25s var(--ease-out);
     }
 
     .process-row:last-child { border-bottom: 1px solid var(--border-slate); }
+
+    .process-row:hover {
+      background: var(--bg-blue-card);
+      padding-left: 20px;
+    }
 
     .process-title-wrap {
       display: flex;
@@ -855,24 +1676,23 @@
       gap: 12px;
     }
 
-    .process-num-title { display: flex; align-items: baseline; gap: 14px; }
-    .process-num { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--blue); }
-    .process-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
-    .process-week { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-    .process-desc { font-size: 14px; color: var(--muted); }
+    .process-num-title { display: flex; align-items: baseline; gap: 16px; }
+    .process-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--blue); }
+    .process-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .process-week { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+    .process-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
     @media (min-width: 1024px) {
-      .process-section { padding: 80px 0; }
       .process-head {
         flex-direction: row;
         align-items: baseline;
         justify-content: space-between;
       }
       .process-row {
-        grid-template-columns: 320px 1fr 110px;
+        grid-template-columns: 310px 1fr 120px;
         align-items: center;
-        gap: 24px;
-        padding: 24px 0;
+        gap: 28px;
+        padding: 26px 14px;
       }
       .process-week-mobile { display: none; }
       .process-week-desktop { display: block; text-align: right; }
@@ -880,10 +1700,12 @@
 
     @media (max-width: 1023px) { .process-week-desktop { display: none; } }
 
-    /* ================= 05 · TESTIMONIALS BENTO ================= */
+    /* =========================================================================
+       05 · CLIENT LOGOS & BENTO TESTIMONIALS
+    ========================================================================= */
     .clients-section {
       background: var(--bg-hero);
-      padding: 56px 0 64px;
+      padding: clamp(64px, 7vw, 96px) 0;
     }
 
     .client-logos {
@@ -891,83 +1713,83 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 16px 0 36px;
+      gap: 20px;
+      padding: 12px 0 36px;
       border-bottom: 1px solid var(--border-slate);
-      margin-bottom: 36px;
+      margin-bottom: 44px;
     }
 
     .client-logos span {
       font-family: var(--font-mono);
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       color: var(--muted);
+      transition: color 0.2s ease;
     }
+
+    .client-logos span:hover { color: var(--ink); }
 
     .clients-head {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .clients-head h2 {
       font-family: var(--font-display);
-      font-size: clamp(28px, 3.6vw, 40px);
+      font-size: clamp(30px, 3.8vw, 44px);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
 
     .bento-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 20px;
+    }
+
+    .bento-card,
+    .bento-card-dark,
+    .bento-card-rating,
+    .bento-card-share {
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
     }
 
     .bento-card {
       background: var(--bg-white);
       border: 1px solid var(--border-slate);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+    }
+
+    .bento-card:hover,
+    .bento-card-dark:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
     }
 
     .bento-card-dark {
-      background: var(--bg-dark-work);
-      border: 1px solid var(--bg-dark-work);
+      background: var(--bg-dark-footer);
+      border: 1px solid rgba(147, 197, 253, 0.16);
       color: var(--bg-white);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      box-shadow: 0 18px 44px rgba(11, 17, 32, 0.16);
     }
 
     .bento-card-rating {
       background: var(--bg-blue-soft);
       border: 1px solid var(--blue-light-border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
     }
 
     .bento-card-share {
       background: var(--bg-white);
       border: 1.5px dashed var(--blue-border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
     }
 
     .bento-top {
@@ -979,23 +1801,27 @@
 
     .quote-mark {
       font-family: var(--font-serif);
-      font-size: 28px;
-      line-height: 1;
+      font-size: 34px;
+      line-height: 0.8;
       color: var(--blue);
     }
 
     .quote-text {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 16px;
-      line-height: 1.5;
+      font-size: clamp(16px, 1.35vw, 19px);
+      line-height: 1.55;
     }
 
-    .author-row { display: flex; align-items: center; gap: 10px; }
+    .bento-col-7 .quote-text {
+      font-size: clamp(18px, 1.55vw, 21px);
+    }
+
+    .author-row { display: flex; align-items: center; gap: 12px; }
 
     .avatar {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--bg-blue-soft);
       border: 1px solid var(--blue-light-border);
@@ -1004,18 +1830,18 @@
       justify-content: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--blue);
       flex-shrink: 0;
     }
 
     .avatar-dark {
       background: var(--bg-dark-pill);
-      border-color: var(--blue);
+      border-color: var(--blue-bright);
       color: var(--blue-border);
     }
 
-    .author-name { font-size: 13px; font-weight: 600; }
+    .author-name { font-size: 13px; font-weight: 700; }
     .author-role { font-size: 12px; color: var(--muted); }
     .bento-card-dark .author-role { color: var(--muted-light); }
 
@@ -1028,29 +1854,40 @@
 
     .share-input {
       flex: 1;
-      min-width: 160px;
-      padding: 10px 12px;
-      border-radius: 8px;
+      min-width: 170px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
       border: 1px solid var(--border-slate);
       background: var(--bg-slate);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink);
       outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .share-input:focus { border-color: var(--blue); }
+    .share-input:focus {
+      border-color: var(--blue-bright);
+      background: var(--bg-white);
+    }
 
     .share-btn {
-      padding: 10px 14px;
+      height: 42px;
+      padding: 0 18px;
       border-radius: 999px;
       background: var(--blue-bright);
       color: var(--bg-white);
       font-size: 12px;
       font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .share-btn:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
     }
 
     @media (min-width: 1024px) {
-      .clients-section { padding: 80px 0 88px; }
       .clients-head {
         flex-direction: row;
         align-items: baseline;
@@ -1058,79 +1895,101 @@
       }
       .bento-grid {
         grid-template-columns: repeat(12, 1fr);
-        gap: 20px;
       }
       .bento-col-7 { grid-column: span 7; }
       .bento-col-5 { grid-column: span 5; }
       .bento-col-4 { grid-column: span 4; }
       .bento-col-3 { grid-column: span 3; }
+      .bento-col-12 { grid-column: span 12; }
     }
 
-    /* ================= 06 · ABOUT & TECH STACK ================= */
+    /* =========================================================================
+       06 · ABOUT, ENGAGEMENT & TECH STACK
+    ========================================================================= */
     .about-section {
       background: var(--bg-white);
-      padding: 56px 0 64px;
+      padding: clamp(64px, 7vw, 100px) 0;
     }
 
     .about-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .about-copy h2 {
       font-family: var(--font-display);
-      font-size: clamp(26px, 3.2vw, 36px);
+      font-size: clamp(28px, 3.3vw, 38px);
       font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin-top: 8px;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-top: 10px;
     }
 
-    .about-copy p {
-      margin-top: 14px;
-      font-size: 14px;
-      line-height: 1.6;
+    .about-copy > div > p {
+      margin-top: 16px;
+      font-size: 15px;
+      line-height: 1.65;
       color: var(--muted);
     }
 
     .engagement-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 24px;
+      gap: 16px;
+      margin-top: 28px;
     }
 
     .engage-card {
       background: var(--bg-blue-card);
       border: 1px solid var(--blue-light-border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.25s var(--ease-out);
     }
 
-    .engage-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
-    .engage-card p { margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .engage-card:hover {
+      border-color: var(--blue-bright);
+      transform: translateY(-2px);
+    }
+
+    .engage-card h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; }
+    .engage-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
 
     .stack-matrix {
       background: var(--bg-blue-card);
       border: 1.5px solid var(--blue-border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 18px;
     }
 
-    .matrix-title { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); }
+    .matrix-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
 
     .matrix-group-label {
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       color: var(--muted);
       margin-bottom: 8px;
       display: block;
@@ -1138,12 +1997,18 @@
 
     .matrix-pill {
       font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 5px 9px;
+      font-size: 11px;
+      padding: 6px 10px;
       border-radius: 6px;
       background: var(--bg-white);
       border: 1px solid var(--border-slate);
       color: var(--ink);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .matrix-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
     }
 
     @media (min-width: 768px) {
@@ -1151,77 +2016,110 @@
     }
 
     @media (min-width: 1024px) {
-      .about-section { padding: 80px 0 88px; }
-      .about-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 44px; }
     }
 
-    /* ================= 07 · CONTACT CTA & FOOTER ================= */
+    /* =========================================================================
+       07 · CONTACT CTA & FOOTER
+    ========================================================================= */
     .footer-section {
-      background: var(--bg-dark-footer);
+      position: relative;
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 55%),
+        var(--bg-dark-footer);
       color: var(--bg-white);
-      padding: 64px 0 36px;
+      padding: clamp(68px, 8vw, 108px) 0 40px;
+      overflow: hidden;
     }
 
     .booking-pill {
       display: inline-flex;
-      padding: 7px 14px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: var(--bg-dark-pill);
-      border: 1px solid #3b82f6;
+      border: 1px solid rgba(96, 165, 250, 0.45);
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 500;
       color: var(--blue-border);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
+    }
+
+    .booking-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
     }
 
     .footer-cta-block h2 {
       font-family: var(--font-display);
-      font-size: clamp(30px, 4.5vw, 48px);
+      font-size: clamp(32px, 4.8vw, 56px);
       font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-top: 18px;
-      max-width: 680px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-top: 22px;
+      max-width: 720px;
     }
 
     .footer-cta-block p {
-      margin-top: 14px;
-      font-size: 15px;
-      color: var(--muted-light);
+      margin-top: 16px;
+      font-size: 16px;
+      color: #cbd5e1;
       max-width: 560px;
+      line-height: 1.6;
     }
 
-    .footer-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .footer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .footer-buttons .btn-primary,
+    .footer-buttons .btn-email {
+      height: 56px;
+      padding: 0 28px;
+    }
 
     .btn-email {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 22px;
+      gap: 8px;
       border-radius: 999px;
       background: var(--bg-dark-btn);
-      border: 1.5px solid #60a5fa;
+      border: 1.5px solid var(--blue-ice);
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 500;
       color: var(--bg-white);
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .btn-email:hover {
+      background: rgba(37, 99, 235, 0.25);
+      transform: translateY(-2px);
     }
 
     .footer-bottom {
-      margin-top: 56px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 68px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       font-size: 12px;
-      color: var(--muted-light);
+      color: #cbd5e1;
     }
 
-    .footer-copy { font-family: var(--font-mono); font-size: 11px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a:hover { color: var(--bg-white); }
+    .footer-copy { font-family: var(--font-mono); font-size: 11px; color: var(--muted-light); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-family: var(--font-mono); font-size: 12px; }
+    .footer-links a { transition: color 0.2s ease; }
+    .footer-links a:hover { color: var(--blue-ice); }
 
     @media (min-width: 1024px) {
       .footer-bottom {
@@ -1230,28 +2128,133 @@
         justify-content: space-between;
       }
     }
+
+    /* =========================================================================
+       CASE STUDY MODAL (SHARP SWISS EDITORIAL)
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 20, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-white);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      padding: clamp(24px, 3vw, 38px);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      animation: modalIn 0.28s var(--ease-out);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-slate);
+      color: var(--ink);
+    }
+    .modal-close:hover { background: var(--ink); color: var(--bg-white); }
+
+    .modal-metric-box {
+      margin: 20px 0;
+      padding: 18px 20px;
+      background: var(--bg-blue-soft);
+      border-left: 3px solid var(--blue);
+    }
+
+    .modal-metric-box strong {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--blue);
+      display: block;
+    }
+
+    .modal-body-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Copy toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: var(--bg-white);
+      border: 1px solid var(--blue-ice);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
 
-  <!-- 01 · HERO -->
-  <header class="hero-section">
+  <!-- =====================================================================
+       00 · FIXED GLASS NAVBAR
+  ===================================================================== -->
+  <div class="site-nav" id="siteNav">
     <div class="container">
-      <div class="wordmark">BismaYoga.</div>
-      <div class="hero-rule"></div>
-
       <nav class="nav-bar" aria-label="Primary">
-        <div class="tagline">
-          <span class="tagline-bars">///</span>
-          <span>Independent Machine Learning Engineer — Production AI &amp; LLM Systems</span>
-        </div>
+        <a href="#" class="brand-mark">BISMAYOGA<sup>°</sup></a>
 
         <div class="nav-links">
-          <a href="#services">services</a>
-          <a href="#work">work</a>
-          <a href="#process">process</a>
-          <a href="#about">about</a>
-          <a href="#contact">contact</a>
+          <a href="#about-me">About</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#work" class="nav-pill-outline">
+            <span class="avail-dot"></span>
+            <span>Available Q2 2026</span>
+            <span class="nav-pill-arrow">↓</span>
+          </a>
+          <a href="#contact" class="nav-pill-solid">Book a call</a>
         </div>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
@@ -1261,256 +2264,345 @@
       </nav>
 
       <div class="mobile-drawer" id="mobileDrawer">
-        <a href="#services">01 · services</a>
-        <a href="#work">02 · work</a>
-        <a href="#process">03 · process</a>
-        <a href="#about">04 · about</a>
-        <a href="#contact">05 · contact</a>
+        <a href="#about-me">About</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Book a call</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       01 · HERO — MERIDIAN-INSPIRED FULL-VIEWPORT MINIMALIST TOP
+  ===================================================================== -->
+  <header class="hero-section" id="heroSection">
+    <canvas class="hero-grid-canvas" id="heroGridCanvas" aria-hidden="true"></canvas>
+    <div class="hero-grid-mask" aria-hidden="true"></div>
+
+    <!-- Minimalist Figma Canvas: 4 cursors overlapping to draw sharp video frames -->
+    <div class="hero-ml-stage" id="heroMlStage" aria-hidden="true">
+      <div class="hero-frame-layer" id="heroFrameLayer"></div>
+
+      <!-- 4 Collaborator Cursors -->
+      <div class="hero-ml-cursor cursor-ml" id="cursorMl">
+        <svg class="hero-ml-cursor-arrow" viewBox="0 0 16 18" fill="none">
+          <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="hero-ml-cursor-tag">ML Engineer</span>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1>Production ML &amp; AI systems,<br />built to ship.</h1>
-          <p>Designing and deploying reliable LLM pipelines, computer vision, and MLOps for product teams.</p>
-          <div class="hero-cta-row">
-            <a href="#contact" class="btn-primary">Book a Discovery Call &nbsp;↗</a>
-            <span class="avail-pill"><span class="avail-dot"></span>Available Q2 2026</span>
-          </div>
-        </div>
+      <div class="hero-ml-cursor cursor-fullstack" id="cursorFullstack">
+        <svg class="hero-ml-cursor-arrow" viewBox="0 0 16 18" fill="none">
+          <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#10b981" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="hero-ml-cursor-tag">Fullstack Dev</span>
+      </div>
 
-        <div class="hero-visual">
-          <img src="./assets/hero-isometric.svg" alt="Minimalist ML Neural Tensor Architecture" />
-        </div>
+      <div class="hero-ml-cursor cursor-consult" id="cursorConsult">
+        <svg class="hero-ml-cursor-arrow" viewBox="0 0 16 18" fill="none">
+          <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#f97316" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="hero-ml-cursor-tag">Tech Consultant</span>
+      </div>
+
+      <div class="hero-ml-cursor cursor-architect" id="cursorArchitect">
+        <svg class="hero-ml-cursor-arrow" viewBox="0 0 16 18" fill="none">
+          <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="hero-ml-cursor-tag">AI Architect</span>
+      </div>
+    </div>
+
+    <div class="container hero-center-stage">
+      <h1 class="hero-headline" aria-label="I help you cut repetitive work, ship AI features, predict trends, scale operations, and spot anomalies">
+        <span class="hcl-rise">
+          <span class="hcl-wd"><span style="--n: 0;">I</span></span>
+          <span class="hcl-wd"><span style="--n: 1;">help</span></span>
+          <span class="hcl-wd"><span style="--n: 2;">you</span></span>
+        </span>
+        <span class="hcl-line2">
+          <span class="hcl-w" id="heroSlotWindow" aria-live="polite"></span>
+        </span>
+      </h1>
+
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn-meridian-dark">Book a call <span>→</span></a>
+        <a href="#work" class="btn-meridian-light">See my work</a>
       </div>
     </div>
   </header>
 
-  <!-- 01B · CERTIFICATIONS & CORE TECH STACK -->
-  <section class="strip-section" aria-label="Certifications and Core Tech Stack">
+  <!-- =====================================================================
+       01A · ABOUT ME — MERIDIAN-INSPIRED EDITORIAL INTRO
+  ===================================================================== -->
+  <section class="about-me-section" id="about-me">
     <div class="container">
-      <div class="strip-grid">
-        <div>
-          <span class="strip-label">CERTIFICATIONS</span>
-          <div class="pill-wrap">
-            <span class="cert-pill">AWS ML Specialty</span>
-            <span class="cert-pill">GCP Pro ML Engineer</span>
-            <span class="cert-pill">TensorFlow Certified</span>
-            <span class="cert-pill">DeepLearning.AI</span>
+      <div class="about-me-grid">
+        <div class="founder-card" id="aboutMePortrait">
+          <div class="founder-portrait">
+            <img src="./assets/about-portrait.jpg" alt="I Kadek Bisma Yoga" />
           </div>
-        </div>
-        <div>
-          <span class="strip-label">CORE TECH STACK</span>
-          <div class="pill-wrap">
-            <span class="stack-badge">PyTorch</span>
-            <span class="stack-badge">LangGraph</span>
-            <span class="stack-badge">vLLM</span>
-            <span class="stack-badge">TensorRT</span>
-            <span class="stack-badge">Qdrant</span>
-            <span class="stack-badge">Kubernetes</span>
-            <span class="stack-badge">FastAPI</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 · CORE SERVICES — CURVED 3D CAROUSEL -->
-  <section class="services-section" id="services">
-    <div class="container">
-      <div class="services-top">
-        <div>
-          <span class="section-kicker">CORE SERVICES</span>
-          <h2>What I build.</h2>
-        </div>
-        <div class="service-tabs" role="tablist">
-          <button class="srv-tab active" data-index="0" role="tab" aria-selected="true">01 AI &amp; LLM</button>
-          <button class="srv-tab" data-index="1" role="tab" aria-selected="false">02 Computer Vision</button>
-          <button class="srv-tab" data-index="2" role="tab" aria-selected="false">03 Automation</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="carousel-3d-fullbleed" id="carouselStage">
-      <div class="carousel-3d">
-        <div class="carousel-side-card left" id="sideLeft">
-          <img id="sideLeftImg" src="./assets/service-automation.png" alt="Workflow Automation" />
-          <div class="side-glass-label">
-            <span id="sideLeftKicker">03 · AUTOMATION</span>
-            <strong id="sideLeftTitle">Workflow Automation</strong>
+          <div class="founder-caption">
+            <strong>I Kadek Bisma Yoga</strong>
+            <span>Independent Machine Learning Engineer</span>
           </div>
         </div>
 
-        <div class="carousel-center-stage">
-          <div class="carousel-center-media">
-            <img id="centerImg" src="./assets/core-services.png" alt="Core Services Infrastructure Preview" />
-            <div class="carousel-center-overlay">
-              <div class="center-display-title" id="centerDisplay">CUSTOM AI &amp; LLM</div>
-              <div class="center-pill-sub" id="centerPill">01 · RAG &amp; AGENTS &nbsp;·&nbsp; Production Systems /</div>
+        <div class="about-me-copy" id="aboutMeCopy">
+          <h2>About me</h2>
+          <p class="about-me-lead">
+            I started building machine learning systems in Bali with one goal: turning complex AI research into fast, dependable products that actually ship. I work directly with founders and engineering teams—no agency layers, just clean models and production code.
+          </p>
+          <div class="about-me-stats">
+            <div class="about-stat">
+              <strong>6+ yrs</strong>
+              <span>Production ML &amp; AI</span>
+            </div>
+            <div class="about-stat">
+              <strong>12+</strong>
+              <span>Systems deployed</span>
+            </div>
+            <div class="about-stat">
+              <strong>&lt; 24h</strong>
+              <span>Direct response</span>
             </div>
           </div>
         </div>
-
-        <div class="carousel-side-card right" id="sideRight">
-          <img id="sideRightImg" src="./assets/service-vision.png" alt="Computer Vision" />
-          <div class="side-glass-label">
-            <span id="sideRightKicker">02 · VISION</span>
-            <strong id="sideRightTitle">Computer Vision</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="services-bottom">
-        <div class="services-bottom-info">
-          <span class="section-kicker" id="srvBadge">01 / 03 · AI &amp; LLM SYSTEMS</span>
-          <h3 id="srvTitle">Custom AI &amp; LLM Systems</h3>
-          <p id="srvDesc">Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.</p>
-          <div class="pill-wrap" id="srvTags" style="margin-top: 14px;">
-            <span class="dark-tag">LangGraph</span>
-            <span class="dark-tag">vLLM</span>
-            <span class="dark-tag">Qdrant</span>
-            <span class="dark-tag">RAGAS Eval</span>
-          </div>
-        </div>
-
-        <div class="services-bottom-actions">
-          <div class="pager-controls">
-            <button class="pager-btn" id="prevSrv" aria-label="Previous service">←</button>
-            <span id="srvCounter">01 / 03</span>
-            <button class="pager-btn" id="nextSrv" aria-label="Next service">→</button>
-          </div>
-          <a href="#contact" class="discuss-link">Discuss this service ↗</a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 · SELECTED WORK — STICKY STAGE -->
-  <section class="work-section" id="work">
-    <div class="work-topbar-wrap">
+  <!-- =====================================================================
+       03 · SELECTED WORK — BEAU KELSEY SCROLL-DRIVEN STACKED CARD DECK
+  ===================================================================== -->
+  <section class="deck-work-section" id="work">
+    <div class="deck-sticky-stage">
       <div class="container">
-        <div class="work-topbar">
-          <span>01 / VERISCAN VISION &nbsp;·&nbsp; 60 FPS EDGE AI &nbsp;·&nbsp; -41% FALSE REJECTS</span>
-          <span>SELECTED WORK (04) &nbsp;·&nbsp; SCROLL TO EXPLORE</span>
+        <div class="deck-work-header reveal">
+          <h2>Selected work.</h2>
+        </div>
+
+        <div class="deck-stage-wrap">
+        <div class="deck-stage" id="workDeckStage">
+          <!-- Card 01: FinPulse RAG (Deep Midnight Indigo) -->
+          <article class="deck-card deck-card--indigo" data-case="finpulse" data-pos="0" aria-label="FinPulse RAG case study">
+            <button class="deck-open-btn" type="button" data-open-case="finpulse" aria-label="Open FinPulse RAG case study">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </button>
+
+            <div class="deck-ui-phone" aria-hidden="true">
+              <div class="deck-ui-notch">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l2.5 2.5L16 9"></path></svg>
+                <span>FinPulse RAG</span>
+              </div>
+              <div class="deck-ui-rows">
+                <div class="deck-ui-row">
+                  <span>Cross-document grounding</span>
+                  <span class="deck-status-pill"><span class="deck-dot deck-dot--green"></span>96.4%</span>
+                </div>
+                <div class="deck-ui-row">
+                  <span>Retrieval &amp; citation audit</span>
+                  <span class="deck-status-pill"><span class="deck-dot deck-dot--green"></span>CLEAR</span>
+                </div>
+                <div class="deck-ui-row">
+                  <span>Regulatory PDF corpus</span>
+                  <span class="deck-ui-muted">120,000 indexed</span>
+                </div>
+                <div class="deck-ui-row">
+                  <span>Hallucination guardrails</span>
+                  <span class="deck-status-pill"><span class="deck-dot deck-dot--green"></span>0 FLAGS</span>
+                </div>
+                <div class="deck-ui-row">
+                  <span>Nightly RAGAS drift check</span>
+                  <span class="deck-status-pill"><span class="deck-dot deck-dot--amber"></span>2 ALERTS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-caption-pill">
+              <span class="deck-caption-title">Grounded AI compliance for 400+ analysts</span>
+              <span class="deck-caption-brand">FinPulse RAG</span>
+            </div>
+          </article>
+
+          <!-- Card 02: VeriScan Vision (Warm Architectural Stone) -->
+          <article class="deck-card deck-card--stone deck-card--light" data-case="veriscan" data-pos="1" aria-label="VeriScan Vision case study">
+            <button class="deck-open-btn" type="button" data-open-case="veriscan" aria-label="Open VeriScan Vision case study">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </button>
+
+            <div class="deck-vision-grid" aria-hidden="true">
+              <div class="deck-vision-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;color:#94a3b8;">
+                  <span>EDGE CAM · LINE 04</span>
+                  <span style="color:#34d399;">● LIVE 60 FPS</span>
+                </div>
+                <div class="deck-vision-scan">
+                  <div class="deck-bbox"></div>
+                </div>
+                <div style="font-family:var(--font-mono);font-size:10px;color:#cbd5e1;">TENSORRT FP16 · JETSON ORIN AGX · ZERO DOWNTIME</div>
+              </div>
+              <div class="deck-vision-side">
+                <div class="deck-metric-tile">
+                  <span>False Reject Rate</span>
+                  <strong>−41%</strong>
+                </div>
+                <div class="deck-metric-tile">
+                  <span>Frame Latency</span>
+                  <strong>14.2ms</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-caption-pill">
+              <span class="deck-caption-title">60 FPS edge defect inspection at factory scale</span>
+              <span class="deck-caption-brand">VeriScan Vision</span>
+            </div>
+          </article>
+
+          <!-- Card 03: DemandOS Forecast (Vibrant Editorial Dusk Gradient) -->
+          <article class="deck-card deck-card--dusk" data-case="demandos" data-pos="2" aria-label="DemandOS Forecast case study">
+            <button class="deck-open-btn" type="button" data-open-case="demandos" aria-label="Open DemandOS Forecast case study">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </button>
+
+            <div class="deck-forecast-window" aria-hidden="true">
+              <div class="deck-forecast-top">
+                <strong>Multi-Warehouse SKU Forecast</strong>
+                <span class="deck-forecast-tag">● 99.1% FILL RATE</span>
+              </div>
+              <div class="deck-forecast-bars">
+                <div class="deck-bar" style="height:46%"></div>
+                <div class="deck-bar" style="height:62%"></div>
+                <div class="deck-bar" style="height:54%"></div>
+                <div class="deck-bar" style="height:74%"></div>
+                <div class="deck-bar" style="height:68%"></div>
+                <div class="deck-bar is-pred" style="height:82%"></div>
+                <div class="deck-bar is-pred" style="height:91%"></div>
+                <div class="deck-bar is-pred" style="height:78%"></div>
+              </div>
+              <div class="deck-forecast-stats">
+                <span>SAVINGS <b>$1.4M / YR</b></span>
+                <span>COVERAGE <b>24,000+ SKUs</b></span>
+                <span>MODEL <b>LIGHTGBM + TFT</b></span>
+              </div>
+            </div>
+
+            <div class="deck-caption-pill">
+              <span class="deck-caption-title">Predicting demand across 24,000+ retail SKUs</span>
+              <span class="deck-caption-brand">DemandOS</span>
+            </div>
+          </article>
+
+          <!-- Card 04: VoiceGuard ASR (Crisp Studio White) -->
+          <article class="deck-card deck-card--studio deck-card--light" data-case="voiceguard" data-pos="3" aria-label="VoiceGuard ASR case study">
+            <button class="deck-open-btn" type="button" data-open-case="voiceguard" aria-label="Open VoiceGuard ASR case study">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </button>
+
+            <div class="deck-voice-panel" aria-hidden="true">
+              <div class="deck-wave-row">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:600;color:#0f172a;">LIVE CALL STREAM · ID / EN</span>
+                <span class="deck-forecast-tag">● 3.8% WER · COMPLIANT</span>
+              </div>
+              <div class="deck-waveform">
+                <i style="height:18px"></i><i style="height:34px"></i><i style="height:26px"></i><i style="height:44px"></i>
+                <i style="height:22px"></i><i style="height:38px"></i><i style="height:48px"></i><i style="height:28px"></i>
+                <i style="height:16px"></i><i style="height:40px"></i><i style="height:32px"></i><i style="height:20px"></i>
+                <i style="height:42px"></i><i style="height:30px"></i><i style="height:18px"></i><i style="height:36px"></i>
+                <i style="height:24px"></i><i style="height:14px"></i><i style="height:32px"></i><i style="height:20px"></i>
+              </div>
+              <div class="deck-transcript-line">
+                “Konfirmasi verifikasi identitas selesai — disclosure policy terdeteksi dalam <strong>1.4s</strong> tanpa pelanggaran skrip.”
+              </div>
+            </div>
+
+            <div class="deck-caption-pill">
+              <span class="deck-caption-title">Real-time bilingual compliance for 12k daily calls</span>
+              <span class="deck-caption-brand">VoiceGuard ASR</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="deck-controls">
+          <button class="deck-grid-toggle" id="deckGridToggle" type="button" aria-pressed="false" aria-label="Toggle grid view" title="Toggle grid view">
+            <svg id="deckGridIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.6"></rect>
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"></rect>
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"></rect>
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"></rect>
+            </svg>
+          </button>
         </div>
       </div>
-    </div>
-
-    <div class="container">
-
-      <div class="work-stage">
-        <div class="work-watermark-bg">WORK</div>
-
-        <div class="work-cards-stack">
-          <article class="work-card-primary">
-            <div class="work-card-top">
-              <div>
-                <h3>FinPulse RAG</h3>
-                <span class="work-metric-tag">LLM &amp; Agentic AI · Fintech</span>
-              </div>
-              <span class="work-metric-tag">68% FASTER RESEARCH</span>
-            </div>
-
-            <div class="work-preview-box">
-              <h4>96.4% GROUNDED<br />CITATION ACCURACY</h4>
-              <span class="mono-sub">LANGGRAPH · VLLM · QDRANT · RAGAS</span>
-              <span class="view-pill">View</span>
-            </div>
-
-            <p class="work-card-desc">Multi-document regulatory compliance assistant with hybrid vector search serving 400+ fintech analysts.</p>
-          </article>
-
-          <article class="work-card-dark">
-            <div class="work-card-top">
-              <div>
-                <h3>DemandOS Forecast</h3>
-                <span class="work-metric-tag" style="color: var(--muted-light);">Time-Series ML · Retail</span>
-              </div>
-              <span class="work-metric-tag" style="color: var(--blue-border);">$1.4M SAVED / YR</span>
-            </div>
-            <p class="work-card-desc" style="color: var(--muted-light);">SKU-level demand forecasting pipeline reducing excess inventory across multi-region warehouses.</p>
-          </article>
-
-          <article class="work-card-light">
-            <div class="work-card-top">
-              <div>
-                <h3>VeriScan Vision</h3>
-                <span class="work-metric-tag" style="color: var(--muted);">Computer Vision · Edge</span>
-              </div>
-              <span class="work-metric-tag" style="color: var(--blue);">60 FPS EDGE AI</span>
-            </div>
-            <p class="work-card-desc" style="color: var(--muted);">TensorRT-accelerated quality inspection deployed at the factory edge with -41% false rejects.</p>
-          </article>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 · PROCESS SWISS LEDGER -->
+  <!-- =====================================================================
+       04 · PROCESS — SWISS LEDGER
+  ===================================================================== -->
   <section class="process-section" id="process">
     <div class="container">
-      <div class="process-head">
+      <div class="process-head reveal">
         <h2>How we work.</h2>
-        <span class="section-kicker" style="color: var(--blue);">04 PHASES · TYPICAL TIMELINE 2–6 WEEKS</span>
+        <span class="section-kicker" style="color: var(--blue);">TYPICAL TIMELINE 2–6 WEEKS</span>
       </div>
 
       <div class="process-list">
-        <div class="process-row">
+        <div class="process-row reveal">
           <div class="process-title-wrap">
             <div class="process-num-title">
-              <span class="process-num">01</span>
               <span class="process-title">Audit &amp; Scope</span>
             </div>
             <span class="process-week process-week-mobile">Week 1</span>
           </div>
-          <p class="process-desc">Inspect your data, define target accuracy &amp; latency KPIs, and confirm ML feasibility.</p>
+          <p class="process-desc">Inspect your data, define target accuracy &amp; latency KPIs, and confirm ML feasibility before writing training code.</p>
           <span class="process-week process-week-desktop">Week 1</span>
         </div>
 
-        <div class="process-row">
+        <div class="process-row reveal reveal-delay-1">
           <div class="process-title-wrap">
             <div class="process-num-title">
-              <span class="process-num">02</span>
               <span class="process-title">Baseline Model</span>
             </div>
             <span class="process-week process-week-mobile">Weeks 2–3</span>
           </div>
-          <p class="process-desc">Build a fast benchmark with automated evaluation metrics before over-engineering.</p>
+          <p class="process-desc">Build a fast, reproducible benchmark with automated evaluation metrics before over-engineering architectures.</p>
           <span class="process-week process-week-desktop">Weeks 2–3</span>
         </div>
 
-        <div class="process-row">
+        <div class="process-row reveal reveal-delay-2">
           <div class="process-title-wrap">
             <div class="process-num-title">
-              <span class="process-num">03</span>
               <span class="process-title">Production Ship</span>
             </div>
             <span class="process-week process-week-mobile">Weeks 4–6</span>
           </div>
-          <p class="process-desc">Optimize inference, containerize APIs, and deploy with guardrails &amp; CI/CD.</p>
+          <p class="process-desc">Optimize inference, containerize APIs, and deploy with strict guardrails, telemetry, and CI/CD pipelines.</p>
           <span class="process-week process-week-desktop">Weeks 4–6</span>
         </div>
 
-        <div class="process-row">
+        <div class="process-row reveal reveal-delay-3">
           <div class="process-title-wrap">
             <div class="process-num-title">
-              <span class="process-num">04</span>
               <span class="process-title">Handover</span>
             </div>
             <span class="process-week process-week-mobile">Ongoing</span>
           </div>
-          <p class="process-desc">Clean documentation, drift alerts, and smooth knowledge transfer to your team.</p>
+          <p class="process-desc">Clean documentation, drift alerts, runbooks, and smooth knowledge transfer to your internal engineering team.</p>
           <span class="process-week process-week-desktop">Ongoing</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 · CLIENT LOGOS & BENTO TESTIMONIALS -->
+  <!-- =====================================================================
+       05 · CLIENT LOGOS & BENTO TESTIMONIALS
+  ===================================================================== -->
   <section class="clients-section">
     <div class="container">
-      <div class="client-logos">
+      <div class="client-logos reveal">
         <span>FINPULSE</span>
         <span>VERISCAN</span>
         <span>DEMANDOS</span>
@@ -1518,13 +2610,13 @@
         <span>NEXALABS</span>
       </div>
 
-      <div class="clients-head">
+      <div class="clients-head reveal">
         <h2>Client perspectives.</h2>
         <span class="section-kicker" style="color: var(--blue);">VERIFIED PRODUCTION ENGAGEMENTS</span>
       </div>
 
       <div class="bento-grid" id="bentoGrid">
-        <article class="bento-card bento-col-7">
+        <article class="bento-card bento-col-7 reveal">
           <div class="bento-top">
             <span class="quote-mark">“</span>
             <span class="cert-pill" style="font-size: 10px;">96.4% CITATION ACCURACY</span>
@@ -1542,9 +2634,9 @@
           </div>
         </article>
 
-        <article class="bento-card-dark bento-col-5">
+        <article class="bento-card-dark bento-col-5 reveal reveal-delay-1">
           <div class="bento-top">
-            <span style="font-family: var(--font-display); font-size: 28px; font-weight: 700;">60 FPS</span>
+            <span style="font-family: var(--font-display); font-size: 30px; font-weight: 700;">60 FPS</span>
             <span class="dark-tag" style="border-radius: 999px;">EDGE VISION</span>
           </div>
           <p class="quote-text">“A rare ML engineer who masters both deep learning research and clean production software. The edge vision pipeline shipped at 60 FPS on day one with zero downtime.”</p>
@@ -1557,7 +2649,7 @@
           </div>
         </article>
 
-        <article class="bento-card bento-col-4">
+        <article class="bento-card bento-col-4 reveal">
           <div class="bento-top">
             <span class="quote-mark">“</span>
             <span class="cert-pill" style="font-size: 10px;">$1.4M SAVED / YR</span>
@@ -1572,20 +2664,20 @@
           </div>
         </article>
 
-        <article class="bento-card-rating bento-col-3">
+        <article class="bento-card-rating bento-col-3 reveal reveal-delay-1">
           <div>
             <span class="strip-label">CLIENT RATING</span>
-            <div style="font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--blue);">5.0</div>
-            <div style="color: var(--blue); font-size: 16px; letter-spacing: 2px;">★★★★★</div>
+            <div style="font-family: var(--font-display); font-size: 42px; font-weight: 800; color: var(--blue); line-height: 1.05;">5.0</div>
+            <div style="color: var(--blue); font-size: 16px; letter-spacing: 3px; margin-top: 4px;">★★★★★</div>
           </div>
-          <p style="font-size: 13px; color: var(--ink);">100% on-time production delivery across 12+ ML &amp; LLM engagements.</p>
+          <p style="font-size: 13px; color: var(--ink); line-height: 1.55;">100% on-time production delivery across 12+ ML &amp; LLM engagements.</p>
         </article>
 
-        <article class="bento-card-share bento-col-5">
+        <article class="bento-card-share bento-col-5 reveal reveal-delay-2" id="shareTile">
           <div>
             <span class="section-kicker" style="color: var(--blue); font-size: 10px;">+ &nbsp;WORKED TOGETHER? LEAVE A NOTE</span>
-            <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-top: 8px;">Share your experience.</h3>
-            <p style="font-size: 13px; color: var(--muted); margin-top: 6px;">Shipped an AI or ML project together? Add a short testimonial about our collaboration and measurable results.</p>
+            <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 700; margin-top: 8px;">Share your experience.</h3>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.55;">Shipped an AI or ML project together? Add a short testimonial about our collaboration and measurable results.</p>
           </div>
           <form class="share-form" id="testimonialForm">
             <input class="share-input" id="testimonialInput" type="text" placeholder="Write a short testimonial..." required />
@@ -1596,14 +2688,18 @@
     </div>
   </section>
 
-  <!-- 06 · ABOUT, ENGAGEMENT & TECH STACK -->
+  <!-- =====================================================================
+       06 · ABOUT, ENGAGEMENT & TECH STACK
+  ===================================================================== -->
   <section class="about-section" id="about">
     <div class="container">
       <div class="about-grid">
-        <div class="about-copy">
-          <span class="section-kicker" style="color: var(--blue);">ABOUT &amp; ENGAGEMENT</span>
-          <h2>Senior ML engineering without the full-time overhead.</h2>
-          <p>I partner directly with founders, CTOs, and engineering leads to turn ambitious AI initiatives into reliable production systems. 6+ years shipping NLP, Computer Vision, and MLOps.</p>
+        <div class="about-copy reveal">
+          <div>
+            <span class="section-kicker" style="color: var(--blue);">ABOUT &amp; ENGAGEMENT</span>
+            <h2>Senior ML engineering without the full-time overhead.</h2>
+            <p>I partner directly with founders, CTOs, and engineering leads to turn ambitious AI initiatives into reliable production systems. 6+ years shipping NLP, Computer Vision, and MLOps.</p>
+          </div>
 
           <div class="engagement-grid">
             <div class="engage-card">
@@ -1619,7 +2715,7 @@
           </div>
         </div>
 
-        <div class="stack-matrix">
+        <div class="stack-matrix reveal reveal-delay-1">
           <div class="matrix-title">[ FIG.002 — FULL ML &amp; INFRASTRUCTURE STACK ]</div>
 
           <div>
@@ -1670,39 +2766,64 @@
     </div>
   </section>
 
-  <!-- 07 · CONTACT CTA & FOOTER -->
+  <!-- =====================================================================
+       07 · CONTACT CTA & FOOTER
+  ===================================================================== -->
   <footer class="footer-section" id="contact">
     <div class="container">
-      <div class="footer-cta-block">
-        <span class="booking-pill">BOOKING PROJECTS FOR Q2 2026 · RESPONSE &lt; 24H</span>
+      <div class="footer-cta-block reveal">
+        <span class="booking-pill"><span class="booking-dot"></span>BOOKING PROJECTS FOR Q2 2026 · RESPONSE &lt; 24H</span>
         <h2>Have an AI problem worth solving?</h2>
         <p>Tell me about your data, goals, and timeline. I will reply within 24 hours with honest feasibility feedback and next steps.</p>
 
         <div class="footer-buttons">
-          <a href="mailto:hello@bisma.ml?subject=Discovery%20Call%20—%20ML%20Engineering" class="btn-primary">Schedule a 30-Min Call &nbsp;↗</a>
-          <a href="mailto:hello@bisma.ml" class="btn-email">hello@bisma.ml</a>
+          <a href="mailto:hello@bisma.ml?subject=Discovery%20Call%20—%20ML%20Engineering" class="btn-primary">Schedule a 30-Min Call <span>↗</span></a>
+          <button type="button" class="btn-email" id="copyEmailBtn" title="Click to copy email">hello@bisma.ml</button>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span class="footer-copy">© 2026 bisma.ml &nbsp;·&nbsp; Jakarta, ID / Remote Worldwide</span>
+        <span class="footer-copy">© 2026 bisma.ml &nbsp;·&nbsp; Bali / Jakarta, ID · Remote Worldwide</span>
         <div class="footer-links">
           <a href="https://github.com/BismaYoga" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="#" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="#" target="_blank" rel="noreferrer">Hugging Face ↗</a>
-          <a href="#" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://huggingface.co" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+          <a href="https://scholar.google.com" target="_blank" rel="noreferrer">Google Scholar ↗</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker" id="modalDomain" style="color: var(--blue);">CASE STUDY</span>
+          <h3 id="modalTitle">FinPulse RAG</h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">ESC ✕</button>
+      </div>
+      <div class="modal-metric-box">
+        <strong id="modalMetric">96.4% Grounded Citation Accuracy</strong>
+        <span id="modalSubMetric" style="font-size: 13px; color: var(--muted);">68% faster compliance research across 400+ analysts</span>
+      </div>
+      <p class="modal-body-text" id="modalSummary"></p>
+      <div class="pill-wrap" id="modalStack"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // Mobile menu drawer
+    /* =========================================================================
+       1. MOBILE MENU, SCROLL REVEAL & HERO SUBTLE TILT
+    ========================================================================= */
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
     });
     mobileDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
@@ -1711,108 +2832,726 @@
       });
     });
 
-    // Interactive 3D Core Services Carousel
-    const services = [
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Fixed Glass Navbar scroll state (glass blur when scrolled + auto dark glass over dark sections)
+    const siteNav = document.getElementById('siteNav');
+    const darkSections = [
+      document.getElementById('contact')
+    ].filter(Boolean);
+
+    function updateNavGlass() {
+      if (!siteNav) return;
+      const sy = window.scrollY;
+      siteNav.classList.toggle('is-scrolled', sy > 18);
+
+      const navMid = 36;
+      const overDark = darkSections.some(sec => {
+        const r = sec.getBoundingClientRect();
+        return r.top <= navMid && r.bottom >= navMid;
+      });
+      siteNav.classList.toggle('is-dark', overDark);
+    }
+    window.addEventListener('scroll', updateNavGlass, { passive: true });
+    updateNavGlass();
+
+    // Smooth scroll-driven parallax for "About me" section (Meridian-style layered depth)
+    const aboutMeSec = document.getElementById('about-me');
+    const aboutMePortrait = document.getElementById('aboutMePortrait');
+    const aboutMeCopy = document.getElementById('aboutMeCopy');
+    let aboutCurrentP = 0;
+
+    if (aboutMeSec && aboutMePortrait && aboutMeCopy && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      function tickAboutParallax() {
+        const r = aboutMeSec.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        if (r.bottom > -120 && r.top < vh + 120) {
+          // Normalized progress: -1 (entering from bottom) -> 0 (centered) -> +1 (exiting top)
+          const centerOffset = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+          const targetP = Math.max(-1.2, Math.min(1.2, centerOffset));
+          aboutCurrentP += (targetP - aboutCurrentP) * 0.12;
+
+          // Portrait glides smoothly upward with subtle scale entrance; text glides at a contrasting speed
+          const portraitY = aboutCurrentP * 68;
+          const portraitScale = 1 - Math.min(0.06, Math.abs(aboutCurrentP) * 0.055);
+          const copyY = aboutCurrentP * -32;
+
+          aboutMePortrait.style.transform = `translate3d(0, ${portraitY.toFixed(1)}px, 0) scale(${portraitScale.toFixed(4)})`;
+          aboutMeCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
+        }
+        requestAnimationFrame(tickAboutParallax);
+      }
+      requestAnimationFrame(tickAboutParallax);
+    }
+
+    // Meridian-exact vertical slot-machine swap + animated width morph + bouncy spring SVG squircle
+    // Exact requested order: 1. cut repetitive work  2. ship AI features  3. predict trends  4. scale operations  5. spot anomalies
+    const heroPhrases = [
       {
-        kicker: '01 · RAG & AGENTS',
-        display: 'CUSTOM AI & LLM',
-        sub: '01 · RAG & AGENTS · Production Systems /',
-        badge: '01 / 03 · AI & LLM SYSTEMS',
-        title: 'Custom AI & LLM Systems',
-        desc: 'Private AI assistants and grounded RAG pipelines built for reliable citations and low-latency responses.',
-        tags: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS Eval'],
-        img: './assets/core-services.png'
+        verb: 'cut',
+        target: 'repetitive work',
+        bg: 'linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%)',
+        shadow: 'rgba(37, 99, 235, 0.44)',
+        // Custom vector SVG: Precision scissors / workflow cut
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>'
       },
       {
-        kicker: '02 · VISION',
-        display: 'COMPUTER VISION',
-        sub: '02 · VISION · 60 FPS Edge Inference /',
-        badge: '02 / 03 · COMPUTER VISION',
-        title: 'Computer Vision',
-        desc: 'Real-time object detection, OCR, and defect inspection optimized for edge GPUs with TensorRT and ONNX.',
-        tags: ['PyTorch', 'YOLOWorld', 'TensorRT', 'OpenCV'],
-        img: './assets/service-vision.png'
+        verb: 'ship',
+        target: 'AI features',
+        bg: 'linear-gradient(145deg, #38bdf8 0%, #2563eb 100%)',
+        shadow: 'rgba(14, 165, 233, 0.44)',
+        // Custom vector SVG: AI launch rocket + neural spark
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>'
       },
       {
-        kicker: '03 · AUTOMATION',
-        display: 'WORKFLOW AUTOMATION',
-        sub: '03 · AUTOMATION · Agentic Pipelines /',
-        badge: '03 / 03 · WORKFLOW AUTOMATION',
-        title: 'Workflow Automation',
-        desc: 'End-to-end agentic document processing, routing, and evaluation pipelines integrated into your existing APIs.',
-        tags: ['FastAPI', 'Airflow', 'PostgreSQL', 'Docker'],
-        img: './assets/service-automation.png'
+        verb: 'predict',
+        target: 'trends',
+        bg: 'linear-gradient(145deg, #34d399 0%, #059669 100%)',
+        shadow: 'rgba(16, 185, 129, 0.44)',
+        // Custom vector SVG: Predictive forecast curve + forward node
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 7-8"></path><path d="M15 7h4v4"></path><circle cx="19" cy="7" r="1.5" fill="currentColor"></circle></svg>'
+      },
+      {
+        verb: 'scale',
+        target: 'operations',
+        bg: 'linear-gradient(145deg, #818cf8 0%, #4f46e5 100%)',
+        shadow: 'rgba(79, 70, 229, 0.44)',
+        // Custom vector SVG: Modular scaling architecture stack
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="5" height="8" rx="1"></rect><rect x="9.5" y="9" width="5" height="12" rx="1"></rect><rect x="16" y="4" width="5" height="17" rx="1"></rect></svg>'
+      },
+      {
+        verb: 'spot',
+        target: 'anomalies',
+        bg: 'linear-gradient(145deg, #fb923c 0%, #ea580c 100%)',
+        shadow: 'rgba(234, 88, 12, 0.42)',
+        // Custom vector SVG: Radar scanner + anomaly outlier dot
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="12" x2="18.2" y2="5.8"></line><circle cx="16.5" cy="7.5" r="1.6" fill="currentColor" stroke="none"></circle></svg>'
       }
     ];
 
-    let currentSrv = 0;
-    const tabs = document.querySelectorAll('.srv-tab');
-    const sideLeft = document.getElementById('sideLeft');
-    const sideRight = document.getElementById('sideRight');
+    const heroSlotWindow = document.getElementById('heroSlotWindow');
+    let heroPhraseIdx = 0;
 
-    function renderService(idx) {
-      currentSrv = (idx + services.length) % services.length;
-      const s = services[currentSrv];
-      const left = services[(currentSrv + 2) % services.length];
-      const right = services[(currentSrv + 1) % services.length];
-
-      document.getElementById('centerImg').src = s.img;
-      document.getElementById('sideLeftImg').src = left.img;
-      document.getElementById('sideRightImg').src = right.img;
-
-      document.getElementById('centerDisplay').textContent = s.display;
-      document.getElementById('centerPill').textContent = s.sub;
-      document.getElementById('srvBadge').textContent = s.badge;
-      document.getElementById('srvTitle').textContent = s.title;
-      document.getElementById('srvDesc').textContent = s.desc;
-      document.getElementById('srvCounter').textContent = `0${currentSrv + 1} / 03`;
-      document.getElementById('srvTags').innerHTML = s.tags.map(t => `<span class="dark-tag">${t}</span>`).join('');
-
-      document.getElementById('sideLeftKicker').textContent = left.kicker;
-      document.getElementById('sideLeftTitle').textContent = left.title;
-      document.getElementById('sideRightKicker').textContent = right.kicker;
-      document.getElementById('sideRightTitle').textContent = right.title;
-
-      tabs.forEach((t, i) => {
-        t.classList.toggle('active', i === currentSrv);
-        t.setAttribute('aria-selected', String(i === currentSrv));
-      });
+    function buildHeroSlotItem(phrase, incoming = false) {
+      const el = document.createElement('i');
+      el.className = incoming ? 'hcl-item is-incoming' : 'hcl-item';
+      el.innerHTML = `
+        <span>${phrase.verb}</span>
+        <span class="hero-squircle" style="--sq-bg: ${phrase.bg}; --sq-shadow: ${phrase.shadow};" aria-hidden="true">${phrase.svg}</span>
+        <span>${phrase.target}</span>
+      `;
+      return el;
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => renderService(Number(t.dataset.index))));
-    document.getElementById('prevSrv').addEventListener('click', () => renderService(currentSrv - 1));
-    document.getElementById('nextSrv').addEventListener('click', () => renderService(currentSrv + 1));
-    sideLeft.addEventListener('click', () => renderService(currentSrv - 1));
-    sideRight.addEventListener('click', () => renderService(currentSrv + 1));
+    if (heroSlotWindow) {
+      const firstItem = buildHeroSlotItem(heroPhrases[0], false);
+      heroSlotWindow.appendChild(firstItem);
 
-    // Horizontal wheel / swipe support for 3D carousel
-    let touchStartX = 0;
-    let wheelCooldown = false;
-    const stage = document.getElementById('carouselStage');
-    stage.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 40) renderService(dx < 0 ? currentSrv + 1 : currentSrv - 1);
-    }, { passive: true });
-    stage.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
-        e.preventDefault();
-        if (wheelCooldown) return;
-        wheelCooldown = true;
-        renderService(e.deltaX > 0 ? currentSrv + 1 : currentSrv - 1);
-        setTimeout(() => { wheelCooldown = false; }, 350);
+      const syncSlotWidth = (el) => {
+        heroSlotWindow.style.width = `${Math.ceil(el.getBoundingClientRect().width) + 12}px`;
+      };
+      requestAnimationFrame(() => syncSlotWidth(firstItem));
+      window.addEventListener('resize', () => {
+        const cur = heroSlotWindow.querySelector('.hcl-item:not(.is-outgoing)');
+        if (cur) syncSlotWidth(cur);
+      });
+
+      setInterval(() => {
+        const prevItem = heroSlotWindow.querySelector('.hcl-item:not(.is-outgoing)');
+        heroPhraseIdx = (heroPhraseIdx + 1) % heroPhrases.length;
+        const nextItem = buildHeroSlotItem(heroPhrases[heroPhraseIdx], true);
+        heroSlotWindow.appendChild(nextItem);
+
+        // Measure exact target width before triggering simultaneous slide + width morph
+        const targetWidth = Math.ceil(nextItem.getBoundingClientRect().width) + 12;
+        void nextItem.offsetWidth;
+
+        heroSlotWindow.style.width = `${targetWidth}px`;
+        if (prevItem) prevItem.classList.add('is-outgoing');
+        nextItem.classList.remove('is-incoming');
+
+        setTimeout(() => {
+          if (prevItem && prevItem.parentNode) prevItem.remove();
+        }, 820);
+      }, 3100);
+    }
+
+    /* =========================================================================
+       1B. HERO FIGMA CANVAS — INTERACTIVE GRID + 4 CURSORS OVERLAPPING FRAMES
+    ========================================================================= */
+    (function initHeroMlCanvas() {
+      const hero = document.getElementById('heroSection');
+      const canvas = document.getElementById('heroGridCanvas');
+      const stage = document.getElementById('heroMlStage');
+      const frameLayer = document.getElementById('heroFrameLayer');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Subtle 48px dashed grid + soft grey hover cell trails
+      if (hero && canvas) {
+        const ctx = canvas.getContext('2d');
+        const cellSize = 48;
+        let width = 0, height = 0, dpr = 1;
+        const activeCells = new Map();
+
+        const resizeCanvas = () => {
+          const rect = hero.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = rect.width;
+          height = rect.height;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let lastCellKey = '';
+        hero.addEventListener('pointermove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          const cx = Math.floor((e.clientX - rect.left) / cellSize);
+          const cy = Math.floor((e.clientY - rect.top) / cellSize);
+          const key = `${cx},${cy}`;
+          if (key !== lastCellKey) {
+            lastCellKey = key;
+            activeCells.set(key, { cx, cy, alpha: 0.045 });
+          }
+        });
+
+        const drawGrid = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          ctx.strokeStyle = 'rgba(11, 17, 32, 0.055)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          for (let x = 0.5; x < width; x += cellSize) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+          }
+          for (let y = 0.5; y < height; y += cellSize) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          activeCells.forEach((cell, key) => {
+            ctx.fillStyle = `rgba(15, 23, 42, ${cell.alpha.toFixed(4)})`;
+            ctx.fillRect(cell.cx * cellSize + 1, cell.cy * cellSize + 1, cellSize - 1, cellSize - 1);
+            cell.alpha *= 0.945;
+            if (cell.alpha < 0.002) activeCells.delete(key);
+          });
+
+          requestAnimationFrame(drawGrid);
+        };
+        requestAnimationFrame(drawGrid);
       }
-    }, { passive: false });
 
-    // Share your experience form
-    const form = document.getElementById('testimonialForm');
-    const input = document.getElementById('testimonialInput');
-    form.addEventListener('submit', (e) => {
+      if (!hero || !stage || !frameLayer || reducedMotion) return;
+
+      // 2. Diverse 8-clip shuffled bag (no immediate repeats)
+      const allClips = [
+        { src: './assets/hero-clip-1.mp4', label: 'webgl_prism.mp4' },
+        { src: './assets/hero-clip-2.mp4', label: 'motion_3d.mp4' },
+        { src: './assets/hero-clip-3.mp4', label: 'type_system.mp4' },
+        { src: './assets/hero-clip-4.mp4', label: 'ribbon_3d.mp4' },
+        { src: './assets/hero-clip-5.mp4', label: 'hardware_ui.mp4' },
+        { src: './assets/hero-clip-6.mp4', label: 'canvas_anim.mp4' },
+        { src: './assets/hero-clip-7.mp4', label: 'spatial_ui.mp4' },
+        { src: './assets/hero-clip-8.mp4', label: 'editorial_dark.mp4' }
+      ];
+      let clipBag = [];
+      function nextClip() {
+        if (!clipBag.length) {
+          clipBag = [...allClips];
+          for (let i = clipBag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [clipBag[i], clipBag[j]] = [clipBag[j], clipBag[i]];
+          }
+        }
+        return clipBag.pop();
+      }
+
+      // 3. 4 Collaborator Cursors with cancellable animations & local organic motion
+      const cursors = [
+        { id: 'ml',        el: document.getElementById('cursorMl'),        accent: '#2563eb', x: 0, y: 0, busy: false, homeZone: 0, animId: 0 },
+        { id: 'fullstack', el: document.getElementById('cursorFullstack'), accent: '#10b981', x: 0, y: 0, busy: false, homeZone: 1, animId: 0 },
+        { id: 'consult',   el: document.getElementById('cursorConsult'),   accent: '#f97316', x: 0, y: 0, busy: false, homeZone: 2, animId: 0 },
+        { id: 'architect', el: document.getElementById('cursorArchitect'), accent: '#8b5cf6', x: 0, y: 0, busy: false, homeZone: 3, animId: 0 }
+      ].filter(c => c.el);
+
+      const occupiedZones = new Set();
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+      const easeInOutCubic = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+      function getStageSize() {
+        return { W: hero.clientWidth, H: hero.clientHeight };
+      }
+
+      // 4 outer safe corner bounds (never collide with navbar or center headline/CTA)
+      function getZoneBounds(zoneIdx) {
+        const { W, H } = getStageSize();
+        const padX = Math.max(36, W * 0.04);
+        const topMin = 112;
+        const zoneW = Math.min(340, Math.max(250, W * 0.24));
+        const zoneH = Math.min(220, Math.max(170, H * 0.26));
+        const rightX = Math.max(padX, W - padX - zoneW);
+        const botY = Math.max(topMin + zoneH + 40, H - zoneH - 44);
+
+        const bounds = [
+          { minX: padX,   maxX: padX + zoneW,   minY: topMin, maxY: topMin + zoneH },
+          { minX: rightX, maxX: rightX + zoneW, minY: topMin, maxY: topMin + zoneH },
+          { minX: padX,   maxX: padX + zoneW,   minY: botY,   maxY: botY + zoneH },
+          { minX: rightX, maxX: rightX + zoneW, minY: botY,   maxY: botY + zoneH }
+        ];
+        return bounds[zoneIdx % bounds.length];
+      }
+
+      function getSafeFrameRect(zoneIdx) {
+        const { W, H } = getStageSize();
+        const b = getZoneBounds(zoneIdx);
+        const fw = Math.round(220 + Math.random() * 42);
+        const fh = Math.round(fw * 0.6);
+        const availX = Math.max(0, (b.maxX - b.minX) - fw);
+        const availY = Math.max(0, (b.maxY - b.minY) - fh);
+        const rx = b.minX + Math.random() * availX;
+        const ry = b.minY + Math.random() * availY;
+        return {
+          x: Math.round(Math.max(24, Math.min(W - fw - 120, rx))),
+          y: Math.round(Math.max(112, Math.min(H - fh - 44, ry))),
+          w: fw,
+          h: fh
+        };
+      }
+
+      // Local drift point: moves only a gentle distance (35–95px) within the cursor's own zone
+      function getLocalWanderPoint(c) {
+        const { W, H } = getStageSize();
+        const b = getZoneBounds(c.homeZone);
+        const clampMinX = Math.max(28, b.minX);
+        const clampMaxX = Math.min(W - 140, b.maxX - 24);
+        const clampMinY = Math.max(116, b.minY);
+        const clampMaxY = Math.min(H - 52, b.maxY - 24);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 36 + Math.random() * 62;
+        const tx = Math.max(clampMinX, Math.min(clampMaxX, c.x + Math.cos(angle) * dist));
+        const ty = Math.max(clampMinY, Math.min(clampMaxY, c.y + Math.sin(angle) * dist));
+        return { x: tx, y: ty };
+      }
+
+      function getZoneCenter(zoneIdx) {
+        const b = getZoneBounds(zoneIdx);
+        return { x: (b.minX + b.maxX) * 0.5, y: (b.minY + b.maxY) * 0.5 };
+      }
+
+      function setCursorPos(c, x, y) {
+        c.x = x;
+        c.y = y;
+        c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }
+
+      // Cancellable cursor animation: starting a new animation immediately cancels any older rAF on the same cursor
+      function animateCursorTo(c, tx, ty, duration, easing = easeInOutCubic, onStep = null) {
+        const myAnimId = ++c.animId;
+        return new Promise((resolve) => {
+          const sx = c.x, sy = c.y;
+          const start = performance.now();
+          const safeDur = Math.max(16, duration);
+          function step(now) {
+            if (c.animId !== myAnimId) {
+              resolve(false);
+              return;
+            }
+            const p = Math.min(1, (now - start) / safeDur);
+            const e = easing(p);
+            const nx = sx + (tx - sx) * e;
+            const ny = sy + (ty - sy) * e;
+            setCursorPos(c, nx, ny);
+            if (onStep) onStep(nx, ny, e);
+            if (p < 1) requestAnimationFrame(step);
+            else resolve(true);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      cursors.forEach((c, idx) => {
+        const b = getZoneBounds(c.homeZone);
+        const { W, H } = getStageSize();
+        const ix = Math.min(W - 140, b.minX + (b.maxX - b.minX) * (0.35 + Math.random() * 0.3));
+        const iy = Math.min(H - 52,  b.minY + (b.maxY - b.minY) * (0.35 + Math.random() * 0.3));
+        setCursorPos(c, ix, iy);
+        setTimeout(() => c.el.classList.add('is-ready'), 220 + idx * 160);
+      });
+
+      // Calm local idle wandering when a cursor is not busy drawing (never jumps across screen!)
+      cursors.forEach((c, idx) => {
+        async function idleLoop() {
+          await wait(1100 + idx * 650);
+          while (true) {
+            if (!c.busy && !document.hidden && window.innerWidth >= 1120) {
+              const pt = getLocalWanderPoint(c);
+              const d = Math.hypot(pt.x - c.x, pt.y - c.y);
+              const dur = Math.max(950, Math.min(2400, d * 20));
+              await animateCursorTo(c, pt.x, pt.y, dur, easeInOutCubic);
+            }
+            await wait(1400 + Math.random() * 1600);
+          }
+        }
+        idleLoop();
+      });
+
+      // Independent concurrent frame creation lifecycle (guaranteed 0x0 start, zero race condition)
+      async function spawnCursorFrame(actor, zoneIdx) {
+        occupiedZones.add(zoneIdx);
+        actor.busy = true;
+        actor.animId++; // Cancel any active idle wander immediately!
+        actor.el.classList.add('is-active');
+
+        const rect = getSafeFrameRect(zoneIdx);
+        const clip = nextClip();
+
+        // Smooth distance-proportional glide to exact top-left corner of frame
+        const glideDist = Math.hypot(rect.x - actor.x, rect.y - actor.y);
+        const glideDur = Math.max(460, Math.min(1050, glideDist * 2.4));
+        const arrived = await animateCursorTo(actor, rect.x, rect.y, glideDur, easeInOutCubic);
+        if (!arrived) {
+          actor.el.classList.remove('is-active');
+          actor.busy = false;
+          occupiedZones.delete(zoneIdx);
+          return;
+        }
+        await wait(120);
+
+        // Create independent sharp-corner Figma frame DOM node locked at 0x0
+        const fEl = document.createElement('div');
+        fEl.className = 'hero-figma-frame is-drawing';
+        fEl.style.setProperty('--frame-accent', actor.accent);
+        fEl.style.transform = `translate3d(${rect.x}px, ${rect.y}px, 0)`;
+        fEl.style.width = '0px';
+        fEl.style.height = '0px';
+        fEl.innerHTML = `
+          <span class="figma-frame-label">${clip.label}</span>
+          <span class="figma-handle figma-handle--tl"></span>
+          <span class="figma-handle figma-handle--tr"></span>
+          <span class="figma-handle figma-handle--bl"></span>
+          <span class="figma-handle figma-handle--br"></span>
+          <div class="figma-frame-media">
+            <video src="${clip.src}" autoplay muted loop playsinline preload="auto"></video>
+          </div>
+          <span class="figma-frame-dim">0 × 0</span>
+        `;
+        frameLayer.appendChild(fEl);
+        const dimSpan = fEl.querySelector('.figma-frame-dim');
+        const vid = fEl.querySelector('video');
+        if (vid) vid.play().catch(() => {});
+
+        // Snap cursor cleanly to rect origin and drag diagonally strictly by progress e (0 -> 1)
+        setCursorPos(actor, rect.x, rect.y);
+        await animateCursorTo(actor, rect.x + rect.w, rect.y + rect.h, 860, easeOutCubic, (_nx, _ny, e) => {
+          const cw = Math.max(0, Math.round(rect.w * e));
+          const ch = Math.max(0, Math.round(rect.h * e));
+          fEl.style.width = `${cw}px`;
+          fEl.style.height = `${ch}px`;
+          dimSpan.textContent = `${cw} × ${ch}`;
+        });
+
+        // Release & reveal crisp full-color video
+        fEl.classList.remove('is-drawing');
+        fEl.classList.add('is-revealed');
+
+        // Relax cursor slightly away and free cursor immediately
+        const { W: stageW, H: stageH } = getStageSize();
+        const relaxX = Math.min(stageW - 136, rect.x + rect.w + 18);
+        const relaxY = Math.min(stageH - 46, rect.y + rect.h + 12);
+        animateCursorTo(actor, relaxX, relaxY, 480, easeOutCubic).then(() => {
+          actor.el.classList.remove('is-active');
+          actor.busy = false;
+        });
+
+        // Hold video ~3.6s (overlapping with other cursors drawing!), then fade & clean up
+        await wait(3600 + Math.random() * 800);
+        fEl.classList.remove('is-revealed');
+        fEl.classList.add('is-fading');
+        await wait(700);
+        fEl.remove();
+        occupiedZones.delete(zoneIdx);
+      }
+
+      // Overlapping scheduler: pairs each free zone with its home/nearest free cursor (no cross-screen teleporting!)
+      async function runOverlappingScheduler() {
+        await wait(650);
+        let lastCursorId = '';
+
+        while (true) {
+          if (!document.hidden && window.innerWidth >= 1120) {
+            const freeCursors = cursors.filter(c => !c.busy && c.id !== lastCursorId);
+            const freeZones = [0, 1, 2, 3].filter(z => !occupiedZones.has(z));
+
+            if (freeCursors.length && freeZones.length) {
+              // Prefer cursors whose own homeZone is free so they draw naturally in their own corner
+              const localPairs = freeCursors
+                .filter(c => freeZones.includes(c.homeZone))
+                .map(c => ({ actor: c, zIdx: c.homeZone }));
+
+              let chosen;
+              if (localPairs.length) {
+                chosen = localPairs[Math.floor(Math.random() * localPairs.length)];
+              } else {
+                // Fallback: pick the (cursor, zone) pair with shortest distance
+                const zIdx = freeZones[Math.floor(Math.random() * freeZones.length)];
+                const zc = getZoneCenter(zIdx);
+                freeCursors.sort((a, b) =>
+                  Math.hypot(a.x - zc.x, a.y - zc.y) - Math.hypot(b.x - zc.x, b.y - zc.y)
+                );
+                chosen = { actor: freeCursors[0], zIdx };
+              }
+
+              lastCursorId = chosen.actor.id;
+              spawnCursorFrame(chosen.actor, chosen.zIdx);
+            }
+          }
+          await wait(1950 + Math.random() * 850);
+        }
+      }
+      runOverlappingScheduler();
+    })();
+
+    /* =========================================================================
+       2. SELECTED WORK — BEAU KELSEY STACKED CARD DECK + CASE STUDY MODAL
+    ========================================================================= */
+
+    const caseStudies = {
+      finpulse: {
+        domain: 'LLM & AGENTIC AI · FINTECH',
+        title: 'FinPulse RAG Compliance Engine',
+        metric: '96.4% Grounded Citation Accuracy',
+        subMetric: '68% faster regulatory research across 400+ fintech analysts',
+        summary: 'Architected a hybrid dense + BM25 retrieval pipeline in Qdrant paired with a LangGraph verification agent and vLLM self-hosted inference. Automated nightly RAGAS regression suites prevent citation drift across 120,000+ regulatory PDFs.',
+        stack: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS', 'FastAPI', 'Kubernetes']
+      },
+      veriscan: {
+        domain: 'COMPUTER VISION · EDGE ROBOTICS',
+        title: 'VeriScan Real-Time Defect Inspection',
+        metric: '60 FPS On-Device Edge Inference',
+        subMetric: '-41% false reject rate with sub-16ms latency on Jetson Orin',
+        summary: 'Replaced legacy rule-based optical inspection with a quantized TensorRT FP16 vision pipeline trained on hard-negative industrial samples. Deployed with automated drift capture and zero-downtime OTA model swaps.',
+        stack: ['PyTorch', 'TensorRT', 'ONNX', 'OpenCV', 'Jetson Orin', 'Docker']
+      },
+      demandos: {
+        domain: 'TIME-SERIES ML · RETAIL SUPPLY CHAIN',
+        title: 'DemandOS Multi-Warehouse Forecasting',
+        metric: '$1.4M Annual Inventory Savings',
+        subMetric: '24,000+ SKUs forecasted weekly across 14 regional warehouses',
+        summary: 'Built a hierarchical LightGBM + Temporal Fusion forecasting pipeline orchestrated via dbt and Airflow. Added probabilistic P50/P90 reorder intervals so planners balance stockout risk against working capital.',
+        stack: ['LightGBM', 'PyTorch', 'dbt', 'Airflow', 'PostgreSQL', 'MLflow']
+      },
+      voiceguard: {
+        domain: 'SPEECH AI & GUARDRAILS · CONTACT CENTER',
+        title: 'VoiceGuard Streaming Call QA',
+        metric: '3.8% Domain Word Error Rate',
+        subMetric: '12,000+ daily Indonesian-English calls audited in real time',
+        summary: 'Fine-tuned Whisper on domain-specific bilingual telephony audio and streamed transcripts through Kafka into a lightweight policy-compliance classifier, flagging script violations within 2 seconds.',
+        stack: ['Whisper', 'PyTorch', 'FastAPI', 'Kafka', 'Redis', 'GCP Vertex AI']
+      }
+    };
+
+    const modal = document.getElementById('caseModal');
+    const modalClose = document.getElementById('modalClose');
+
+    function openCaseModal(key) {
+      const data = caseStudies[key];
+      if (!data) return;
+      document.getElementById('modalDomain').textContent = data.domain;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalMetric').textContent = data.metric;
+      document.getElementById('modalSubMetric').textContent = data.subMetric;
+      document.getElementById('modalSummary').textContent = data.summary;
+      document.getElementById('modalStack').innerHTML = data.stack.map(s => `<span class="stack-badge">${s}</span>`).join('');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeCaseModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeCaseModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCaseModal(); });
+
+    // Beau Kelsey Scroll-Driven Stacked Card Deck (1-by-1 scroll peel + click-to-advance + 2x2 Grid View toggle)
+    const workSection = document.getElementById('work');
+    const deckStage = document.getElementById('workDeckStage');
+    const deckCards = Array.from(document.querySelectorAll('#workDeckStage .deck-card'));
+    const deckGridToggle = document.getElementById('deckGridToggle');
+    const deckGridIcon = document.getElementById('deckGridIcon');
+
+    if (workSection && deckStage && deckCards.length) {
+      const totalSteps = deckCards.length - 1; // 3 transitions for 4 cards
+      let currentP = 0;
+
+      function getTargetDeckProgress() {
+        const rect = workSection.getBoundingClientRect();
+        const scrollable = Math.max(1, workSection.offsetHeight - window.innerHeight);
+        const raw = Math.max(0, Math.min(1, -rect.top / scrollable));
+        return raw * totalSteps;
+      }
+
+      function renderDeckFrame() {
+        if (!deckStage.classList.contains('is-grid')) {
+          const targetP = getTargetDeckProgress();
+          currentP += (targetP - currentP) * 0.14;
+          if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
+
+          deckCards.forEach((card, i) => {
+            const rel = i - currentP;
+            const isFront = rel > -0.45 && rel < 0.45;
+            card.classList.toggle('is-front', isFront);
+
+            if (rel >= 0) {
+              // Card is at front (rel=0) or waiting behind in the physical stack (rel=1..3)
+              const y = rel * 26;
+              const scale = Math.max(0.84, 1 - rel * 0.042);
+              const opacity = rel > 2.4 ? Math.max(0, 1 - (rel - 2.4) * 0.35) : 1;
+              card.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+              card.style.opacity = opacity.toFixed(3);
+              card.style.zIndex = String(40 - i);
+              card.style.pointerEvents = rel < 0.35 ? 'auto' : 'none';
+            } else {
+              // Card peels/slides smoothly upward & out of the stack as you scroll down (solid physical card feel)
+              const exit = Math.min(1, -rel);
+              const ease = exit * exit * (3 - 2 * exit);
+              const exitY = -ease * 128;
+              const exitScale = 1 - ease * 0.04;
+              const exitRot = -ease * 1.8;
+              const opacity = exit > 0.78 ? Math.max(0, 1 - (exit - 0.78) / 0.22) : 1;
+              card.style.transform = `translate3d(0, ${exitY.toFixed(2)}%, 0) scale(${exitScale.toFixed(4)}) rotate(${exitRot.toFixed(2)}deg)`;
+              card.style.opacity = opacity.toFixed(3);
+              card.style.zIndex = String(50 - i);
+              card.style.pointerEvents = exit < 0.2 ? 'auto' : 'none';
+            }
+          });
+        }
+        requestAnimationFrame(renderDeckFrame);
+      }
+      requestAnimationFrame(renderDeckFrame);
+
+      // Clicking ↗ opens Case Study Modal directly
+      document.querySelectorAll('.deck-open-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCaseModal(btn.dataset.openCase);
+        });
+      });
+
+      // Clicking front card in Stacked Mode scrolls smoothly to next card; in Grid Mode opens Case Study Modal
+      deckCards.forEach((card, idx) => {
+        card.addEventListener('click', () => {
+          if (deckStage.classList.contains('is-grid')) {
+            openCaseModal(card.dataset.case);
+          } else {
+            const nextIdx = (idx + 1) % deckCards.length;
+            const scrollable = Math.max(1, workSection.offsetHeight - window.innerHeight);
+            const sectionTop = workSection.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+              top: sectionTop + (nextIdx / totalSteps) * scrollable,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Bottom circular ⊞ button toggles Stacked Scroll Deck <-> 2x2 Grid View
+      if (deckGridToggle) {
+        const gridSvg = '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"></rect>';
+        const stackSvg = '<rect x="4" y="5" width="16" height="10" rx="2.5"></rect><path d="M6.5 18h11"></path><path d="M8.5 21h7"></path>';
+
+        deckGridToggle.addEventListener('click', () => {
+          const isGrid = deckStage.classList.toggle('is-grid');
+          workSection.classList.toggle('is-grid-mode', isGrid);
+          deckGridToggle.setAttribute('aria-pressed', String(isGrid));
+          deckGridToggle.setAttribute('aria-label', isGrid ? 'Switch to stacked deck view' : 'Toggle grid view');
+          if (deckGridIcon) deckGridIcon.innerHTML = isGrid ? stackSvg : gridSvg;
+
+          if (isGrid) {
+            deckCards.forEach(c => {
+              c.style.transform = '';
+              c.style.opacity = '';
+              c.style.zIndex = '';
+              c.style.pointerEvents = 'auto';
+            });
+            workSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            currentP = getTargetDeckProgress();
+          }
+        });
+      }
+    }
+
+    /* =========================================================================
+       4. TESTIMONIAL SUBMISSION & EMAIL COPY TOAST
+    ========================================================================= */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    const testimonialForm = document.getElementById('testimonialForm');
+    const testimonialInput = document.getElementById('testimonialInput');
+    const bentoGrid = document.getElementById('bentoGrid');
+    const shareTile = document.getElementById('shareTile');
+
+    testimonialForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const text = input.value.trim();
+      const text = testimonialInput.value.trim();
       if (!text) return;
-      input.value = '';
-      input.placeholder = 'Thanks! Note received.';
+
+      const card = document.createElement('article');
+      card.className = 'bento-card bento-col-12';
+      card.innerHTML = `
+        <div class="bento-top">
+          <span class="quote-mark">“</span>
+          <span class="cert-pill" style="font-size: 10px;">NEW CLIENT NOTE</span>
+        </div>
+        <p class="quote-text"></p>
+        <div class="author-row">
+          <div class="avatar">CL</div>
+          <div>
+            <div class="author-name">Verified Collaborator</div>
+            <div class="author-role">Submitted just now</div>
+          </div>
+        </div>
+      `;
+      card.querySelector('.quote-text').textContent = text;
+      bentoGrid.insertBefore(card, shareTile);
+      testimonialInput.value = '';
+      showToast('Testimonial added to grid ✓');
+    });
+
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('hello@bisma.ml');
+        showToast('Copied hello@bisma.ml to clipboard ✓');
+      } catch (_) {
+        window.location.href = 'mailto:hello@bisma.ml';
+      }
     });
   </script>
 </body>
