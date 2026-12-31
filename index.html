@@ -479,6 +479,8 @@
     .hero-center-stage {
       position: relative;
       z-index: 2;
+      transform-origin: center center;
+      will-change: transform, opacity;
     }
 
     .hero-ml-stage {
@@ -680,6 +682,17 @@
       color: #0a0a0a;
       padding: clamp(88px, 12vh, 152px) 0 clamp(96px, 13vh, 160px);
       overflow: hidden;
+      z-index: 1;
+    }
+
+    @media (min-width: 960px) {
+      .about-me-section {
+        position: sticky;
+        top: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
     }
 
     .about-me-grid {
@@ -1031,603 +1044,414 @@
     }
 
     /* =========================================================================
-       03 · SELECTED WORK — BEAU KELSEY INSPIRED STACKED CARD DECK
+       03 · SELECTED WORK — DESIGN MONKS STICKY STACK + BOTTOM PROGRESSIVE BLUR
     ========================================================================= */
-    .deck-work-section {
+    .dm-work-section {
       position: relative;
-      background: #f4f4f2;
+      z-index: 4;
+      background: #fafaf9;
       color: var(--ink);
-      height: 360vh;
+      border-radius: 36px 36px 0 0;
+      box-shadow: 0 -24px 64px rgba(11, 17, 32, 0.12);
+      padding: clamp(76px, 8vw, 118px) 0 clamp(104px, 10vw, 148px);
     }
 
-    .deck-work-section.is-grid-mode {
-      height: auto;
-    }
-
-    .deck-sticky-stage {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      min-height: 680px;
+    .dm-work-header {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-      padding: 64px 0 36px;
-    }
-
-    .deck-work-section.is-grid-mode .deck-sticky-stage {
-      position: relative;
-      height: auto;
-      min-height: 0;
-      overflow: visible;
-      padding: clamp(88px, 8.5vw, 118px) 0 clamp(76px, 8vw, 108px);
-    }
-
-    .deck-work-header {
-      display: flex;
+      flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: clamp(20px, 2.8vw, 32px);
+      gap: 24px;
+      margin-bottom: clamp(36px, 4.5vw, 56px);
     }
 
-    .deck-work-header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 4vw, 48px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.04;
-      color: #0b1120;
-    }
-
-    /* Stacked Deck Stage */
-    .deck-stage-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .deck-stage {
-      position: relative;
-      width: 100%;
-      max-width: 880px;
-      height: clamp(380px, 48vw, 495px);
-      margin: 0 auto;
-    }
-
-    .deck-card {
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      overflow: hidden;
-      cursor: pointer;
-      user-select: none;
-      transform-origin: center bottom;
-      box-shadow:
-        0 28px 66px rgba(15, 23, 42, 0.14),
-        0 6px 18px rgba(15, 23, 42, 0.07);
-      will-change: transform, opacity;
-    }
-
-    .deck-card.is-front {
-      box-shadow:
-        0 32px 72px rgba(15, 23, 42, 0.17),
-        0 8px 22px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Top-right circular frosted ↗ button */
-    .deck-open-btn {
-      position: absolute;
-      top: 22px;
-      right: 22px;
-      z-index: 12;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .dm-badge-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.25s var(--ease-out), background 0.22s ease;
-    }
-
-    .deck-card--light .deck-open-btn {
-      background: rgba(15, 23, 42, 0.1);
-      color: #0f172a;
-      border-color: rgba(15, 23, 42, 0.12);
-    }
-
-    .deck-open-btn:hover {
-      transform: scale(1.08) translate(1px, -1px);
-      background: rgba(255, 255, 255, 0.42);
-    }
-
-    .deck-card--light .deck-open-btn:hover {
-      background: rgba(15, 23, 42, 0.18);
-    }
-
-    /* Bottom-left floating white pill (matches Beau Kelsey reference) */
-    .deck-caption-pill {
-      position: absolute;
-      left: 24px;
-      bottom: 24px;
-      z-index: 12;
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-      padding: 13px 22px;
+      gap: 7px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
-      max-width: calc(100% - 48px);
-      transition: transform 0.3s var(--ease-out);
-    }
-
-    .deck-card[data-pos="0"]:hover .deck-caption-pill {
-      transform: translateY(-2px);
-    }
-
-    .deck-caption-title {
-      font-family: var(--font-sans);
-      font-size: clamp(13px, 1.35vw, 15.5px);
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      color: #111827;
-    }
-
-    .deck-caption-brand {
-      font-family: var(--font-sans);
-      font-size: clamp(12.5px, 1.2vw, 14.5px);
-      font-weight: 400;
-      color: #71717a;
-    }
-
-    /* Hide pills on deeper cards in stacked mode so edges stay super clean */
-    .deck-stage:not(.is-grid) .deck-card:not(.is-front) .deck-caption-pill,
-    .deck-stage:not(.is-grid) .deck-card:not(.is-front) .deck-open-btn {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .deck-caption-pill,
-    .deck-open-btn {
-      transition: opacity 0.28s ease, transform 0.28s var(--ease-out), background 0.22s ease;
-    }
-
-    /* ---- Card Theme 01: FinPulse RAG (Deep Midnight Indigo — matches reference top card) ---- */
-    .deck-card--indigo {
-      background: radial-gradient(circle at 50% 0%, #2a2146 0%, #161426 68%, #100e1c 100%);
-      color: #ffffff;
-    }
-
-    .deck-ui-phone {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: min(510px, 78%);
-      background: linear-gradient(180deg, #322a52 0%, #272042 100%);
-      border-left: 1px solid rgba(255, 255, 255, 0.08);
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.45);
-      padding: 20px clamp(20px, 3vw, 34px) 96px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .deck-ui-notch {
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(235, 232, 255, 0.92);
-      color: #1e1836;
+      border: 1px solid #34d399;
+      background: rgba(16, 185, 129, 0.06);
+      color: #059669;
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      margin-bottom: 22px;
-      box-shadow: 0 0 0 12px rgba(192, 38, 211, 0.14);
+      margin-bottom: 16px;
     }
 
-    .deck-ui-rows {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    .dm-work-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: #0b1120;
     }
 
-    .deck-ui-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: clamp(13px, 1.3vw, 15.5px);
+    .dm-serif-italic {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
       font-weight: 500;
-      color: rgba(248, 250, 252, 0.92);
-    }
-
-    .deck-ui-row:last-child {
-      border-bottom: none;
-    }
-
-    .deck-ui-muted {
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(203, 213, 225, 0.56);
-    }
-
-    .deck-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(241, 245, 249, 0.9);
-    }
-
-    .deck-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .deck-dot--green { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.65); }
-    .deck-dot--amber { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.65); }
-
-    /* ---- Card Theme 02: VeriScan Vision (Warm Architectural Stone — light contrast peeking card) ---- */
-    .deck-card--stone {
-      background: linear-gradient(160deg, #efede8 0%, #e2dfd7 100%);
-      color: #0f172a;
-    }
-
-    .deck-vision-grid {
-      position: absolute;
-      inset: 34px 34px 96px 34px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 16px;
-    }
-
-    .deck-vision-panel {
-      background: #111827;
-      border-radius: 18px;
-      padding: 22px;
-      color: #f8fafc;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-    }
-
-    .deck-vision-scan {
-      position: relative;
-      flex: 1;
-      margin: 14px 0;
-      border-radius: 12px;
-      background:
-        linear-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
-        linear-gradient(90deg, rgba(56, 189, 248, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
-        radial-gradient(circle at 60% 45%, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.92));
-      display: grid;
-      place-items: center;
-    }
-
-    .deck-bbox {
-      width: 66%;
-      height: 58%;
-      border: 1.5px solid #38bdf8;
-      border-radius: 6px;
-      position: relative;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
-    }
-
-    .deck-bbox::before {
-      content: 'DEFECT_01 · 99.4% · 14.2ms';
-      position: absolute;
-      top: -22px;
-      left: -1px;
-      background: #0284c7;
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px 4px 0 0;
-    }
-
-    .deck-vision-side {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .deck-metric-tile {
-      flex: 1;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 18px 20px;
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .deck-metric-tile span {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #64748b;
-    }
-
-    .deck-metric-tile strong {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.8vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #0f172a;
-    }
-
-    /* ---- Card Theme 03: DemandOS Forecast (Vibrant Editorial Dusk Gradient — rich 3rd peeking edge) ---- */
-    .deck-card--dusk {
-      background:
-        radial-gradient(circle at 18% 85%, rgba(244, 63, 94, 0.72) 0%, transparent 48%),
-        radial-gradient(circle at 82% 22%, rgba(59, 130, 246, 0.78) 0%, transparent 52%),
-        linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
-      color: #ffffff;
-    }
-
-    .deck-forecast-window {
-      position: absolute;
-      left: 50%;
-      top: 38px;
-      transform: translateX(-50%);
-      width: min(640px, 84%);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      border-radius: 20px;
-      padding: 24px 26px;
-      color: #0f172a;
-      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.28);
-    }
-
-    .deck-forecast-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .deck-forecast-top strong {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .deck-forecast-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 5px 10px;
+    /* Filter Pills */
+    .dm-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dm-filter-btn {
+      padding: 8px 16px;
       border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .deck-forecast-bars {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      align-items: end;
-      gap: 10px;
-      height: 150px;
-      padding: 14px 10px 8px;
-      background: #f8fafc;
-      border-radius: 14px;
       border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .deck-bar {
-      border-radius: 6px 6px 3px 3px;
-      background: linear-gradient(180deg, #2563eb 0%, #60a5fa 100%);
+    .dm-filter-btn:hover {
+      border-color: #94a3b8;
+      color: #0b1120;
+    }
+
+    .dm-filter-btn.is-active {
+      background: #0b1120;
+      border-color: #0b1120;
+      color: #ffffff;
+    }
+
+    /* Sticky Stack Track */
+    .dm-stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(48px, 14vh, 140px);
       position: relative;
     }
 
-    .deck-bar.is-pred {
-      background: linear-gradient(180deg, #10b981 0%, #34d399 100%);
-    }
-
-    .deck-forecast-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-top: 16px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #475569;
-    }
-
-    .deck-forecast-stats b {
-      color: #0f172a;
-      font-weight: 600;
-    }
-
-    /* ---- Card Theme 04: VoiceGuard ASR (Crisp Studio White — clean 4th peeking edge) ---- */
-    .deck-card--studio {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
+    .dm-card {
+      position: sticky;
+      top: calc(86px + var(--stack-offset, 0) * 14px);
+      z-index: calc(1 + var(--card-z, 0));
+      min-height: 432px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(24px, 3.2vw, 44px);
+      align-items: stretch;
+      padding: clamp(24px, 3vw, 38px);
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--dm-bg, #c6ecff);
       border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
     }
 
-    .deck-voice-panel {
-      position: absolute;
-      left: 50%;
-      top: 40px;
-      transform: translateX(-50%);
-      width: min(620px, 84%);
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 24px 26px;
-      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+    .dm-card:hover {
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11);
     }
 
-    .deck-wave-row {
+    .dm-card.is-hidden {
+      display: none;
+    }
+
+    /* Pastel Palette Tokens matching Design Monks */
+    .dm-card--sky      { --dm-bg: #c6ecff; --dm-accent: #0284c7; }
+    .dm-card--lime     { --dm-bg: #e2ffb8; --dm-accent: #4d7c0f; }
+    .dm-card--mint     { --dm-bg: #ccf7eb; --dm-accent: #0d9488; }
+    .dm-card--lavender { --dm-bg: #e6dfff; --dm-accent: #6d28d9; }
+    .dm-card--apricot  { --dm-bg: #ffe5cc; --dm-accent: #c2410c; }
+    .dm-card--rose     { --dm-bg: #ffdde8; --dm-accent: #be185d; }
+    .dm-card--ice      { --dm-bg: #dbeafe; --dm-accent: #1d4ed8; }
+    .dm-card--butter   { --dm-bg: #fef3c7; --dm-accent: #b45309; }
+    .dm-card--slate    { --dm-bg: #e2e8f0; --dm-accent: #334155; }
+
+    /* Left Content Column */
+    .dm-card-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .dm-domain {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 16px;
+      color: #0b1120;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .dm-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 31px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #0b1120;
+      margin-bottom: 12px;
+    }
+
+    .dm-desc {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: rgba(15, 23, 42, 0.78);
+      max-width: 46ch;
+    }
+
+    .dm-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .dm-meta-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(15, 23, 42, 0.56);
+      margin-bottom: 4px;
+    }
+
+    .dm-meta-value {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0b1120;
+      letter-spacing: -0.01em;
+    }
+
+    /* Bottom White Author / Project Bar (exact Design Monks pill bar) */
+    .dm-footer-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .deck-waveform {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      height: 54px;
-      margin: 14px 0 18px;
-      padding: 0 14px;
-      background: #f8fafc;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .deck-waveform i {
-      display: block;
-      width: 4px;
-      border-radius: 99px;
-      background: #2563eb;
-    }
-
-    .deck-transcript-line {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #334155;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border-left: 3px solid #10b981;
-    }
-
-    /* Bottom Circular ⊞ Grid Toggle Button (Beau Kelsey signature) */
-    .deck-controls {
-      margin-top: 98px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .deck-grid-toggle {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
       background: #ffffff;
-      color: #0f172a;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
-      display: inline-flex;
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dm-card:hover .dm-footer-bar {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+    }
+
+    .dm-bar-left {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.28s var(--ease-out), box-shadow 0.25s ease, background 0.2s ease, color 0.2s ease;
+      gap: 11px;
+      min-width: 0;
     }
 
-    .deck-grid-toggle:hover {
-      transform: scale(1.07);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
-    }
-
-    .deck-grid-toggle[aria-pressed="true"] {
-      background: #0f172a;
+    .dm-bar-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0b1120;
       color: #ffffff;
-    }
-
-    .deck-counter {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dm-bar-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0b1120;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dm-bar-role {
+      display: block;
+      font-size: 12px;
       color: #64748b;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* ---- 2x2 Grid Mode (.is-grid) ---- */
-    .deck-stage.is-grid {
-      max-width: 1140px;
-      height: auto;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
+    .dm-bar-arrow {
+      color: var(--dm-accent, #6d28d9);
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
     }
 
-    @media (min-width: 820px) {
-      .deck-stage.is-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .dm-card:hover .dm-bar-arrow {
+      transform: translateX(4px);
     }
 
-    .deck-stage.is-grid .deck-card {
+    /* Right 16:9 Media Frame — natural sticky stacking with lightweight shadow */
+    .dm-card-media {
       position: relative;
-      inset: auto;
-      height: 390px;
-      transform: none !important;
-      opacity: 1 !important;
-      z-index: 1 !important;
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+      align-self: center;
     }
 
-    .deck-stage.is-grid .deck-card:hover {
-      transform: translateY(-5px) !important;
-      box-shadow: 0 26px 56px rgba(15, 23, 42, 0.15);
+    .dm-media-video,
+    .dm-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .deck-stage.is-grid .deck-caption-pill,
-    .deck-stage.is-grid .deck-open-btn {
+    .dm-media-img.is-contain {
+      object-fit: contain;
+      background: #111111;
+    }
+
+    .dm-media-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    /* Global Progressive Frosted Bottom Blur Overlay across all sections */
+    .dm-bottom-blur {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 88px;
+      pointer-events: none;
+      z-index: 35;
       opacity: 1;
-      pointer-events: auto;
+      transition: opacity 0.3s ease;
+      background: linear-gradient(
+        to top,
+        rgba(248, 250, 252, 0.62) 0%,
+        rgba(248, 250, 252, 0.22) 48%,
+        rgba(248, 250, 252, 0) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 100%);
     }
 
-    .deck-stage.is-grid ~ .deck-controls {
-      margin-top: 38px;
+    .dm-bottom-blur.is-hidden-end {
+      opacity: 0;
     }
 
-    @media (max-width: 640px) {
-      .deck-stage {
-        height: 410px;
+    .dm-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 44px;
+      position: relative;
+      z-index: 12;
+    }
+
+    .dm-sticky-runway {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .dm-work-section {
+        padding-bottom: 0;
       }
-      .deck-vision-grid {
+      .dm-more-wrap {
+        position: sticky;
+        top: calc(86px + 3 * 14px + 456px);
+        margin-top: 8px;
+      }
+      .dm-sticky-runway {
+        display: block;
+        height: 92vh;
+        pointer-events: none;
+      }
+    }
+
+    .dm-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: 1px solid #0b1120;
+      background: #0b1120;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.16);
+      transition: transform 0.22s var(--ease-out), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dm-more-btn:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(11, 17, 32, 0.22);
+    }
+
+    .dm-more-count {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .dm-card {
+        position: relative;
+        top: 0 !important;
         grid-template-columns: 1fr;
-        inset: 22px 20px 88px 20px;
+        gap: 20px;
+        padding: 22px;
       }
-      .deck-vision-side {
-        display: none;
+      .dm-card-media {
+        order: -1;
       }
-      .deck-caption-pill {
-        left: 16px;
-        bottom: 16px;
-        padding: 10px 16px;
-      }
-      .deck-open-btn {
-        top: 16px;
-        right: 16px;
-        width: 38px;
-        height: 38px;
+      .dm-bottom-blur {
+        height: 82px;
       }
     }
 
@@ -1635,8 +1459,25 @@
        04 · PROCESS — SWISS LEDGER
     ========================================================================= */
     .process-section {
+      position: relative;
+      z-index: 6;
       background: var(--bg-white);
-      padding: clamp(64px, 7vw, 104px) 0;
+      border-radius: 36px 36px 0 0;
+      box-shadow: 0 -24px 64px rgba(11, 17, 32, 0.12);
+      margin-top: -36px;
+      padding: clamp(76px, 8vw, 114px) 0 clamp(64px, 7vw, 104px);
+    }
+
+    @media (min-width: 960px) {
+      .process-section {
+        margin-top: -80vh;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+      .process-section > .container {
+        width: 100%;
+      }
     }
 
     .process-head {
@@ -1704,6 +1545,8 @@
        05 · CLIENT LOGOS & BENTO TESTIMONIALS
     ========================================================================= */
     .clients-section {
+      position: relative;
+      z-index: 7;
       background: var(--bg-hero);
       padding: clamp(64px, 7vw, 96px) 0;
     }
@@ -1907,6 +1750,8 @@
        06 · ABOUT, ENGAGEMENT & TECH STACK
     ========================================================================= */
     .about-section {
+      position: relative;
+      z-index: 8;
       background: var(--bg-white);
       padding: clamp(64px, 7vw, 100px) 0;
     }
@@ -2024,6 +1869,7 @@
     ========================================================================= */
     .footer-section {
       position: relative;
+      z-index: 9;
       background:
         radial-gradient(ellipse at 18% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 55%),
         var(--bg-dark-footer);
@@ -2283,7 +2129,7 @@
     <div class="hero-ml-stage" id="heroMlStage" aria-hidden="true">
       <div class="hero-frame-layer" id="heroFrameLayer"></div>
 
-      <!-- 4 Collaborator Cursors -->
+      <!-- 3 Collaborator Cursors -->
       <div class="hero-ml-cursor cursor-ml" id="cursorMl">
         <svg class="hero-ml-cursor-arrow" viewBox="0 0 16 18" fill="none">
           <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
@@ -2303,13 +2149,6 @@
           <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#f97316" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
         </svg>
         <span class="hero-ml-cursor-tag">Tech Consultant</span>
-      </div>
-
-      <div class="hero-ml-cursor cursor-architect" id="cursorArchitect">
-        <svg class="hero-ml-cursor-arrow" viewBox="0 0 16 18" fill="none">
-          <path d="M1.5 1.5L13.5 8.2L7.7 9.9L5.4 15.5L1.5 1.5Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
-        </svg>
-        <span class="hero-ml-cursor-tag">AI Architect</span>
       </div>
     </div>
 
@@ -2332,6 +2171,8 @@
     </div>
   </header>
 
+  <!-- Sticky stage scoping #about-me strictly to #work so it can NEVER appear below #work -->
+  <div class="about-work-stage" style="position: relative;">
   <!-- =====================================================================
        01A · ABOUT ME — MERIDIAN-INSPIRED EDITORIAL INTRO
   ===================================================================== -->
@@ -2373,171 +2214,530 @@
   </section>
 
   <!-- =====================================================================
-       03 · SELECTED WORK — BEAU KELSEY SCROLL-DRIVEN STACKED CARD DECK
+       03 · SELECTED WORK — DESIGN MONKS STICKY STACK + BOTTOM BLUR
   ===================================================================== -->
-  <section class="deck-work-section" id="work">
-    <div class="deck-sticky-stage">
-      <div class="container">
-        <div class="deck-work-header reveal">
-          <h2>Selected work.</h2>
+  <section class="dm-work-section" id="work">
+    <div class="container">
+      <div class="dm-work-header reveal">
+        <div>
+          <span class="dm-badge-pill">Selected Projects</span>
+          <h2>Proven Work Across<br><span class="dm-serif-italic">Every Domain</span></h2>
         </div>
 
-        <div class="deck-stage-wrap">
-        <div class="deck-stage" id="workDeckStage">
-          <!-- Card 01: FinPulse RAG (Deep Midnight Indigo) -->
-          <article class="deck-card deck-card--indigo" data-case="finpulse" data-pos="0" aria-label="FinPulse RAG case study">
-            <button class="deck-open-btn" type="button" data-open-case="finpulse" aria-label="Open FinPulse RAG case study">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </button>
-
-            <div class="deck-ui-phone" aria-hidden="true">
-              <div class="deck-ui-notch">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l2.5 2.5L16 9"></path></svg>
-                <span>FinPulse RAG</span>
-              </div>
-              <div class="deck-ui-rows">
-                <div class="deck-ui-row">
-                  <span>Cross-document grounding</span>
-                  <span class="deck-status-pill"><span class="deck-dot deck-dot--green"></span>96.4%</span>
-                </div>
-                <div class="deck-ui-row">
-                  <span>Retrieval &amp; citation audit</span>
-                  <span class="deck-status-pill"><span class="deck-dot deck-dot--green"></span>CLEAR</span>
-                </div>
-                <div class="deck-ui-row">
-                  <span>Regulatory PDF corpus</span>
-                  <span class="deck-ui-muted">120,000 indexed</span>
-                </div>
-                <div class="deck-ui-row">
-                  <span>Hallucination guardrails</span>
-                  <span class="deck-status-pill"><span class="deck-dot deck-dot--green"></span>0 FLAGS</span>
-                </div>
-                <div class="deck-ui-row">
-                  <span>Nightly RAGAS drift check</span>
-                  <span class="deck-status-pill"><span class="deck-dot deck-dot--amber"></span>2 ALERTS</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="deck-caption-pill">
-              <span class="deck-caption-title">Grounded AI compliance for 400+ analysts</span>
-              <span class="deck-caption-brand">FinPulse RAG</span>
-            </div>
-          </article>
-
-          <!-- Card 02: VeriScan Vision (Warm Architectural Stone) -->
-          <article class="deck-card deck-card--stone deck-card--light" data-case="veriscan" data-pos="1" aria-label="VeriScan Vision case study">
-            <button class="deck-open-btn" type="button" data-open-case="veriscan" aria-label="Open VeriScan Vision case study">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </button>
-
-            <div class="deck-vision-grid" aria-hidden="true">
-              <div class="deck-vision-panel">
-                <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;color:#94a3b8;">
-                  <span>EDGE CAM · LINE 04</span>
-                  <span style="color:#34d399;">● LIVE 60 FPS</span>
-                </div>
-                <div class="deck-vision-scan">
-                  <div class="deck-bbox"></div>
-                </div>
-                <div style="font-family:var(--font-mono);font-size:10px;color:#cbd5e1;">TENSORRT FP16 · JETSON ORIN AGX · ZERO DOWNTIME</div>
-              </div>
-              <div class="deck-vision-side">
-                <div class="deck-metric-tile">
-                  <span>False Reject Rate</span>
-                  <strong>−41%</strong>
-                </div>
-                <div class="deck-metric-tile">
-                  <span>Frame Latency</span>
-                  <strong>14.2ms</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="deck-caption-pill">
-              <span class="deck-caption-title">60 FPS edge defect inspection at factory scale</span>
-              <span class="deck-caption-brand">VeriScan Vision</span>
-            </div>
-          </article>
-
-          <!-- Card 03: DemandOS Forecast (Vibrant Editorial Dusk Gradient) -->
-          <article class="deck-card deck-card--dusk" data-case="demandos" data-pos="2" aria-label="DemandOS Forecast case study">
-            <button class="deck-open-btn" type="button" data-open-case="demandos" aria-label="Open DemandOS Forecast case study">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </button>
-
-            <div class="deck-forecast-window" aria-hidden="true">
-              <div class="deck-forecast-top">
-                <strong>Multi-Warehouse SKU Forecast</strong>
-                <span class="deck-forecast-tag">● 99.1% FILL RATE</span>
-              </div>
-              <div class="deck-forecast-bars">
-                <div class="deck-bar" style="height:46%"></div>
-                <div class="deck-bar" style="height:62%"></div>
-                <div class="deck-bar" style="height:54%"></div>
-                <div class="deck-bar" style="height:74%"></div>
-                <div class="deck-bar" style="height:68%"></div>
-                <div class="deck-bar is-pred" style="height:82%"></div>
-                <div class="deck-bar is-pred" style="height:91%"></div>
-                <div class="deck-bar is-pred" style="height:78%"></div>
-              </div>
-              <div class="deck-forecast-stats">
-                <span>SAVINGS <b>$1.4M / YR</b></span>
-                <span>COVERAGE <b>24,000+ SKUs</b></span>
-                <span>MODEL <b>LIGHTGBM + TFT</b></span>
-              </div>
-            </div>
-
-            <div class="deck-caption-pill">
-              <span class="deck-caption-title">Predicting demand across 24,000+ retail SKUs</span>
-              <span class="deck-caption-brand">DemandOS</span>
-            </div>
-          </article>
-
-          <!-- Card 04: VoiceGuard ASR (Crisp Studio White) -->
-          <article class="deck-card deck-card--studio deck-card--light" data-case="voiceguard" data-pos="3" aria-label="VoiceGuard ASR case study">
-            <button class="deck-open-btn" type="button" data-open-case="voiceguard" aria-label="Open VoiceGuard ASR case study">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </button>
-
-            <div class="deck-voice-panel" aria-hidden="true">
-              <div class="deck-wave-row">
-                <span style="font-family:var(--font-mono);font-size:11px;font-weight:600;color:#0f172a;">LIVE CALL STREAM · ID / EN</span>
-                <span class="deck-forecast-tag">● 3.8% WER · COMPLIANT</span>
-              </div>
-              <div class="deck-waveform">
-                <i style="height:18px"></i><i style="height:34px"></i><i style="height:26px"></i><i style="height:44px"></i>
-                <i style="height:22px"></i><i style="height:38px"></i><i style="height:48px"></i><i style="height:28px"></i>
-                <i style="height:16px"></i><i style="height:40px"></i><i style="height:32px"></i><i style="height:20px"></i>
-                <i style="height:42px"></i><i style="height:30px"></i><i style="height:18px"></i><i style="height:36px"></i>
-                <i style="height:24px"></i><i style="height:14px"></i><i style="height:32px"></i><i style="height:20px"></i>
-              </div>
-              <div class="deck-transcript-line">
-                “Konfirmasi verifikasi identitas selesai — disclosure policy terdeteksi dalam <strong>1.4s</strong> tanpa pelanggaran skrip.”
-              </div>
-            </div>
-
-            <div class="deck-caption-pill">
-              <span class="deck-caption-title">Real-time bilingual compliance for 12k daily calls</span>
-              <span class="deck-caption-brand">VoiceGuard ASR</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="deck-controls">
-          <button class="deck-grid-toggle" id="deckGridToggle" type="button" aria-pressed="false" aria-label="Toggle grid view" title="Toggle grid view">
-            <svg id="deckGridIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="6.5" height="6.5" rx="1.6"></rect>
-              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"></rect>
-              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"></rect>
-              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"></rect>
-            </svg>
-          </button>
+        <div class="dm-filters" role="tablist" aria-label="Filter projects by category">
+          <button class="dm-filter-btn is-active" type="button" data-filter="all">All (14)</button>
+          <button class="dm-filter-btn" type="button" data-filter="ai">AI &amp; Vision</button>
+          <button class="dm-filter-btn" type="button" data-filter="apps">Apps &amp; 3D</button>
+          <button class="dm-filter-btn" type="button" data-filter="research">Research &amp; Skills</button>
         </div>
       </div>
+
+      <div class="dm-stack-list" id="dmProjectStack">
+          <article class="dm-card dm-card--sky" data-case="pintarsaham" data-cat="ai" style="--stack-offset: 0;" tabindex="0" role="button" aria-label="Open PintarSaham AI — Market Valuation & Analyst Chat case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">FinTech · AI</span>
+                <h3 class="dm-title">PintarSaham AI — Market Valuation & Analyst Chat</h3>
+                <p class="dm-desc">Interactive IDX equity research platform combining technical charting (candlestick & Fibonacci), Margin of Safety valuation across 69+ tickers, and a tool-calling AI financial analyst.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Fullstack AI & Valuation</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Production</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">PS</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">PintarSaham.id</span>
+                    <span class="dm-bar-role">React · TypeScript · Gemini AI · IDX Data</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/pintarsaham-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">LIVE UI DEMO</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--lime" data-case="nusatrip" data-cat="apps" style="--stack-offset: 1;" tabindex="0" role="button" aria-label="Open NusaTrip — AI Itinerary & Interactive Bali Map case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">TravelTech · AI</span>
+                <h3 class="dm-title">NusaTrip — AI Itinerary & Interactive Bali Map</h3>
+                <p class="dm-desc">Smart travel planner that turns traveler preferences into day-by-day Bali itineraries with interactive route mapping and NusaBot conversational concierge.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Web App & AI Planner</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Web App</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">NT</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">NusaTrip AI</span>
+                    <span class="dm-bar-role">Frontend · Leaflet OSM · NusaBot AI</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/nusatrip-mockup-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">LIVE UI DEMO</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--mint" data-case="segratruk" data-cat="ai" style="--stack-offset: 2;" tabindex="0" role="button" aria-label="Open SEGRATRUK — AI & IoT Smart Waste Sorting System case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Smart IoT · Computer Vision</span>
+                <h3 class="dm-title">SEGRATRUK — AI & IoT Smart Waste Sorting System</h3>
+                <p class="dm-desc">End-to-end smart waste management prototype pairing real-time organic/inorganic vision classification with automated conveyor sorting and a mobile monitoring dashboard.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">AI Vision · IoT · Mobile UI</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">LKTIN TANIN#7 · 4 Awards</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">SG</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">SEGRATRUK Prototype</span>
+                    <span class="dm-bar-role">Juara 2 · Best Implementation, Innovation & Poster</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/segratruk-web-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">AI + HARDWARE</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--lavender" data-case="sisastra" data-cat="ai" style="--stack-offset: 3;" tabindex="0" role="button" aria-label="Open SiSASTRA — AI Statistical Chatbot for BPS Karangasem case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">GovTech · WhatsApp AI</span>
+                <h3 class="dm-title">SiSASTRA — AI Statistical Chatbot for BPS Karangasem</h3>
+                <p class="dm-desc">24/7 official WhatsApp statistical assistant powered by Gemini AI and Node.js that answers public inquiries on poverty, GDP, and HDI directly from BPS datasets.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">AI WhatsApp Chatbot</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2025 · −40% Staff Load</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">SS</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">BPS Kab. Karangasem</span>
+                    <span class="dm-bar-role">Engineer Intern · Node.js · whatsapp-web.js · Fly.io</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/sisastra-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">WHATSAPP AI</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--apricot" data-case="swakasir" data-cat="ai" style="--stack-offset: 4;" tabindex="0" role="button" aria-label="Open Swakasir.ai — Vision-Powered Self-Checkout Cashier case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">RetailTech · Computer Vision</span>
+                <h3 class="dm-title">Swakasir.ai — Vision-Powered Self-Checkout Cashier</h3>
+                <p class="dm-desc">Frictionless smartphone checkout that scans fresh produce in real time using object detection and CNN classification, generating instant itemized receipts and QRIS checkout.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Computer Vision & Next.js</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Fullstack CV</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">SW</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">Swakasir.ai</span>
+                    <span class="dm-bar-role">Next.js · FastAPI · YOLO + CNN Classifier</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/swakasir-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">VISION POS</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--rose" data-case="mate" data-cat="ai" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open MATE — Mining Assistant & Optimization System case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Industrial · Agentic AI</span>
+                <h3 class="dm-title">MATE — Mining Assistant & Optimization System</h3>
+                <p class="dm-desc">Decision-support AI platform for mining operations that evaluates fleet allocation scenarios, weather disruption impacts, and tonnage targets via an interactive Mining Agent.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Agentic AI · Capstone ASAH</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2025 · ASAH Program</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">MT</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">MATE Mining AI</span>
+                    <span class="dm-bar-role">ML & Agentic Workflow · Scenario Optimizer</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/mate-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">AGENTIC AI</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--ice" data-case="idx-bot" data-cat="ai" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open AI Riset Emiten IDX — Automated Telegram Intelligence case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Capital Markets · Automation</span>
+                <h3 class="dm-title">AI Riset Emiten IDX — Automated Telegram Intelligence</h3>
+                <p class="dm-desc">Automated scraping and LLM summarization pipeline that monitors Indonesia Stock Exchange (BEI) corporate disclosures & financial filings and pushes sentiment alerts to Telegram.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Scraping & LLM Pipeline</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Automated Bot</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">IX</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">IDX Disclosure AI Bot</span>
+                    <span class="dm-bar-role">Python · IDX Scraper · Gemini · Telegram Bot</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/idx-telegram-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">AUTOMATION</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--butter" data-case="aksarakita" data-cat="ai" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open AksaraKita — Balinese Script Learning & OCR Platform case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">EdTech · Cultural AI</span>
+                <h3 class="dm-title">AksaraKita — Balinese Script Learning & OCR Platform</h3>
+                <p class="dm-desc">Cultural preservation web app combining interactive Balinese script dictionary, Braille support, and deep-learning handwritten Balinese character recognition.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">ML Engineering & OCR</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2025 · ML Engineer</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">AK</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">AksaraKita</span>
+                    <span class="dm-bar-role">ML Engineer · CRNN Handwriting Recognition</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/aksarakita-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">CULTURAL AI</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--lavender" data-case="fashion-trend" data-cat="ai" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open Fashion Trend Analytics — Instagram Visual Intelligence case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Fashion · Visual Analytics</span>
+                <h3 class="dm-title">Fashion Trend Analytics — Instagram Visual Intelligence</h3>
+                <p class="dm-desc">End-to-end visual trend discovery pipeline collecting Instagram fashion posts, extracting dominant color palettes & style tags, and forecasting 90-day engagement momentum.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Data Pipeline & Visual ML</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2025 · Analytics</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">FT</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">Fashion Trend Analytics</span>
+                    <span class="dm-bar-role">Instagram Data Collection · Color CV · Forecasting</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/fashion-trend-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">DATA + CV</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--mint" data-case="verdantia" data-cat="apps" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open Verdantia 3D — Browser-Based Tropical Island World case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Interactive 3D · WebGL</span>
+                <h3 class="dm-title">Verdantia 3D — Browser-Based Tropical Island World</h3>
+                <p class="dm-desc">Custom JavaScript & WebGL 3D world engine featuring procedurally laid out biomes, tropical Bali white-sand beaches, dynamic water shaders, and smooth character exploration.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">3D Web Engine & Shaders</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Interactive 3D</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">V3</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">Verdantia 3D</span>
+                    <span class="dm-bar-role">JavaScript · WebGL / Three.js · Procedural World</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <video class="dm-media-video" data-src="./assets/verdantia3d-clip.mp4" muted loop playsinline preload="none"></video>
+              <span class="dm-media-tag">3D WEBGL</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--butter" data-case="skripsi-ocr" data-cat="research" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open Balinese Script Handwriting Transliteration (CTC vs ACE) case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Deep Learning Research · JELIKU</span>
+                <h3 class="dm-title">Balinese Script Handwriting Transliteration (CTC vs ACE)</h3>
+                <p class="dm-desc">Undergraduate thesis & JELIKU journal research benchmarking CRNN (ResNet18 + BiLSTM) trained with CTC vs Aggregation Cross-Entropy, plus a verified pure-NumPy from-scratch implementation.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">ML Research · Publication</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Val CER 4.21%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">RS</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">Udayana University Thesis</span>
+                    <span class="dm-bar-role">PyTorch · Pure NumPy Scratch · JELIKU Paper</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <img class="dm-media-img is-contain" src="./assets/thumb-aksara-skripsi.png" loading="lazy" alt="Balinese Script Handwriting Transliteration (CTC vs ACE)" />
+              <span class="dm-media-tag">RESEARCH PAPER</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--rose" data-case="human-fall" data-cat="research" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open Human Fall Detection — Real-Time Vision Monitoring case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">Safety AI · Computer Vision</span>
+                <h3 class="dm-title">Human Fall Detection — Real-Time Vision Monitoring</h3>
+                <p class="dm-desc">Automated indoor fall-event detection system trained across multi-angle fall & non-fall scenarios for real-time 30 FPS elderly safety alerts from standard RGB cameras.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Computer Vision Model</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2025 · 30 FPS Real-Time</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">HF</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">HumanFall CV</span>
+                    <span class="dm-bar-role">Python · OpenCV · Deep Learning Classification</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <img class="dm-media-img is-contain" src="./assets/thumb-human-fall.png" loading="lazy" alt="Human Fall Detection — Real-Time Vision Monitoring" />
+              <span class="dm-media-tag">SAFETY AI</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--slate" data-case="api-audit-skill" data-cat="research" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open API Security Audit Skill — OWASP Top 10 for AI Agents case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">DevSecOps · Agent Skill</span>
+                <h3 class="dm-title">API Security Audit Skill — OWASP Top 10 for AI Agents</h3>
+                <p class="dm-desc">Open-source Agent Skill blueprint enabling Claude Code, Codex, Antigravity, and Cursor to run shift-left static analysis, OpenAPI auditing, and guarded localhost REST security probing.</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Agent Skill & Security</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Open Source</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">AS</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">BismaYoga/skills-api-audit</span>
+                    <span class="dm-bar-role">OWASP API Top 10 · Python Stdlib · MIT</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <img class="dm-media-img is-contain" src="./assets/thumb-api-audit-skill.png" loading="lazy" alt="API Security Audit Skill — OWASP Top 10 for AI Agents" />
+              <span class="dm-media-tag">AGENT SKILL</span>
+            </div>
+          </article>
+          <article class="dm-card dm-card--sky" data-case="custom-skills" data-cat="research" style="--stack-offset: 5;" tabindex="0" role="button" aria-label="Open Custom Agent Skills Suite — Video Planner & PDD Kit case study">
+            <div class="dm-card-left">
+              <div>
+                <span class="dm-domain">AI Automation · Tooling</span>
+                <h3 class="dm-title">Custom Agent Skills Suite — Video Planner & PDD Kit</h3>
+                <p class="dm-desc">Modular SKILL.md automation packages standardizing storyboard & video pacing workflows (skills_videoplanner) alongside consistent visual event publication kits (pddskill).</p>
+              </div>
+              <div>
+                <div class="dm-meta-grid">
+                  <div>
+                    <span class="dm-meta-label">Scope</span>
+                    <span class="dm-meta-value">Agent Workflow Design</span>
+                  </div>
+                  <div>
+                    <span class="dm-meta-label">Milestone</span>
+                    <span class="dm-meta-value">2026 · Modular Skills</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dm-footer-bar">
+                <div class="dm-bar-left">
+                  <div class="dm-bar-avatar">CS</div>
+                  <div style="min-width:0;">
+                    <span class="dm-bar-name">skills_videoplanner & pddskill</span>
+                    <span class="dm-bar-role">SKILL.md · Progressive Context · Automation</span>
+                  </div>
+                </div>
+                <span class="dm-bar-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="dm-card-media">
+              <img class="dm-media-img is-contain" src="./assets/thumb-custom-skills.png" loading="lazy" alt="Custom Agent Skills Suite — Video Planner & PDD Kit" />
+              <span class="dm-media-tag">WORKFLOW KIT</span>
+            </div>
+          </article>
+        <div class="dm-more-wrap" id="dmMoreWrap">
+          <button class="dm-more-btn" id="dmMoreBtn" type="button" aria-expanded="false">
+            <span id="dmMoreLabel">See all projects</span>
+            <span class="dm-more-count" id="dmMoreCount">+10 more</span>
+            <span id="dmMoreArrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="dm-sticky-runway" aria-hidden="true"></div>
       </div>
     </div>
   </section>
+  </div><!-- /.about-work-stage -->
+
+  <!-- Global progressive frosted bottom blur overlay across all sections -->
+  <div class="dm-bottom-blur" id="dmBottomBlur" aria-hidden="true"></div>
 
   <!-- =====================================================================
        04 · PROCESS — SWISS LEDGER
@@ -2870,26 +3070,36 @@
     let aboutCurrentP = 0;
 
     if (aboutMeSec && aboutMePortrait && aboutMeCopy && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let aboutRaf = 0;
       function tickAboutParallax() {
+        aboutRaf = 0;
         const r = aboutMeSec.getBoundingClientRect();
         const vh = window.innerHeight || 900;
         if (r.bottom > -120 && r.top < vh + 120) {
           // Normalized progress: -1 (entering from bottom) -> 0 (centered) -> +1 (exiting top)
           const centerOffset = (r.top + r.height * 0.5 - vh * 0.5) / vh;
           const targetP = Math.max(-1.2, Math.min(1.2, centerOffset));
-          aboutCurrentP += (targetP - aboutCurrentP) * 0.12;
+          const diff = targetP - aboutCurrentP;
+          aboutCurrentP += Math.abs(diff) < 0.001 ? diff : diff * 0.14;
 
-          // Portrait glides smoothly upward with subtle scale entrance; text glides at a contrasting speed
           const portraitY = aboutCurrentP * 68;
           const portraitScale = 1 - Math.min(0.06, Math.abs(aboutCurrentP) * 0.055);
           const copyY = aboutCurrentP * -32;
 
           aboutMePortrait.style.transform = `translate3d(0, ${portraitY.toFixed(1)}px, 0) scale(${portraitScale.toFixed(4)})`;
           aboutMeCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
+
+          if (Math.abs(targetP - aboutCurrentP) >= 0.001) {
+            aboutRaf = requestAnimationFrame(tickAboutParallax);
+          }
         }
-        requestAnimationFrame(tickAboutParallax);
       }
-      requestAnimationFrame(tickAboutParallax);
+      function scheduleAboutParallax() {
+        if (!aboutRaf) aboutRaf = requestAnimationFrame(tickAboutParallax);
+      }
+      window.addEventListener('scroll', scheduleAboutParallax, { passive: true });
+      window.addEventListener('resize', scheduleAboutParallax, { passive: true });
+      scheduleAboutParallax();
     }
 
     // Meridian-exact vertical slot-machine swap + animated width morph + bouncy spring SVG squircle
@@ -2956,7 +3166,8 @@
       heroSlotWindow.appendChild(firstItem);
 
       const syncSlotWidth = (el) => {
-        heroSlotWindow.style.width = `${Math.ceil(el.getBoundingClientRect().width) + 12}px`;
+        // Use unscaled offsetWidth/scrollWidth so parent scale() during scroll never clips text
+        heroSlotWindow.style.width = `${Math.ceil(Math.max(el.offsetWidth, el.scrollWidth)) + 14}px`;
       };
       requestAnimationFrame(() => syncSlotWidth(firstItem));
       window.addEventListener('resize', () => {
@@ -2970,8 +3181,8 @@
         const nextItem = buildHeroSlotItem(heroPhrases[heroPhraseIdx], true);
         heroSlotWindow.appendChild(nextItem);
 
-        // Measure exact target width before triggering simultaneous slide + width morph
-        const targetWidth = Math.ceil(nextItem.getBoundingClientRect().width) + 12;
+        // Measure exact unscaled width before triggering simultaneous slide + width morph
+        const targetWidth = Math.ceil(Math.max(nextItem.offsetWidth, nextItem.scrollWidth)) + 14;
         void nextItem.offsetWidth;
 
         heroSlotWindow.style.width = `${targetWidth}px`;
@@ -3000,33 +3211,10 @@
         const cellSize = 48;
         let width = 0, height = 0, dpr = 1;
         const activeCells = new Map();
-
-        const resizeCanvas = () => {
-          const rect = hero.getBoundingClientRect();
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = rect.width;
-          height = rect.height;
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        let lastCellKey = '';
-        hero.addEventListener('pointermove', (e) => {
-          const rect = hero.getBoundingClientRect();
-          const cx = Math.floor((e.clientX - rect.left) / cellSize);
-          const cy = Math.floor((e.clientY - rect.top) / cellSize);
-          const key = `${cx},${cy}`;
-          if (key !== lastCellKey) {
-            lastCellKey = key;
-            activeCells.set(key, { cx, cy, alpha: 0.045 });
-          }
-        });
+        let gridRaf = 0;
 
         const drawGrid = () => {
+          gridRaf = 0;
           ctx.clearRect(0, 0, width, height);
 
           ctx.strokeStyle = 'rgba(11, 17, 32, 0.055)';
@@ -3047,30 +3235,82 @@
           activeCells.forEach((cell, key) => {
             ctx.fillStyle = `rgba(15, 23, 42, ${cell.alpha.toFixed(4)})`;
             ctx.fillRect(cell.cx * cellSize + 1, cell.cy * cellSize + 1, cellSize - 1, cellSize - 1);
-            cell.alpha *= 0.945;
+            cell.alpha *= 0.92;
             if (cell.alpha < 0.002) activeCells.delete(key);
           });
 
-          requestAnimationFrame(drawGrid);
+          if (activeCells.size > 0) {
+            gridRaf = requestAnimationFrame(drawGrid);
+          }
         };
-        requestAnimationFrame(drawGrid);
+
+        const scheduleGrid = () => {
+          if (!gridRaf) gridRaf = requestAnimationFrame(drawGrid);
+        };
+
+        const resizeCanvas = () => {
+          const rect = hero.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          width = rect.width;
+          height = rect.height;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scheduleGrid();
+        };
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+
+        let lastCellKey = '';
+        hero.addEventListener('pointermove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          const cx = Math.floor((e.clientX - rect.left) / cellSize);
+          const cy = Math.floor((e.clientY - rect.top) / cellSize);
+          const key = `${cx},${cy}`;
+          if (key !== lastCellKey) {
+            lastCellKey = key;
+            activeCells.set(key, { cx, cy, alpha: 0.045 });
+            scheduleGrid();
+          }
+        }, { passive: true });
       }
 
       if (!hero || !stage || !frameLayer || reducedMotion) return;
 
-      // 2. Diverse 8-clip shuffled bag (no immediate repeats)
+      // Pause Hero video spawning & playback automatically when scrolled out of view
+      let heroInView = true;
+      if ('IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver((entries) => {
+          heroInView = entries[0]?.isIntersecting ?? true;
+          frameLayer.querySelectorAll('video').forEach(v => {
+            if (heroInView) v.play().catch(() => {});
+            else v.pause();
+          });
+        }, { threshold: 0.05 });
+        heroObs.observe(hero);
+      }
+
+      // 2. Diverse 10-clip shuffled bag of real portfolio projects (no immediate repeats)
       const allClips = [
-        { src: './assets/hero-clip-1.mp4', label: 'webgl_prism.mp4' },
-        { src: './assets/hero-clip-2.mp4', label: 'motion_3d.mp4' },
-        { src: './assets/hero-clip-3.mp4', label: 'type_system.mp4' },
-        { src: './assets/hero-clip-4.mp4', label: 'ribbon_3d.mp4' },
-        { src: './assets/hero-clip-5.mp4', label: 'hardware_ui.mp4' },
-        { src: './assets/hero-clip-6.mp4', label: 'canvas_anim.mp4' },
-        { src: './assets/hero-clip-7.mp4', label: 'spatial_ui.mp4' },
-        { src: './assets/hero-clip-8.mp4', label: 'editorial_dark.mp4' }
+        { src: './assets/nusatrip-mockup-clip.mp4', label: 'nusatrip_ai.mp4' },
+        { src: './assets/segratruk-web-clip.mp4', label: 'segratruk_app.mp4' },
+        { src: './assets/aksarakita-clip.mp4', label: 'aksarakita_crnn.mp4' },
+        { src: './assets/pintarsaham-clip.mp4', label: 'pintarsaham_ai.mp4' },
+        { src: './assets/verdantia3d-clip.mp4', label: 'verdantia_3d.mp4' },
+        { src: './assets/idx-telegram-clip.mp4', label: 'idx_auto_bot.mp4' },
+        { src: './assets/mate-clip.mp4', label: 'mate_mining_ai.mp4' },
+        { src: './assets/sisastra-clip.mp4', label: 'sisastra_bps_wa.mp4' },
+        { src: './assets/swakasir-clip.mp4', label: 'swakasir_vision.mp4' },
+        { src: './assets/fashion-trend-clip.mp4', label: 'fashion_trend_ig.mp4' }
       ];
       let clipBag = [];
+      let isFirstClip = true;
       function nextClip() {
+        if (isFirstClip) {
+          isFirstClip = false;
+          return allClips[0];
+        }
         if (!clipBag.length) {
           clipBag = [...allClips];
           for (let i = clipBag.length - 1; i > 0; i--) {
@@ -3081,12 +3321,11 @@
         return clipBag.pop();
       }
 
-      // 3. 4 Collaborator Cursors with cancellable animations & local organic motion
+      // 3. 3 Collaborator Cursors roaming neatly across all 4 outer corner zones
       const cursors = [
         { id: 'ml',        el: document.getElementById('cursorMl'),        accent: '#2563eb', x: 0, y: 0, busy: false, homeZone: 0, animId: 0 },
         { id: 'fullstack', el: document.getElementById('cursorFullstack'), accent: '#10b981', x: 0, y: 0, busy: false, homeZone: 1, animId: 0 },
-        { id: 'consult',   el: document.getElementById('cursorConsult'),   accent: '#f97316', x: 0, y: 0, busy: false, homeZone: 2, animId: 0 },
-        { id: 'architect', el: document.getElementById('cursorArchitect'), accent: '#8b5cf6', x: 0, y: 0, busy: false, homeZone: 3, animId: 0 }
+        { id: 'consult',   el: document.getElementById('cursorConsult'),   accent: '#f97316', x: 0, y: 0, busy: false, homeZone: 2, animId: 0 }
       ].filter(c => c.el);
 
       const occupiedZones = new Set();
@@ -3155,11 +3394,87 @@
         return { x: (b.minX + b.maxX) * 0.5, y: (b.minY + b.maxY) * 0.5 };
       }
 
+      const heroCenterStage = hero.querySelector('.hero-center-stage');
+      let heroScrollP = 0;
+      const cursorExitPs = cursors.map(() => 0);
+
+      function renderCursorTransform(c, idx = cursors.indexOf(c)) {
+        const { W } = getStageSize();
+        const cp = cursorExitPs[idx] ?? heroScrollP;
+        const dir = c.x < W * 0.5 ? -1 : 1;
+        const ease = cp * cp * (3 - 2 * cp);
+        const exitX = dir * ease * 420;
+        const sc = 1 - ease * 0.12;
+        c.el.style.transform = `translate3d(${(c.x + exitX).toFixed(1)}px, ${c.y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+        if (cp > 0.008) {
+          c.el.style.transition = 'none';
+          const baseOp = c.el.classList.contains('is-active') ? 0.96 : 0.72;
+          c.el.style.opacity = Math.max(0, baseOp * (1 - cp * 1.35)).toFixed(3);
+        } else {
+          c.el.style.transition = '';
+          c.el.style.opacity = '';
+        }
+      }
+
       function setCursorPos(c, x, y) {
         c.x = x;
         c.y = y;
-        c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        renderCursorTransform(c);
       }
+
+      // Scroll-driven Hero dismissal: fast exit down, calm organic walking-speed return when scrolling back up!
+      let heroScrollRaf = 0;
+      let heroScrollTarget = 0;
+      const returnRates = [0.068, 0.054, 0.044]; // Gentle staggered return so cursors stroll back naturally
+
+      function applyHeroScrollDismiss() {
+        heroScrollRaf = 0;
+        const h = Math.max(420, hero.offsetHeight || window.innerHeight || 800);
+        heroScrollTarget = Math.max(0, Math.min(1, window.scrollY / (h * 0.58)));
+        const diff = heroScrollTarget - heroScrollP;
+        const textRate = diff > 0 ? 0.22 : 0.14;
+        heroScrollP += Math.abs(diff) < 0.002 ? diff : diff * textRate;
+
+        // 1. Frames fade smoothly out
+        const frameOp = Math.max(0, 1 - heroScrollP * 1.5);
+        frameLayer.style.opacity = frameOp.toFixed(3);
+        frameLayer.style.transform = `scale(${(1 - heroScrollP * 0.05).toFixed(4)})`;
+
+        // 2. Cursors exit quickly on scroll down, but stroll back in calmly & staggered on scroll up
+        let anyCursorMoving = false;
+        cursors.forEach((c, idx) => {
+          const cDiff = heroScrollTarget - cursorExitPs[idx];
+          const rate = cDiff > 0 ? 0.20 : (returnRates[idx] || 0.055);
+          if (Math.abs(cDiff) < 0.0015) {
+            cursorExitPs[idx] = heroScrollTarget;
+          } else {
+            cursorExitPs[idx] += cDiff * rate;
+            anyCursorMoving = true;
+          }
+          renderCursorTransform(c, idx);
+        });
+
+        // 3. Center headline & CTA shrink + disappear like reverse popup
+        if (heroCenterStage) {
+          const tp = Math.min(1, heroScrollP * 1.15);
+          const easePop = tp * tp * (3 - 2 * tp);
+          const textScale = 1 - easePop * 0.28;
+          const textOp = Math.max(0, 1 - easePop * 1.25);
+          const textY = easePop * 18;
+          heroCenterStage.style.transform = `translate3d(0, ${textY.toFixed(1)}px, 0) scale(${textScale.toFixed(4)})`;
+          heroCenterStage.style.opacity = textOp.toFixed(3);
+        }
+
+        if (Math.abs(heroScrollTarget - heroScrollP) >= 0.002 || anyCursorMoving) {
+          heroScrollRaf = requestAnimationFrame(applyHeroScrollDismiss);
+        }
+      }
+      function scheduleHeroScrollDismiss() {
+        if (!heroScrollRaf) heroScrollRaf = requestAnimationFrame(applyHeroScrollDismiss);
+      }
+      window.addEventListener('scroll', scheduleHeroScrollDismiss, { passive: true });
+      window.addEventListener('resize', scheduleHeroScrollDismiss, { passive: true });
+      scheduleHeroScrollDismiss();
 
       // Cancellable cursor animation: starting a new animation immediately cancels any older rAF on the same cursor
       function animateCursorTo(c, tx, ty, duration, easing = easeInOutCubic, onStep = null) {
@@ -3216,6 +3531,7 @@
       async function spawnCursorFrame(actor, zoneIdx) {
         occupiedZones.add(zoneIdx);
         actor.busy = true;
+        actor.homeZone = zoneIdx; // Update cursor's active zone so idle wander stays neat here
         actor.animId++; // Cancel any active idle wander immediately!
         actor.el.classList.add('is-active');
 
@@ -3224,7 +3540,7 @@
 
         // Smooth distance-proportional glide to exact top-left corner of frame
         const glideDist = Math.hypot(rect.x - actor.x, rect.y - actor.y);
-        const glideDur = Math.max(460, Math.min(1050, glideDist * 2.4));
+        const glideDur = Math.max(520, Math.min(1250, glideDist * 1.45));
         const arrived = await animateCursorTo(actor, rect.x, rect.y, glideDur, easeInOutCubic);
         if (!arrived) {
           actor.el.classList.remove('is-active');
@@ -3248,14 +3564,14 @@
           <span class="figma-handle figma-handle--bl"></span>
           <span class="figma-handle figma-handle--br"></span>
           <div class="figma-frame-media">
-            <video src="${clip.src}" autoplay muted loop playsinline preload="auto"></video>
+            <video src="${clip.src}" autoplay muted loop playsinline preload="metadata"></video>
           </div>
           <span class="figma-frame-dim">0 × 0</span>
         `;
         frameLayer.appendChild(fEl);
         const dimSpan = fEl.querySelector('.figma-frame-dim');
         const vid = fEl.querySelector('video');
-        if (vid) vid.play().catch(() => {});
+        if (vid && heroInView) vid.play().catch(() => {});
 
         // Snap cursor cleanly to rect origin and drag diagonally strictly by progress e (0 -> 1)
         setCursorPos(actor, rect.x, rect.y);
@@ -3267,7 +3583,11 @@
           dimSpan.textContent = `${cw} × ${ch}`;
         });
 
-        // Release & reveal crisp full-color video
+        // Release & reveal crisp full-color video (restart cleanly at 0s so full 6s clip plays)
+        if (vid && heroInView) {
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        }
         fEl.classList.remove('is-drawing');
         fEl.classList.add('is-revealed');
 
@@ -3280,92 +3600,247 @@
           actor.busy = false;
         });
 
-        // Hold video ~3.6s (overlapping with other cursors drawing!), then fade & clean up
-        await wait(3600 + Math.random() * 800);
+        // Hold video 6.0s so full 6-second project clips play completely, then fade & free decoder memory
+        await wait(6000 + Math.random() * 500);
         fEl.classList.remove('is-revealed');
         fEl.classList.add('is-fading');
         await wait(700);
+        if (vid) {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+        }
         fEl.remove();
         occupiedZones.delete(zoneIdx);
       }
 
-      // Overlapping scheduler: pairs each free zone with its home/nearest free cursor (no cross-screen teleporting!)
+      // Overlapping scheduler: 3 cursors roam randomly & neatly across all 4 safe corner zones (max 2 videos at once for smooth FPS)
+      const MAX_ACTIVE_FRAMES = 2;
       async function runOverlappingScheduler() {
         await wait(650);
         let lastCursorId = '';
+        let lastZoneIdx = -1;
 
         while (true) {
-          if (!document.hidden && window.innerWidth >= 1120) {
+          if (heroInView && heroScrollP < 0.3 && !document.hidden && window.innerWidth >= 1120 && occupiedZones.size < MAX_ACTIVE_FRAMES) {
             const freeCursors = cursors.filter(c => !c.busy && c.id !== lastCursorId);
-            const freeZones = [0, 1, 2, 3].filter(z => !occupiedZones.has(z));
+            const allFreeZones = [0, 1, 2, 3].filter(z => !occupiedZones.has(z));
+            const freeZones = allFreeZones.length > 1
+              ? allFreeZones.filter(z => z !== lastZoneIdx)
+              : allFreeZones;
 
             if (freeCursors.length && freeZones.length) {
-              // Prefer cursors whose own homeZone is free so they draw naturally in their own corner
-              const localPairs = freeCursors
-                .filter(c => freeZones.includes(c.homeZone))
-                .map(c => ({ actor: c, zIdx: c.homeZone }));
+              // Pick a random free zone across all 4 corners, and a random free cursor to glide there cleanly
+              const zIdx = freeZones[Math.floor(Math.random() * freeZones.length)];
+              const actor = freeCursors[Math.floor(Math.random() * freeCursors.length)];
 
-              let chosen;
-              if (localPairs.length) {
-                chosen = localPairs[Math.floor(Math.random() * localPairs.length)];
-              } else {
-                // Fallback: pick the (cursor, zone) pair with shortest distance
-                const zIdx = freeZones[Math.floor(Math.random() * freeZones.length)];
-                const zc = getZoneCenter(zIdx);
-                freeCursors.sort((a, b) =>
-                  Math.hypot(a.x - zc.x, a.y - zc.y) - Math.hypot(b.x - zc.x, b.y - zc.y)
-                );
-                chosen = { actor: freeCursors[0], zIdx };
-              }
-
-              lastCursorId = chosen.actor.id;
-              spawnCursorFrame(chosen.actor, chosen.zIdx);
+              lastCursorId = actor.id;
+              lastZoneIdx = zIdx;
+              spawnCursorFrame(actor, zIdx);
             }
           }
-          await wait(1950 + Math.random() * 850);
+          await wait(2400 + Math.random() * 900);
         }
       }
       runOverlappingScheduler();
     })();
 
     /* =========================================================================
-       2. SELECTED WORK — BEAU KELSEY STACKED CARD DECK + CASE STUDY MODAL
+       2. SELECTED WORK — DESIGN MONKS STICKY STACK + LAZY VIDEO + BOTTOM BLUR
     ========================================================================= */
 
     const caseStudies = {
-      finpulse: {
-        domain: 'LLM & AGENTIC AI · FINTECH',
-        title: 'FinPulse RAG Compliance Engine',
-        metric: '96.4% Grounded Citation Accuracy',
-        subMetric: '68% faster regulatory research across 400+ fintech analysts',
-        summary: 'Architected a hybrid dense + BM25 retrieval pipeline in Qdrant paired with a LangGraph verification agent and vLLM self-hosted inference. Automated nightly RAGAS regression suites prevent citation drift across 120,000+ regulatory PDFs.',
-        stack: ['LangGraph', 'vLLM', 'Qdrant', 'RAGAS', 'FastAPI', 'Kubernetes']
+      "pintarsaham": {
+            "domain": "FINTECH \u00b7 AI",
+            "title": "PintarSaham AI \u2014 Market Valuation & Analyst Chat",
+            "metric": "69+ IDX Issuers Valued",
+            "subMetric": "Automated MOS fair-value bands + real-time AI fundamental chat",
+            "summary": "Built an end-to-end Indonesian stock research web app featuring real-time IHSG & ticker candlestick charts, Fibonacci retracements, Margin of Safety valuation models, and a multi-session AI Chat Analyst with tool-call citations.",
+            "stack": [
+                  "React",
+                  "TypeScript",
+                  "FastAPI",
+                  "SQLite",
+                  "Gemini AI",
+                  "Financial Modeling"
+            ]
       },
-      veriscan: {
-        domain: 'COMPUTER VISION · EDGE ROBOTICS',
-        title: 'VeriScan Real-Time Defect Inspection',
-        metric: '60 FPS On-Device Edge Inference',
-        subMetric: '-41% false reject rate with sub-16ms latency on Jetson Orin',
-        summary: 'Replaced legacy rule-based optical inspection with a quantized TensorRT FP16 vision pipeline trained on hard-negative industrial samples. Deployed with automated drift capture and zero-downtime OTA model swaps.',
-        stack: ['PyTorch', 'TensorRT', 'ONNX', 'OpenCV', 'Jetson Orin', 'Docker']
+      "nusatrip": {
+            "domain": "TRAVELTECH \u00b7 AI",
+            "title": "NusaTrip \u2014 AI Itinerary & Interactive Bali Map",
+            "metric": "Instant Multi-Day Itineraries",
+            "subMetric": "Automated route plotting on OpenStreetMap + AI travel chat",
+            "summary": "Designed and engineered a travel planning experience combining destination discovery, interactive Leaflet map routing across Bali landmarks, and an embedded AI concierge for real-time itinerary adjustments.",
+            "stack": [
+                  "JavaScript",
+                  "HTML/CSS",
+                  "Leaflet OSM",
+                  "LLM Chat",
+                  "Responsive UI"
+            ]
       },
-      demandos: {
-        domain: 'TIME-SERIES ML · RETAIL SUPPLY CHAIN',
-        title: 'DemandOS Multi-Warehouse Forecasting',
-        metric: '$1.4M Annual Inventory Savings',
-        subMetric: '24,000+ SKUs forecasted weekly across 14 regional warehouses',
-        summary: 'Built a hierarchical LightGBM + Temporal Fusion forecasting pipeline orchestrated via dbt and Airflow. Added probabilistic P50/P90 reorder intervals so planners balance stockout risk against working capital.',
-        stack: ['LightGBM', 'PyTorch', 'dbt', 'Airflow', 'PostgreSQL', 'MLflow']
+      "segratruk": {
+            "domain": "SMART IOT \u00b7 COMPUTER VISION",
+            "title": "SEGRATRUK \u2014 AI & IoT Smart Waste Sorting System",
+            "metric": "96.8%\u2013100% Sorting Confidence",
+            "subMetric": "Juara 2 + Best Implementation, Best Innovation & Best Poster (TANIN#7 2026)",
+            "summary": "Engineered a complete hardware-software smart waste sorting pipeline integrating real-time computer vision classification, L298N conveyor & 3\u00d7 SG90 servo actuation, and a live mobile monitoring dashboard.",
+            "stack": [
+                  "Computer Vision",
+                  "Python",
+                  "IoT / ESP32",
+                  "L298N & Servo",
+                  "Mobile Web UI"
+            ]
       },
-      voiceguard: {
-        domain: 'SPEECH AI & GUARDRAILS · CONTACT CENTER',
-        title: 'VoiceGuard Streaming Call QA',
-        metric: '3.8% Domain Word Error Rate',
-        subMetric: '12,000+ daily Indonesian-English calls audited in real time',
-        summary: 'Fine-tuned Whisper on domain-specific bilingual telephony audio and streamed transcripts through Kafka into a lightweight policy-compliance classifier, flagging script violations within 2 seconds.',
-        stack: ['Whisper', 'PyTorch', 'FastAPI', 'Kafka', 'Redis', 'GCP Vertex AI']
+      "sisastra": {
+            "domain": "GOVTECH \u00b7 WHATSAPP AI",
+            "title": "SiSASTRA \u2014 AI Statistical Chatbot for BPS Karangasem",
+            "metric": "40% Reduction in Manual Inquiries",
+            "subMetric": "24/7 automated public statistical data service deployed on Fly.io",
+            "summary": "Developed and deployed SiSASTRA during an engineering internship at BPS Kabupaten Karangasem using Node.js, whatsapp-web.js, and Gemini AI to deliver instant, cited official statistics via WhatsApp.",
+            "stack": [
+                  "Node.js",
+                  "whatsapp-web.js",
+                  "Gemini AI",
+                  "Fly.io",
+                  "Data Retrieval"
+            ]
+      },
+      "swakasir": {
+            "domain": "RETAILTECH \u00b7 COMPUTER VISION",
+            "title": "Swakasir.ai \u2014 Vision-Powered Self-Checkout Cashier",
+            "metric": "36 Produce Classes \u00b7 0.34s Scan",
+            "subMetric": "Automated basket recognition straight to itemized digital receipt",
+            "summary": "Built a self-checkout web application combining a mobile-first Next.js camera viewfinder with a FastAPI backend running object detection and a 36-class Keras CNN produce classifier.",
+            "stack": [
+                  "Next.js",
+                  "TypeScript",
+                  "FastAPI",
+                  "Keras CNN",
+                  "Object Detection"
+            ]
+      },
+      "mate": {
+            "domain": "INDUSTRIAL \u00b7 AGENTIC AI",
+            "title": "MATE \u2014 Mining Assistant & Optimization System",
+            "metric": "Multi-Scenario Fleet Optimization",
+            "subMetric": "Dynamic weather & excavator tonnage recalculation via AI Agent",
+            "summary": "Developed MATE under the ASAH program to help mining planners compare equipment/operator scenarios and run live what-if weather simulations through a conversational Mining Agent.",
+            "stack": [
+                  "Python",
+                  "Agentic LLM",
+                  "Optimization ML",
+                  "Analytics Dashboard"
+            ]
+      },
+      "idx-bot": {
+            "domain": "CAPITAL MARKETS \u00b7 AUTOMATION",
+            "title": "AI Riset Emiten IDX \u2014 Automated Telegram Intelligence",
+            "metric": "Real-Time IDX Filing Alerts",
+            "subMetric": "Automated PDF extraction, executive summary & sentiment tagging",
+            "summary": "Engineered a hands-free market intelligence pipeline that scrapes official BEI announcements and financial statements, parses PDF disclosures, and broadcasts structured summaries with sentiment badges to Telegram.",
+            "stack": [
+                  "Python",
+                  "Web Scraping",
+                  "PDF Parsing",
+                  "LLM Summarization",
+                  "Telegram Bot API"
+            ]
+      },
+      "aksarakita": {
+            "domain": "EDTECH \u00b7 CULTURAL AI",
+            "title": "AksaraKita \u2014 Balinese Script Learning & OCR Platform",
+            "metric": "Interactive Script + Handwriting AI",
+            "subMetric": "Preserving Balinese script with accessible OCR & Braille mapping",
+            "summary": "Served as ML Engineer building the handwritten Balinese script recognition pipeline integrated alongside AksaraKita's interactive learning modules and Braille reference tools.",
+            "stack": [
+                  "PyTorch",
+                  "CRNN",
+                  "Computer Vision",
+                  "Web Integration"
+            ]
+      },
+      "fashion-trend": {
+            "domain": "FASHION \u00b7 VISUAL ANALYTICS",
+            "title": "Fashion Trend Analytics \u2014 Instagram Visual Intelligence",
+            "metric": "12.4K+ Fashion Posts Analyzed",
+            "subMetric": "Color palette clustering & hashtag velocity trend dashboard",
+            "summary": "Built a fashion analytics workflow that ingests curated Instagram outfit imagery, clusters dominant seasonal color palettes via computer vision, and tracks rising style velocity.",
+            "stack": [
+                  "Python",
+                  "Computer Vision",
+                  "Color Clustering",
+                  "Social Analytics"
+            ]
+      },
+      "verdantia": {
+            "domain": "INTERACTIVE 3D \u00b7 WEBGL",
+            "title": "Verdantia 3D \u2014 Browser-Based Tropical Island World",
+            "metric": "536\u00d7536 Tile Procedural World",
+            "subMetric": "Real-time browser 3D rendering with custom biomes & shoreline physics",
+            "summary": "Created an interactive 3D browser world featuring multi-biome terrain generation, tropical coastal landscapes, and smooth third-person exploration directly in HTML5/JavaScript.",
+            "stack": [
+                  "JavaScript",
+                  "WebGL",
+                  "Procedural Generation",
+                  "HTML5 Canvas"
+            ]
+      },
+      "skripsi-ocr": {
+            "domain": "DEEP LEARNING RESEARCH \u00b7 JELIKU",
+            "title": "Balinese Script Handwriting Transliteration (CTC vs ACE)",
+            "metric": "4.21% Best Validation CER",
+            "subMetric": "8.72M-param CRNN + pure-NumPy scratch verification (grad diff <1e-9)",
+            "summary": "Conducted a rigorous comparative study of CTC and ACE loss functions for handwritten Balinese script transliteration across 22 character classes, complete with a pure-NumPy from-scratch forward/backward engine.",
+            "stack": [
+                  "PyTorch",
+                  "Pure NumPy",
+                  "CRNN / ResNet18",
+                  "BiLSTM",
+                  "CTC & ACE Loss"
+            ]
+      },
+      "human-fall": {
+            "domain": "SAFETY AI \u00b7 COMPUTER VISION",
+            "title": "Human Fall Detection \u2014 Real-Time Vision Monitoring",
+            "metric": "96.4% Fall Detection Confidence",
+            "subMetric": "Multi-angle indoor fall classification at 30 FPS (<33ms latency)",
+            "summary": "Built a real-time computer vision fall detection model trained on 6 directional fall angles and daily non-fall activities to trigger immediate safety alerts from standard CCTV feeds.",
+            "stack": [
+                  "Python",
+                  "OpenCV",
+                  "Deep Learning",
+                  "Pose & Motion CV"
+            ]
+      },
+      "api-audit-skill": {
+            "domain": "DEVSECOPS \u00b7 AGENT SKILL",
+            "title": "API Security Audit Skill \u2014 OWASP Top 10 for AI Agents",
+            "metric": "OWASP API Top 10:2023 Coverage",
+            "subMetric": "Installable via npx skills add BismaYoga/skills-api-audit",
+            "summary": "Authored a modular security auditing skill covering BOLA/BFLA authorization gates, JWT algorithm pinning, OpenAPI schema validation, and guarded localhost probing with zero third-party Python dependencies.",
+            "stack": [
+                  "AgentSkills.io",
+                  "OWASP API Top 10",
+                  "Python 3 Stdlib",
+                  "REST Security"
+            ]
+      },
+      "custom-skills": {
+            "domain": "AI AUTOMATION \u00b7 TOOLING",
+            "title": "Custom Agent Skills Suite \u2014 Video Planner & PDD Kit",
+            "metric": "Reusable Agentic SOPs",
+            "subMetric": "Deterministic scripts & structured templates across coding agents",
+            "summary": "Created custom Agent Skills that codify creative production planning and visual publication standards into lightweight, progressively loaded SKILL.md modules.",
+            "stack": [
+                  "AgentSkills.io",
+                  "SKILL.md",
+                  "Python Automation",
+                  "Creative Ops"
+            ]
       }
-    };
+};
 
     const modal = document.getElementById('caseModal');
     const modalClose = document.getElementById('modalClose');
@@ -3392,114 +3867,150 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) closeCaseModal(); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCaseModal(); });
 
-    // Beau Kelsey Scroll-Driven Stacked Card Deck (1-by-1 scroll peel + click-to-advance + 2x2 Grid View toggle)
-    const workSection = document.getElementById('work');
-    const deckStage = document.getElementById('workDeckStage');
-    const deckCards = Array.from(document.querySelectorAll('#workDeckStage .deck-card'));
-    const deckGridToggle = document.getElementById('deckGridToggle');
-    const deckGridIcon = document.getElementById('deckGridIcon');
-
-    if (workSection && deckStage && deckCards.length) {
-      const totalSteps = deckCards.length - 1; // 3 transitions for 4 cards
-      let currentP = 0;
-
-      function getTargetDeckProgress() {
-        const rect = workSection.getBoundingClientRect();
-        const scrollable = Math.max(1, workSection.offsetHeight - window.innerHeight);
-        const raw = Math.max(0, Math.min(1, -rect.top / scrollable));
-        return raw * totalSteps;
-      }
-
-      function renderDeckFrame() {
-        if (!deckStage.classList.contains('is-grid')) {
-          const targetP = getTargetDeckProgress();
-          currentP += (targetP - currentP) * 0.14;
-          if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
-
-          deckCards.forEach((card, i) => {
-            const rel = i - currentP;
-            const isFront = rel > -0.45 && rel < 0.45;
-            card.classList.toggle('is-front', isFront);
-
-            if (rel >= 0) {
-              // Card is at front (rel=0) or waiting behind in the physical stack (rel=1..3)
-              const y = rel * 26;
-              const scale = Math.max(0.84, 1 - rel * 0.042);
-              const opacity = rel > 2.4 ? Math.max(0, 1 - (rel - 2.4) * 0.35) : 1;
-              card.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-              card.style.opacity = opacity.toFixed(3);
-              card.style.zIndex = String(40 - i);
-              card.style.pointerEvents = rel < 0.35 ? 'auto' : 'none';
-            } else {
-              // Card peels/slides smoothly upward & out of the stack as you scroll down (solid physical card feel)
-              const exit = Math.min(1, -rel);
-              const ease = exit * exit * (3 - 2 * exit);
-              const exitY = -ease * 128;
-              const exitScale = 1 - ease * 0.04;
-              const exitRot = -ease * 1.8;
-              const opacity = exit > 0.78 ? Math.max(0, 1 - (exit - 0.78) / 0.22) : 1;
-              card.style.transform = `translate3d(0, ${exitY.toFixed(2)}%, 0) scale(${exitScale.toFixed(4)}) rotate(${exitRot.toFixed(2)}deg)`;
-              card.style.opacity = opacity.toFixed(3);
-              card.style.zIndex = String(50 - i);
-              card.style.pointerEvents = exit < 0.2 ? 'auto' : 'none';
-            }
-          });
+    // Click / Enter on any project card opens its Case Study modal
+    const dmCards = Array.from(document.querySelectorAll('#dmProjectStack .dm-card'));
+    dmCards.forEach(card => {
+      card.addEventListener('click', () => openCaseModal(card.dataset.case));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCaseModal(card.dataset.case);
         }
-        requestAnimationFrame(renderDeckFrame);
-      }
-      requestAnimationFrame(renderDeckFrame);
+      });
+    });
 
-      // Clicking ↗ opens Case Study Modal directly
-      document.querySelectorAll('.deck-open-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openCaseModal(btn.dataset.openCase);
-        });
+    // Category filter tabs + Default 4-card cap with "See all projects" toggle
+    const INITIAL_VISIBLE_CARDS = 4;
+    let activeFilter = 'all';
+    let showAllProjects = false;
+
+    const dmFilterBtns = Array.from(document.querySelectorAll('.dm-filter-btn'));
+    const dmMoreWrap = document.getElementById('dmMoreWrap');
+    const dmMoreBtn = document.getElementById('dmMoreBtn');
+    const dmMoreLabel = document.getElementById('dmMoreLabel');
+    const dmMoreCount = document.getElementById('dmMoreCount');
+    const dmMoreArrow = document.getElementById('dmMoreArrow');
+
+    function applyProjectVisibility() {
+      const matching = dmCards.filter(card => activeFilter === 'all' || card.dataset.cat === activeFilter);
+      const limit = (activeFilter === 'all' && !showAllProjects) ? INITIAL_VISIBLE_CARDS : matching.length;
+
+      let visIdx = 0;
+      dmCards.forEach(card => {
+        const idxInMatch = matching.indexOf(card);
+        const visible = idxInMatch !== -1 && idxInMatch < limit;
+        card.classList.toggle('is-hidden', !visible);
+        if (visible) {
+          card.style.setProperty('--stack-offset', String(Math.min(visIdx, 5)));
+          card.style.setProperty('--card-z', String(visIdx + 1));
+          const v = card.querySelector('video[data-src]');
+          if (v && !v.getAttribute('src')) {
+            v.setAttribute('src', v.dataset.src);
+            v.preload = 'metadata';
+          }
+          visIdx++;
+        } else {
+          const v = card.querySelector('video');
+          if (v) v.pause();
+        }
       });
 
-      // Clicking front card in Stacked Mode scrolls smoothly to next card; in Grid Mode opens Case Study Modal
-      deckCards.forEach((card, idx) => {
-        card.addEventListener('click', () => {
-          if (deckStage.classList.contains('is-grid')) {
-            openCaseModal(card.dataset.case);
+      if (dmMoreWrap && dmMoreBtn) {
+        const remaining = matching.length - INITIAL_VISIBLE_CARDS;
+        if (activeFilter !== 'all' || remaining <= 0) {
+          dmMoreWrap.style.display = 'none';
+        } else {
+          dmMoreWrap.style.display = 'flex';
+          dmMoreBtn.setAttribute('aria-expanded', String(showAllProjects));
+          if (showAllProjects) {
+            dmMoreLabel.textContent = 'Show fewer projects';
+            dmMoreCount.textContent = 'Top 4';
+            dmMoreArrow.textContent = '↑';
           } else {
-            const nextIdx = (idx + 1) % deckCards.length;
-            const scrollable = Math.max(1, workSection.offsetHeight - window.innerHeight);
-            const sectionTop = workSection.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({
-              top: sectionTop + (nextIdx / totalSteps) * scrollable,
-              behavior: 'smooth'
-            });
+            dmMoreLabel.textContent = 'See all projects';
+            dmMoreCount.textContent = `+${remaining} more`;
+            dmMoreArrow.textContent = '→';
           }
-        });
-      });
-
-      // Bottom circular ⊞ button toggles Stacked Scroll Deck <-> 2x2 Grid View
-      if (deckGridToggle) {
-        const gridSvg = '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"></rect>';
-        const stackSvg = '<rect x="4" y="5" width="16" height="10" rx="2.5"></rect><path d="M6.5 18h11"></path><path d="M8.5 21h7"></path>';
-
-        deckGridToggle.addEventListener('click', () => {
-          const isGrid = deckStage.classList.toggle('is-grid');
-          workSection.classList.toggle('is-grid-mode', isGrid);
-          deckGridToggle.setAttribute('aria-pressed', String(isGrid));
-          deckGridToggle.setAttribute('aria-label', isGrid ? 'Switch to stacked deck view' : 'Toggle grid view');
-          if (deckGridIcon) deckGridIcon.innerHTML = isGrid ? stackSvg : gridSvg;
-
-          if (isGrid) {
-            deckCards.forEach(c => {
-              c.style.transform = '';
-              c.style.opacity = '';
-              c.style.zIndex = '';
-              c.style.pointerEvents = 'auto';
-            });
-            workSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            currentP = getTargetDeckProgress();
-          }
-        });
+        }
       }
     }
+
+    dmFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        dmFilterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        applyProjectVisibility();
+      });
+    });
+
+    if (dmMoreBtn) {
+      dmMoreBtn.addEventListener('click', () => {
+        showAllProjects = !showAllProjects;
+        applyProjectVisibility();
+        if (!showAllProjects && dmWorkSec) {
+          dmWorkSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    applyProjectVisibility();
+
+    // Lightweight IntersectionObserver: only load & play project videos currently visible on screen!
+    if ('IntersectionObserver' in window) {
+      const vidObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            if (!vid.getAttribute('src') && vid.dataset.src) {
+              vid.setAttribute('src', vid.dataset.src);
+            }
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      }, { rootMargin: '120px 0px', threshold: 0.12 });
+
+      document.querySelectorAll('#dmProjectStack video[data-src]').forEach(v => vidObserver.observe(v));
+    }
+
+    // Global bottom blur + extra safety hide for sticky #about-me once #work covers viewport
+    const dmWorkSec = document.getElementById('work');
+    const dmBottomBlur = document.getElementById('dmBottomBlur');
+    const stickyAboutEl = document.getElementById('about-me');
+
+    function getDocOffsetTop(el) {
+      let y = 0;
+      let cur = el;
+      while (cur) {
+        y += cur.offsetTop || 0;
+        cur = cur.offsetParent;
+      }
+      return y;
+    }
+
+    function updateGlobalBlurAndStickyAbout() {
+      const sy = window.scrollY;
+      const vh = window.innerHeight || 900;
+      const docH = document.documentElement.scrollHeight;
+
+      // Keep progressive blur active across all sections; fade out cleanly only at very bottom of footer
+      if (dmBottomBlur) {
+        const atVeryBottom = sy + vh >= docH - 64;
+        dmBottomBlur.classList.toggle('is-hidden-end', atVeryBottom);
+      }
+
+      // Hide sticky #about-me once #work covers it (plus CSS .about-work-stage guarantees it unsticks after #work)
+      if (stickyAboutEl && dmWorkSec) {
+        const workDocTop = getDocOffsetTop(dmWorkSec);
+        const fullyCovered = sy > workDocTop + 20;
+        stickyAboutEl.style.visibility = fullyCovered ? 'hidden' : 'visible';
+        stickyAboutEl.style.pointerEvents = fullyCovered ? 'none' : '';
+      }
+    }
+    window.addEventListener('scroll', updateGlobalBlurAndStickyAbout, { passive: true });
+    window.addEventListener('resize', updateGlobalBlurAndStickyAbout, { passive: true });
+    updateGlobalBlurAndStickyAbout();
 
     /* =========================================================================
        4. TESTIMONIAL SUBMISSION & EMAIL COPY TOAST
@@ -3553,6 +4064,196 @@
         window.location.href = 'mailto:hello@bisma.ml';
       }
     });
+
+    /* =========================================================================
+       5. SOFT MAGNETIC SCROLL SNAP (ALL SECTIONS, DECK-SAFE, INSTANT CANCEL)
+    ========================================================================= */
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const heroEl = document.getElementById('heroSection');
+      const aboutMeEl = document.getElementById('about-me');
+      const workEl = document.getElementById('work');
+      const snapEls = [
+        heroEl,
+        aboutMeEl,
+        document.getElementById('process'),
+        document.querySelector('.clients-section'),
+        document.getElementById('about'),
+        document.getElementById('contact')
+      ].filter(Boolean);
+
+      if (snapEls.length < 2) return;
+
+      let debounceTimer = 0;
+      let snapRaf = 0;
+      let isSnapping = false;
+      let lastScrollY = window.scrollY;
+      let scrollDir = 1; // 1 = down, -1 = up
+
+      function cancelSnap() {
+        if (snapRaf) {
+          cancelAnimationFrame(snapRaf);
+          snapRaf = 0;
+        }
+        isSnapping = false;
+      }
+
+      function getTargetY(el) {
+        const vh = window.innerHeight || 900;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+        if (el === heroEl) return 0;
+        if (el.id === 'contact') return maxScroll;
+        if (el === aboutMeEl) {
+          // Use document offsetTop so sticky positioning never skews the target
+          return Math.max(0, Math.min(maxScroll, Math.round(heroEl ? heroEl.offsetHeight : el.offsetTop)));
+        }
+
+        const rect = el.getBoundingClientRect();
+        const elTop = rect.top + window.scrollY;
+        const elH = rect.height;
+
+        // Center vertically if the section fits inside viewport; otherwise align cleanly below navbar
+        const target = elH <= vh * 0.96
+          ? elTop - (vh - elH) * 0.5
+          : elTop - 72;
+        return Math.max(0, Math.min(maxScroll, Math.round(target)));
+      }
+
+      function smoothScrollTo(targetY, minDur = 280, maxDur = 460) {
+        cancelSnap();
+        const startY = window.scrollY;
+        const dist = targetY - startY;
+        if (Math.abs(dist) < 8) return;
+
+        isSnapping = true;
+        const duration = Math.max(minDur, Math.min(maxDur, Math.abs(dist) * 0.52));
+        const startTime = performance.now();
+
+        function step(now) {
+          if (!isSnapping) return;
+          const p = Math.min(1, (now - startTime) / duration);
+          const ease = 1 - Math.pow(1 - p, 4);
+          window.scrollTo({ top: startY + dist * ease, behavior: 'instant' });
+          if (p < 1) {
+            snapRaf = requestAnimationFrame(step);
+          } else {
+            snapRaf = 0;
+            lastScrollY = window.scrollY;
+            setTimeout(() => { isSnapping = false; }, 60);
+          }
+        }
+        snapRaf = requestAnimationFrame(step);
+      }
+
+      function evaluateSnap() {
+        // Skip if modal is open or user is actively focused inside an input/textarea
+        if (document.body.style.overflow === 'hidden') return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        const sy = window.scrollY;
+        const vh = window.innerHeight || 900;
+
+        // 1. Directional Hero <-> About Me snap: scroll down just a little (>35px) -> glide straight to About Me!
+        if (heroEl && aboutMeEl) {
+          const aboutY = getTargetY(aboutMeEl);
+          if (sy > 8 && sy < aboutY - 8) {
+            if (scrollDir > 0 && sy >= 35) {
+              smoothScrollTo(aboutY, 360, 480);
+            } else if (scrollDir < 0 && sy <= aboutY - 35) {
+              smoothScrollTo(0, 360, 480);
+            } else {
+              smoothScrollTo(sy < aboutY * 0.5 ? 0 : aboutY);
+            }
+            return;
+          }
+
+          // 1B. Presentation-slide curtain snap: About Me <-> Proven Work Across / Every Domain
+          if (workEl) {
+            const workDocTop = getDocOffsetTop(workEl);
+            const workStartY = Math.max(aboutY + 120, workDocTop - 16);
+            if (sy > aboutY + 8 && sy < workStartY - 8) {
+              if (scrollDir > 0 && sy >= aboutY + 35) {
+                smoothScrollTo(workStartY, 420, 560);
+              } else if (scrollDir < 0 && sy <= workStartY - 35) {
+                smoothScrollTo(aboutY, 420, 560);
+              } else {
+                smoothScrollTo(sy < (aboutY + workStartY) * 0.5 ? aboutY : workStartY);
+              }
+              return;
+            }
+          }
+        }
+
+        // 2. Inside #work: free-scroll through sticky project cards, then presentation-slide snap after "See all projects" -> #process!
+        const processEl = document.getElementById('process');
+        if (workEl && processEl) {
+          const wTop = getDocOffsetTop(workEl);
+          const procTop = getDocOffsetTop(processEl);
+          // Resting scroll position where last card + "See all projects" sit cleanly just before #process rises
+          const workEndY = Math.max(wTop, Math.round(procTop - vh + 24));
+
+          // Free scroll while browsing cards inside #work (above "See all projects")
+          if (sy >= wTop - 24 && sy < workEndY - 8) {
+            return;
+          }
+
+          // Presentation-slide curtain snap: stationary last card <-> #process ("How we work.") sliding all the way up to cover 100% of screen!
+          const processY = Math.round(procTop);
+          if (sy > workEndY + 8 && sy < processY - 8) {
+            if (scrollDir > 0 && sy >= workEndY + 35) {
+              smoothScrollTo(processY, 440, 580);
+            } else if (scrollDir < 0 && sy <= processY - 35) {
+              smoothScrollTo(workEndY, 440, 580);
+            } else {
+              smoothScrollTo(sy < (workEndY + processY) * 0.5 ? workEndY : processY);
+            }
+            return;
+          }
+        }
+
+        // 3. Directional soft snap for all other sections: slight scroll -> glide cleanly to next/prev section
+        const targets = snapEls.map(getTargetY).sort((a, b) => a - b);
+        for (let i = 0; i < targets.length - 1; i++) {
+          const a = targets[i];
+          const b = targets[i + 1];
+          // Skip the wide #work gap between About Me and Process
+          if (b - a > vh * 1.8) continue;
+          if (sy > a + 10 && sy < b - 10) {
+            if (scrollDir > 0 && sy >= a + 45) {
+              smoothScrollTo(b);
+            } else if (scrollDir < 0 && sy <= b - 45) {
+              smoothScrollTo(a);
+            } else {
+              smoothScrollTo(Math.abs(sy - a) < Math.abs(sy - b) ? a : b);
+            }
+            return;
+          }
+        }
+      }
+
+      // Cancel snap immediately if user interacts via wheel, touch, pointer, or keyboard
+      ['wheel', 'touchstart', 'pointerdown'].forEach(ev => {
+        window.addEventListener(ev, cancelSnap, { passive: true });
+      });
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', 'Home', 'End'].includes(e.code)) {
+          cancelSnap();
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (isSnapping) return;
+        const sy = window.scrollY;
+        if (Math.abs(sy - lastScrollY) > 2) {
+          scrollDir = sy > lastScrollY ? 1 : -1;
+          lastScrollY = sy;
+        }
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(evaluateSnap, 140);
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
