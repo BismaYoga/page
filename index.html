@@ -122,22 +122,22 @@
       transition: padding 0.35s var(--ease-out), color 0.3s ease;
     }
 
-    /* Seamless progressive backdrop blur veil — ZERO hard edge, ZERO border! */
+    /* Seamless progressive backdrop blur veil — crisp on both light and dark backgrounds */
     .site-nav::before {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
-      height: 132px;
+      height: 112px;
       z-index: -1;
       pointer-events: none;
       opacity: 0;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.32) 48%, rgba(255, 255, 255, 0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.30) 54%, rgba(255, 255, 255, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
       transition: opacity 0.35s var(--ease-out), background 0.35s ease;
     }
 
@@ -149,14 +149,14 @@
       opacity: 1;
     }
 
-    /* Seamless dark progressive blur when scrolled over dark sections (Core Services / Footer) */
+    /* Seamless dark progressive blur when scrolled over dark sections (My Services / Footer) */
     .site-nav.is-dark {
       color: #ffffff;
     }
 
     .site-nav.is-dark::before {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.28) 50%, rgba(5, 8, 20, 0) 100%);
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.74) 0%, rgba(15, 23, 42, 0.34) 54%, rgba(11, 17, 32, 0) 100%);
     }
 
     .site-nav.is-dark .brand-mark,
@@ -1295,7 +1295,7 @@
     }
 
     /* =========================================================================
-       03 · SELECTED WORK — DESIGN MONKS STICKY STACK + BOTTOM PROGRESSIVE BLUR
+       03 · SELECTED WORK — ALMOSTHUMAN "OUR APPROACH" 3D RING -> VERTICAL DEPTH CAROUSEL
     ========================================================================= */
     .dm-work-section {
       position: relative;
@@ -1304,7 +1304,12 @@
       color: var(--ink);
       border-radius: 36px 36px 0 0;
       box-shadow: 0 -24px 64px rgba(11, 17, 32, 0.12);
-      padding: clamp(76px, 8vw, 118px) 0 clamp(104px, 10vw, 148px);
+      padding: clamp(64px, 7vw, 96px) 0 clamp(80px, 8vw, 112px);
+    }
+
+    .dm-work-stage {
+      position: relative;
+      width: 100%;
     }
 
     .dm-work-header {
@@ -1312,29 +1317,29 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
-      margin-bottom: clamp(36px, 4.5vw, 56px);
+      gap: 18px;
+      margin-bottom: clamp(24px, 3vw, 36px);
     }
 
     .dm-badge-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: 999px;
       border: 1px solid #34d399;
       background: rgba(16, 185, 129, 0.06);
       color: #059669;
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .dm-work-header h2 {
       font-family: var(--font-display);
-      font-size: clamp(34px, 4.4vw, 54px);
+      font-size: clamp(28px, 3.4vw, 42px);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.06;
@@ -1348,7 +1353,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* Filter Pills */
+    /* Filter Pills + Inline See All Toggle */
     .dm-filters {
       display: flex;
       flex-wrap: wrap;
@@ -1357,7 +1362,7 @@
     }
 
     .dm-filter-btn {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid #e2e8f0;
       background: #ffffff;
@@ -1380,38 +1385,53 @@
       color: #ffffff;
     }
 
-    /* Sticky Stack Track */
+    /* Carousel Stage (same card size, AlmostHuman vertical depth carousel on desktop) */
     .dm-stack-list {
+      --dm-card-h: clamp(390px, 50vh, 450px);
       display: flex;
       flex-direction: column;
-      gap: clamp(48px, 14vh, 140px);
+      gap: 28px;
       position: relative;
     }
 
     .dm-card {
-      position: sticky;
-      top: calc(86px + var(--stack-offset, 0) * 14px);
-      z-index: calc(1 + var(--card-z, 0));
-      min-height: 432px;
+      position: relative;
+      height: var(--dm-card-h);
+      min-height: 0;
       display: grid;
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       gap: clamp(24px, 3.2vw, 44px);
       align-items: stretch;
-      padding: clamp(24px, 3vw, 38px);
+      padding: clamp(22px, 2.4vw, 32px);
       border-radius: 26px;
       overflow: hidden;
       background: var(--dm-bg, #c6ecff);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(15, 23, 42, 0.1);
       cursor: pointer;
+      isolation: isolate;
+      contain: layout style paint;
+      transform-origin: 50% 50%;
+      backface-visibility: hidden;
+    }
+
+    /* Cheap GPU dim veil for receding cards behind the active card */
+    .dm-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #0b1120;
+      opacity: var(--dim, 0);
+      pointer-events: none;
+      border-radius: inherit;
+      z-index: 4;
     }
 
     .dm-card:hover {
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11);
+      border-color: rgba(15, 23, 42, 0.2);
     }
 
     .dm-card.is-hidden {
-      display: none;
+      display: none !important;
     }
 
     /* Pastel Palette Tokens matching Design Monks */
@@ -1430,8 +1450,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       min-width: 0;
+      min-height: 0;
     }
 
     .dm-domain {
@@ -1452,6 +1473,10 @@
       line-height: 1.15;
       color: #0b1120;
       margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .dm-desc {
@@ -1460,6 +1485,10 @@
       line-height: 1.62;
       color: rgba(15, 23, 42, 0.78);
       max-width: 46ch;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .dm-meta-grid {
@@ -1560,16 +1589,17 @@
       transform: translateX(4px);
     }
 
-    /* Right 16:9 Media Frame — natural sticky stacking with lightweight shadow */
+    /* Right 16:9 Media Frame — exact 16:9 aspect ratio so video never crops */
     .dm-card-media {
       position: relative;
-      width: 100%;
+      width: min(100%, calc((var(--dm-card-h) - clamp(44px, 4.8vw, 64px)) * 16 / 9));
       aspect-ratio: 16 / 9;
       border-radius: 18px;
       overflow: hidden;
       background: rgba(15, 23, 42, 0.08);
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+      justify-self: end;
       align-self: center;
     }
 
@@ -1602,108 +1632,644 @@
       pointer-events: none;
     }
 
-    /* Global Progressive Frosted Bottom Blur Overlay across all sections */
+    /* Global progressive frosted glass bottom blur (auto-adapts light & dark backgrounds) */
     .dm-bottom-blur {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 88px;
+      height: 86px;
       pointer-events: none;
       z-index: 35;
       opacity: 1;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease, background 0.3s ease;
       background: linear-gradient(
         to top,
-        rgba(248, 250, 252, 0.62) 0%,
-        rgba(248, 250, 252, 0.22) 48%,
+        rgba(248, 250, 252, 0.64) 0%,
+        rgba(248, 250, 252, 0.24) 50%,
         rgba(248, 250, 252, 0) 100%
       );
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 100%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 100%);
+      backdrop-filter: blur(11px) saturate(130%);
+      -webkit-backdrop-filter: blur(11px) saturate(130%);
+      mask-image: linear-gradient(to top, #000 0%, #000 32%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, #000 0%, #000 32%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
+    }
+
+    .dm-bottom-blur.is-dark {
+      background: linear-gradient(
+        to top,
+        rgba(11, 17, 32, 0.74) 0%,
+        rgba(15, 23, 42, 0.32) 52%,
+        rgba(11, 17, 32, 0) 100%
+      );
     }
 
     .dm-bottom-blur.is-hidden-end {
       opacity: 0;
     }
 
-    .dm-more-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 44px;
-      position: relative;
-      z-index: 12;
-    }
-
-    .dm-sticky-runway {
-      display: none;
-    }
-
-    @media (min-width: 960px) {
-      .dm-work-section {
-        padding-bottom: 0;
-      }
-      .dm-more-wrap {
-        position: sticky;
-        top: calc(86px + 3 * 14px + 456px);
-        margin-top: 8px;
-      }
-      .dm-sticky-runway {
-        display: block;
-        height: 92vh;
-        pointer-events: none;
-      }
-    }
-
     .dm-more-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 15px 30px;
+      gap: 8px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid #0b1120;
       background: #0b1120;
       color: #ffffff;
       font-family: var(--font-sans);
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.16);
-      transition: transform 0.22s var(--ease-out), background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s var(--ease-out), background 0.2s ease;
     }
 
     .dm-more-btn:hover {
       background: #1e293b;
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(11, 17, 32, 0.22);
+      transform: translateY(-1px);
     }
 
     .dm-more-count {
-      padding: 2px 9px;
+      padding: 1px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
     }
 
-    @media (max-width: 960px) {
+    .dm-carousel-hud {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: absolute;
+      right: clamp(20px, 4.4vw, 64px);
+      bottom: 20px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      z-index: 30;
+    }
+
+    .dm-hud-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      min-width: 56px;
+    }
+
+    .dm-hud-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dm-hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.28s var(--ease-out), background 0.22s ease;
+    }
+
+    .dm-hud-dot.is-active {
+      width: 24px;
+      background: #0b1120;
+    }
+
+    @media (min-width: 960px) {
+      .dm-work-section {
+        padding: 0;
+        height: calc(100vh + var(--dm-runway-px, 2800px));
+        overflow: clip;
+      }
+      .dm-work-stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: #fafaf9;
+        padding: 80px 0 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .dm-work-stage > .container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .dm-work-header {
+        margin-bottom: 10px;
+        flex-shrink: 0;
+      }
+      .dm-stack-list {
+        flex: 1;
+        min-height: 0;
+        display: block;
+      }
+      .dm-card {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 42%;
+        margin-top: calc(var(--dm-card-h) * -0.5);
+      }
+      .dm-carousel-hud {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 959px) {
       .dm-card {
         position: relative;
         top: 0 !important;
+        margin-top: 0;
+        height: auto;
+        min-height: 0;
         grid-template-columns: 1fr;
         gap: 20px;
         padding: 22px;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .dm-card::after { display: none; }
+      .dm-title,
+      .dm-desc {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
       }
       .dm-card-media {
         order: -1;
+        width: 100%;
+        justify-self: stretch;
       }
       .dm-bottom-blur {
         height: 82px;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dm-work-section { height: auto !important; padding: 76px 0 96px; }
+      .dm-work-stage { position: relative; height: auto; overflow: visible; padding: 0; }
+      .dm-stack-list { display: flex; flex-direction: column; gap: 32px; }
+      .dm-card { position: relative; top: 0; margin-top: 0; transform: none !important; opacity: 1 !important; }
+      .dm-carousel-hud { display: none !important; }
+    }
+
+    /* =========================================================================
+       03B · MY SERVICES — ALMOSTHUMAN RING DIAL & ROTATING SPOKES (01–04)
+    ========================================================================= */
+    .svc-section {
+      position: relative;
+      z-index: 5;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .svc-stage {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      --e67: 0;
+      --g67: 0;
+      --r1: 0;
+      --r2: 0;
+      --r3: 0;
+      --r4: 0;
+      --r5: 0;
+      --cover: 0;
+    }
+
+    @media (min-width: 960px) {
+      .svc-section {
+        height: calc(100vh + 4200px);
+        overflow: clip;
+      }
+      .svc-stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        transform-origin: 50% 0;
+        transform: translateY(calc(var(--cover) * -48px)) scale(calc(1 - var(--cover) * 0.05));
+        will-change: transform;
+      }
+      .svc-stage::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: #000000;
+        opacity: calc(var(--cover) * 0.45);
+        pointer-events: none;
+      }
+    }
+
+    /* Dark panel: right side initially, expands to full screen via --e67 */
+    .svc-panel-bg {
+      position: absolute;
+      inset: 0;
+      background: #0b1120;
+      clip-path: inset(0 calc(11% * (1 - var(--e67))) 0 calc(42% * (1 - var(--e67))));
+      z-index: 1;
+      will-change: clip-path;
+    }
+
+    /* Left editorial intro (fades up & out as dark panel expands) */
+    .svc-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 42%;
+      height: 100%;
+      padding: clamp(96px, 11vh, 136px) clamp(28px, 3.6vw, 56px) clamp(48px, 6vh, 72px) clamp(24px, 4.4vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+      opacity: calc(1 - var(--e67) * 1.65);
+      transform: translateY(calc(var(--e67) * -52px));
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .svc-left-eye {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+
+    .svc-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #0b1120;
+      max-width: 14ch;
+    }
+
+    .svc-left p {
+      font-family: var(--font-sans);
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.6;
+      color: #475569;
+      max-width: 36ch;
+    }
+
+    /* Rightmost live terminal code strip (slides off right as --e67 grows) */
+    .svc-code {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 11%;
+      min-width: 138px;
+      height: 100%;
+      background: #131c31;
+      border-left: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 96px 14px 24px;
+      overflow: hidden;
+      z-index: 3;
+      transform: translateX(calc(var(--e67) * 130%));
+      will-change: transform;
+    }
+
+    .svc-code pre {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.55;
+      color: #94a3b8;
+      white-space: pre;
+      user-select: none;
+    }
+
+    .svc-code .c-g { color: #34d399; }
+    .svc-code .c-b { color: #60a5fa; }
+    .svc-code .c-y { color: #fbbf24; }
+    .svc-code .c-p { color: #c084fc; }
+    .svc-code .c-d { color: #475569; }
+
+    /* Glowing circular ring & 01–04 nodes: glides to center (--e67), scales up & drops to top arc (--g67) */
+    .svc-circle-wrap {
+      position: absolute;
+      left: calc(65.5% - var(--e67) * 15.5%);
+      top: 50%;
+      width: 420px;
+      height: 420px;
+      margin-left: -210px;
+      margin-top: -210px;
+      z-index: 8;
+      transform-origin: 50% 50%;
+      transform: translateY(calc(var(--g67) * 58vh)) scale(calc(1 + var(--g67) * 0.96));
+      will-change: transform, left;
+      pointer-events: auto;
+    }
+
+    .svc-ring-svg {
+      position: absolute;
+      left: 44px;
+      top: 44px;
+      width: 332px;
+      height: 332px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .svc-ring-svg circle {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 1.15;
+      opacity: 0.24;
+      stroke-dasharray: 1043;
+      stroke-dashoffset: 1043;
+      transition: stroke-dashoffset 1.9s cubic-bezier(0.45, 0, 0.2, 1) 0.25s;
+    }
+
+    .svc-stage.is-entered .svc-ring-svg circle {
+      stroke-dashoffset: 0;
+    }
+
+    .svc-dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+      --act: 0;
+      background: color-mix(in srgb, #ffffff calc((1 - var(--g67) * (1 - var(--act))) * 100%), #334155);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.45);
+      pointer-events: none;
+    }
+
+    .svc-lab {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      --act: 0;
+      color: color-mix(in srgb, #ffffff calc((1 - var(--g67) * (1 - var(--act))) * 100%), #475569);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .svc-lab:hover {
+      color: #60a5fa;
+    }
+
+    .svc-stage:not(.is-go).is-entered .svc-lab {
+      animation: svcGlow 8s linear infinite;
+      animation-delay: calc(1.2s + var(--i) * 2s);
+    }
+
+    .svc-stage:not(.is-go).is-entered .svc-dot {
+      animation: svcPulse 8s linear infinite;
+      animation-delay: calc(1.2s + var(--i) * 2s);
+    }
+
+    @keyframes svcGlow {
+      0%, 25%, 100% { opacity: 0.92; }
+      6%, 18% { opacity: 1; }
+      35%, 95% { opacity: 0.5; }
+    }
+
+    @keyframes svcPulse {
+      0%, 25%, 100% { scale: 1; }
+      6%, 18% { scale: 1.85; }
+    }
+
+    /* Rotating Service Detail Spokes (each panel turns about the ring's center below) */
+    .svc-spokes {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .svc-detail {
+      position: absolute;
+      inset: 0;
+      padding: clamp(86px, 9.5vh, 112px) clamp(24px, 4.4vw, 64px) 0;
+      transform-origin: 50% 132%;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .svc-detail-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(24px, 3.6vh, 42px);
+    }
+
+    .svc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 12px;
+      opacity: var(--r1);
+      transform: translateY(calc((1 - var(--r1)) * 64px));
+    }
+
+    .svc-headline {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.3vw, 44px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      opacity: var(--r1);
+      transform: translateY(calc((1 - var(--r1)) * 90px));
+    }
+
+    .svc-desc {
+      font-family: var(--font-sans);
+      font-size: clamp(14.5px, 1.25vw, 17px);
+      line-height: 1.62;
+      color: #cbd5e1;
+      max-width: 52ch;
+      opacity: var(--r2);
+      transform: translateY(calc((1 - var(--r2)) * 90px));
+    }
+
+    .svc-cells {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .svc-cell {
+      padding: clamp(20px, 2.4vw, 30px);
+      border-right: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: clamp(190px, 24vh, 236px);
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.35);
+      transition: background 0.25s ease;
+    }
+
+    .svc-cell:last-child {
+      border-right: 0;
+    }
+
+    .svc-cell:hover {
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .svc-cell:nth-child(1) {
+      opacity: var(--r3);
+      transform: translateY(calc((1 - var(--r3)) * 180px));
+    }
+
+    .svc-cell:nth-child(2) {
+      opacity: var(--r4);
+      transform: translateY(calc((1 - var(--r4)) * 180px));
+    }
+
+    .svc-cell:nth-child(3) {
+      opacity: var(--r5);
+      transform: translateY(calc((1 - var(--r5)) * 180px));
+    }
+
+    .svc-cell-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #60a5fa;
+      letter-spacing: 0.08em;
+    }
+
+    .svc-cell h3 {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.5vw, 21px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .svc-cell p {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: #94a3b8;
+    }
+
+    .svc-cell-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cbd5e1;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 959px) {
+      .svc-section {
+        background: #0b1120;
+        color: #ffffff;
+        padding: 68px 0 84px;
+      }
+      .svc-stage {
+        background: transparent;
+      }
+      .svc-panel-bg,
+      .svc-code,
+      .svc-circle-wrap {
+        display: none;
+      }
+      .svc-left {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 0 clamp(20px, 4.4vw, 64px) 36px;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .svc-left h2 {
+        color: #ffffff;
+        max-width: none;
+        margin-bottom: 12px;
+      }
+      .svc-left p {
+        color: #94a3b8;
+      }
+      .svc-spokes {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+        padding: 0 clamp(20px, 4.4vw, 64px);
+      }
+      .svc-detail {
+        position: relative;
+        padding: 28px 0 0;
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .svc-detail-top {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .svc-eyebrow,
+      .svc-headline,
+      .svc-desc,
+      .svc-cell {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .svc-cells {
+        grid-template-columns: 1fr;
+      }
+      .svc-cell {
+        border-right: 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        min-height: 0;
+      }
+      .svc-cell:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svc-section { height: auto !important; background: #0b1120; padding: 72px 0; }
+      .svc-stage { position: relative; height: auto; background: transparent; }
+      .svc-panel-bg, .svc-code, .svc-circle-wrap { display: none; }
+      .svc-left { position: relative; width: 100%; height: auto; padding: 0 64px 40px; opacity: 1 !important; transform: none !important; }
+      .svc-left h2 { color: #ffffff; }
+      .svc-left p { color: #94a3b8; }
+      .svc-spokes { position: relative; display: flex; flex-direction: column; gap: 48px; padding: 0 64px; }
+      .svc-detail { position: relative; padding: 0; visibility: visible !important; opacity: 1 !important; transform: none !important; }
+      .svc-eyebrow, .svc-headline, .svc-desc, .svc-cell { opacity: 1 !important; transform: none !important; }
     }
 
     /* =========================================================================
@@ -1721,7 +2287,7 @@
 
     @media (min-width: 960px) {
       .process-section {
-        margin-top: -80vh;
+        margin-top: -36px;
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -2342,6 +2908,7 @@
         <div class="nav-links">
           <a href="#about-me">About</a>
           <a href="#work">Work</a>
+          <a href="#services">Services</a>
           <a href="#process">Process</a>
         </div>
 
@@ -2363,6 +2930,7 @@
       <div class="mobile-drawer" id="mobileDrawer">
         <a href="#about-me">About</a>
         <a href="#work">Work</a>
+        <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#contact">Book a call</a>
       </div>
@@ -2568,25 +3136,31 @@
   </section>
 
   <!-- =====================================================================
-       03 · SELECTED WORK — DESIGN MONKS STICKY STACK + BOTTOM BLUR
+       03 · SELECTED WORK — ALMOSTHUMAN "OUR APPROACH" 3D RING -> VERTICAL CAROUSEL
   ===================================================================== -->
   <section class="dm-work-section" id="work">
-    <div class="container">
-      <div class="dm-work-header reveal">
-        <div>
-          <span class="dm-badge-pill">Selected Projects</span>
-          <h2>Proven Work Across<br><span class="dm-serif-italic">Every Domain</span></h2>
+    <div class="dm-work-stage" id="dmWorkStage">
+      <div class="container">
+        <div class="dm-work-header">
+          <div>
+            <span class="dm-badge-pill">Selected Projects</span>
+            <h2>Proven Work Across <span class="dm-serif-italic">Every Domain</span></h2>
+          </div>
+
+          <div class="dm-filters" role="tablist" aria-label="Filter projects by category">
+            <button class="dm-filter-btn is-active" type="button" data-filter="all">All (14)</button>
+            <button class="dm-filter-btn" type="button" data-filter="ai">AI &amp; Vision</button>
+            <button class="dm-filter-btn" type="button" data-filter="apps">Apps &amp; 3D</button>
+            <button class="dm-filter-btn" type="button" data-filter="research">Research &amp; Skills</button>
+            <button class="dm-more-btn" id="dmMoreBtn" type="button" aria-expanded="false">
+              <span id="dmMoreLabel">See all</span>
+              <span class="dm-more-count" id="dmMoreCount">+10</span>
+              <span id="dmMoreArrow" aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
 
-        <div class="dm-filters" role="tablist" aria-label="Filter projects by category">
-          <button class="dm-filter-btn is-active" type="button" data-filter="all">All (14)</button>
-          <button class="dm-filter-btn" type="button" data-filter="ai">AI &amp; Vision</button>
-          <button class="dm-filter-btn" type="button" data-filter="apps">Apps &amp; 3D</button>
-          <button class="dm-filter-btn" type="button" data-filter="research">Research &amp; Skills</button>
-        </div>
-      </div>
-
-      <div class="dm-stack-list" id="dmProjectStack">
+        <div class="dm-stack-list" id="dmProjectStack">
           <article class="dm-card dm-card--sky" data-case="pintarsaham" data-cat="ai" style="--stack-offset: 0;" tabindex="0" role="button" aria-label="Open PintarSaham AI — Market Valuation & Analyst Chat case study">
             <div class="dm-card-left">
               <div>
@@ -3077,18 +3651,218 @@
               <span class="dm-media-tag">WORKFLOW KIT</span>
             </div>
           </article>
-        <div class="dm-more-wrap" id="dmMoreWrap">
-          <button class="dm-more-btn" id="dmMoreBtn" type="button" aria-expanded="false">
-            <span id="dmMoreLabel">See all projects</span>
-            <span class="dm-more-count" id="dmMoreCount">+10 more</span>
-            <span id="dmMoreArrow" aria-hidden="true">→</span>
-          </button>
+        </div><!-- /#dmProjectStack -->
+
+        <div class="dm-carousel-hud" id="dmCarouselHud" aria-label="Project carousel progress">
+          <span class="dm-hud-counter" id="dmHudCounter">01 / 04</span>
+          <div class="dm-hud-dots" id="dmHudDots"></div>
         </div>
-        <div class="dm-sticky-runway" aria-hidden="true"></div>
       </div>
     </div>
   </section>
   </div><!-- /.about-work-stage -->
+
+  <!-- =====================================================================
+       03B · MY SERVICES — ALMOSTHUMAN RING DIAL & ROTATING SPOKES (01–04)
+  ===================================================================== -->
+  <section class="svc-section" id="services">
+    <div class="svc-stage" id="svcStage">
+      <div class="svc-panel-bg" aria-hidden="true"></div>
+
+      <div class="svc-left">
+        <div>
+          <span class="svc-left-eye">[ My Services ]</span>
+          <h2>From research signal to production AI systems.</h2>
+        </div>
+        <p>Whether you need a grounded LLM pipeline, real-time computer vision, or end-to-end automation—I architect, train, and ship it straight to production.</p>
+      </div>
+
+      <aside class="svc-code" aria-hidden="true"><pre><span class="c-g">❯</span> <span class="c-b">bisma-ml</span> serve
+  <span class="c-d"># production AI</span>
+
+<span class="c-y">[01 ai-llm]</span>
+  rag.<span class="c-b">cite</span>()
+  <span class="c-g">✓</span> grounded 96%
+  agent.<span class="c-b">tools</span>()
+
+<span class="c-y">[02 vision]</span>
+  crnn.<span class="c-b">ocr</span>()
+  yolo.<span class="c-b">edge</span>()
+  <span class="c-g">✓</span> 30–60 FPS
+
+<span class="c-y">[03 automate]</span>
+  bot.<span class="c-b">wa</span>()
+  idx.<span class="c-b">brief</span>()
+  <span class="c-g">✓</span> 24/7 live
+
+<span class="c-y">[04 fullstack]</span>
+  api.<span class="c-b">fastapi</span>()
+  ui.<span class="c-b">nextjs</span>()
+  <span class="c-g">✓</span> repo: yours
+
+<span class="c-g">❯</span> <span class="c-p">ready</span></pre></aside>
+
+      <div class="svc-circle-wrap" id="svcCircle" aria-label="Services ring navigation">
+        <svg class="svc-ring-svg" viewBox="0 0 332 332" aria-hidden="true">
+          <circle cx="166" cy="166" r="165" transform="rotate(-90 166 166)"></circle>
+        </svg>
+        <span class="svc-dot" data-svc="0" style="--i: 0;"></span>
+        <button type="button" class="svc-lab" data-svc="0" style="--i: 0;">01. AI &amp; LLM</button>
+        <span class="svc-dot" data-svc="1" style="--i: 1;"></span>
+        <button type="button" class="svc-lab" data-svc="1" style="--i: 1;">02. Computer Vision</button>
+        <span class="svc-dot" data-svc="2" style="--i: 2;"></span>
+        <button type="button" class="svc-lab" data-svc="2" style="--i: 2;">03. Automation</button>
+        <span class="svc-dot" data-svc="3" style="--i: 3;"></span>
+        <button type="button" class="svc-lab" data-svc="3" style="--i: 3;">04. Fullstack ML</button>
+      </div>
+
+      <div class="svc-spokes">
+        <article class="svc-detail" data-k="0">
+          <div class="svc-detail-top">
+            <div>
+              <p class="svc-eyebrow">[ My Services · 01 / AI &amp; LLM ]</p>
+              <h2 class="svc-headline">Production AI agents &amp; RAG that cite, not hallucinate.</h2>
+            </div>
+            <p class="svc-desc">Grounded document intelligence, multi-step tool-calling agents, and fine-tuned models engineered with automated evaluation suites, latency budgets, and full cost observability.</p>
+          </div>
+          <div class="svc-cells">
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">01 · RETRIEVAL</span>
+                <h3>RAG &amp; Knowledge Systems</h3>
+                <p>Hybrid semantic + keyword retrieval with reranking, source citations, and RAGAS faithfulness checks.</p>
+              </div>
+              <span class="svc-cell-tag">Qdrant · pgvector · Gemini / Claude</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">02 · AGENTIC</span>
+                <h3>Tool-Calling AI Agents</h3>
+                <p>Deterministic agentic workflows with structured outputs, guardrails, and human-in-the-loop approvals.</p>
+              </div>
+              <span class="svc-cell-tag">LangGraph · MCP · Function Calling</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">03 · EVALS</span>
+                <h3>Optimization &amp; Evals</h3>
+                <p>Automated benchmark suites, prompt/model routing, and vLLM serving to slash token latency &amp; spend.</p>
+              </div>
+              <span class="svc-cell-tag">vLLM · DeepEval · Telemetry</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc-detail" data-k="1">
+          <div class="svc-detail-top">
+            <div>
+              <p class="svc-eyebrow">[ My Services · 02 / Computer Vision ]</p>
+              <h2 class="svc-headline">Vision models engineered for edge speed and accuracy.</h2>
+            </div>
+            <p class="svc-desc">Custom OCR, object detection, and real-time video analytics trained on domain-specific datasets and compiled with ONNX/TensorRT for reliable 30–60 FPS inference.</p>
+          </div>
+          <div class="svc-cells">
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">01 · OCR &amp; SEQUENCE</span>
+                <h3>Custom OCR &amp; Handwriting</h3>
+                <p>End-to-end CRNN + BiLSTM sequence models (CTC &amp; ACE loss) for complex scripts and noisy scans.</p>
+              </div>
+              <span class="svc-cell-tag">PyTorch · CRNN · CTC / ACE</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">02 · DETECTION</span>
+                <h3>Real-Time Detection &amp; POS</h3>
+                <p>Multi-class produce checkout, smart waste sorting, and safety monitoring directly from RGB feeds.</p>
+              </div>
+              <span class="svc-cell-tag">YOLO · OpenCV · CNN Classifiers</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">03 · EDGE &amp; IOT</span>
+                <h3>Edge &amp; Hardware Integration</h3>
+                <p>Quantized vision pipelines paired with ESP32/Jetson actuators and live mobile camera viewfinders.</p>
+              </div>
+              <span class="svc-cell-tag">ONNX · TensorRT · ESP32 / IoT</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc-detail" data-k="2">
+          <div class="svc-detail-top">
+            <div>
+              <p class="svc-eyebrow">[ My Services · 03 / Automation ]</p>
+              <h2 class="svc-headline">Cut repetitive work with reliable, hands-free pipelines.</h2>
+            </div>
+            <p class="svc-desc">Transform manual research, public inquiries, and recurring reports into 24/7 automated workflows delivered straight to WhatsApp, Telegram, or internal dashboards.</p>
+          </div>
+          <div class="svc-cells">
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">01 · MESSAGING AI</span>
+                <h3>WhatsApp &amp; Telegram Bots</h3>
+                <p>24/7 intelligent assistants wired directly to official datasets, PDF disclosures, and live APIs.</p>
+              </div>
+              <span class="svc-cell-tag">Node.js · Python · Fly.io</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">02 · INTELLIGENCE</span>
+                <h3>Automated Data &amp; Scraping</h3>
+                <p>Scheduled market scrapers, document parsers, and LLM executive summaries with sentiment alerts.</p>
+              </div>
+              <span class="svc-cell-tag">Scrapers · PDF Parsing · Webhooks</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">03 · FORECASTING</span>
+                <h3>Forecasting &amp; Anomalies</h3>
+                <p>Time-series demand models, visual trend clustering, and proactive drift/anomaly alerting.</p>
+              </div>
+              <span class="svc-cell-tag">XGBoost · LightGBM · Scikit-Learn</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc-detail" data-k="3">
+          <div class="svc-detail-top">
+            <div>
+              <p class="svc-eyebrow">[ My Services · 04 / Fullstack ML ]</p>
+              <h2 class="svc-headline">Clean models wrapped in fast, shippable software.</h2>
+            </div>
+            <p class="svc-desc">Zero handoff friction between notebook and product. I deliver the ML model, FastAPI backend, streaming web UI, and containerized deployment as one cohesive codebase you own.</p>
+          </div>
+          <div class="svc-cells">
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">01 · INTERFACE</span>
+                <h3>AI-Native Web Apps</h3>
+                <p>Fast React, Next.js, and TypeScript products crafted for streaming LLM responses and interactive charts.</p>
+              </div>
+              <span class="svc-cell-tag">React · Next.js · TypeScript</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">02 · BACKEND</span>
+                <h3>Production ML APIs</h3>
+                <p>Async FastAPI services, Docker containers, Redis caching, and guarded REST security audits.</p>
+              </div>
+              <span class="svc-cell-tag">FastAPI · Docker · PostgreSQL</span>
+            </div>
+            <div class="svc-cell">
+              <div>
+                <span class="svc-cell-num">03 · DELIVERY</span>
+                <h3>MLOps &amp; Clean Handover</h3>
+                <p>Reproducible pipelines, CI/CD, runbooks, and full repository ownership from day one.</p>
+              </div>
+              <span class="svc-cell-tag">GitHub Actions · MLflow · Cloud</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- Global progressive frosted bottom blur overlay across all sections -->
   <div class="dm-bottom-blur" id="dmBottomBlur" aria-hidden="true"></div>
@@ -3403,19 +4177,37 @@
       document.getElementById('contact')
     ].filter(Boolean);
 
+    let navRaf = 0;
+    const svcStageNavEl = document.getElementById('svcStage');
+    const bottomBlurNavEl = document.getElementById('dmBottomBlur');
     function updateNavGlass() {
+      navRaf = 0;
       if (!siteNav) return;
       const sy = window.scrollY;
+      const vh = window.innerHeight || 900;
       siteNav.classList.toggle('is-scrolled', sy > 18);
 
-      const navMid = 36;
-      const overDark = darkSections.some(sec => {
-        const r = sec.getBoundingClientRect();
-        return r.top <= navMid && r.bottom >= navMid;
-      });
-      siteNav.classList.toggle('is-dark', overDark);
+      const isPointOverDark = (py) => {
+        if (svcStageNavEl) {
+          const r = svcStageNavEl.getBoundingClientRect();
+          if (r.top <= py && r.bottom >= py) {
+            if (window.innerWidth < 960) return true;
+            if (parseFloat(svcStageNavEl.style.getPropertyValue('--e67') || '0') > 0.35) return true;
+          }
+        }
+        return darkSections.some(sec => {
+          const r = sec.getBoundingClientRect();
+          return r.top <= py && r.bottom >= py;
+        });
+      };
+
+      siteNav.classList.toggle('is-dark', isPointOverDark(36));
+      if (bottomBlurNavEl) {
+        bottomBlurNavEl.classList.toggle('is-dark', isPointOverDark(vh - 36));
+      }
     }
-    window.addEventListener('scroll', updateNavGlass, { passive: true });
+    const scheduleNavGlass = () => { if (!navRaf) navRaf = requestAnimationFrame(updateNavGlass); };
+    window.addEventListener('scroll', scheduleNavGlass, { passive: true });
     updateNavGlass();
 
     // Smooth scroll-driven parallax for "About me" section (Meridian-style layered depth)
@@ -3450,6 +4242,7 @@
         }
       }
       function scheduleAboutParallax() {
+        if (window.scrollY > (window.innerHeight || 900) * 2.4) return;
         if (!aboutRaf) aboutRaf = requestAnimationFrame(tickAboutParallax);
       }
       window.addEventListener('scroll', scheduleAboutParallax, { passive: true });
@@ -3531,6 +4324,7 @@
       });
 
       setInterval(() => {
+        if (document.hidden || window.scrollY > (window.innerHeight || 900) * 1.15) return;
         const prevItem = heroSlotWindow.querySelector('.hcl-item:not(.is-outgoing)');
         heroPhraseIdx = (heroPhraseIdx + 1) % heroPhrases.length;
         const nextItem = buildHeroSlotItem(heroPhrases[heroPhraseIdx], true);
@@ -3780,11 +4574,12 @@
       // Scroll-driven Hero dismissal: fast exit down, calm organic walking-speed return when scrolling back up!
       let heroScrollRaf = 0;
       let heroScrollTarget = 0;
+      let cachedHeroH = Math.max(420, hero.offsetHeight || window.innerHeight || 800);
       const returnRates = [0.068, 0.054, 0.044]; // Gentle staggered return so cursors stroll back naturally
 
       function applyHeroScrollDismiss() {
         heroScrollRaf = 0;
-        const h = Math.max(420, hero.offsetHeight || window.innerHeight || 800);
+        const h = cachedHeroH;
         heroScrollTarget = Math.max(0, Math.min(1, window.scrollY / (h * 0.58)));
         const diff = heroScrollTarget - heroScrollP;
         const textRate = diff > 0 ? 0.22 : 0.14;
@@ -3825,10 +4620,14 @@
         }
       }
       function scheduleHeroScrollDismiss() {
+        if (!heroInView && heroScrollP >= 1 && window.scrollY > cachedHeroH) return;
         if (!heroScrollRaf) heroScrollRaf = requestAnimationFrame(applyHeroScrollDismiss);
       }
       window.addEventListener('scroll', scheduleHeroScrollDismiss, { passive: true });
-      window.addEventListener('resize', scheduleHeroScrollDismiss, { passive: true });
+      window.addEventListener('resize', () => {
+        cachedHeroH = Math.max(420, hero.offsetHeight || window.innerHeight || 800);
+        scheduleHeroScrollDismiss();
+      }, { passive: true });
       scheduleHeroScrollDismiss();
 
       // Cancellable cursor animation: starting a new animation immediately cancels any older rAF on the same cursor
@@ -3870,7 +4669,7 @@
         async function idleLoop() {
           await wait(1100 + idx * 650);
           while (true) {
-            if (!c.busy && !document.hidden && window.innerWidth >= 1120) {
+            if (heroInView && !c.busy && !document.hidden && window.innerWidth >= 1120) {
               const pt = getLocalWanderPoint(c);
               const d = Math.hypot(pt.x - c.x, pt.y - c.y);
               const dur = Math.max(950, Math.min(2400, d * 20));
@@ -4234,60 +5033,104 @@
       });
     });
 
-    // Category filter tabs + Default 4-card cap with "See all projects" toggle
+    // Category filter tabs + Default 4-card cap with inline "See all" toggle
     const INITIAL_VISIBLE_CARDS = 4;
     let activeFilter = 'all';
     let showAllProjects = false;
 
+    const dmWorkSec = document.getElementById('work');
+    const dmWorkStage = document.getElementById('dmWorkStage');
     const dmFilterBtns = Array.from(document.querySelectorAll('.dm-filter-btn'));
-    const dmMoreWrap = document.getElementById('dmMoreWrap');
     const dmMoreBtn = document.getElementById('dmMoreBtn');
     const dmMoreLabel = document.getElementById('dmMoreLabel');
     const dmMoreCount = document.getElementById('dmMoreCount');
     const dmMoreArrow = document.getElementById('dmMoreArrow');
+    const dmHudCounter = document.getElementById('dmHudCounter');
+    const dmHudDots = document.getElementById('dmHudDots');
+    let visibleWorkCards = [];
+    let workCur = -1, workGoal = 0, workRaf = 0, workLastT = 0, workInView = true;
+
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const smoothstep = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
+    const smootherstep = (p) => { p = clamp01(p); return p * p * p * (p * (6 * p - 15) + 10); };
+
+    function getWorkRunwayPx() {
+      const n = Math.max(1, visibleWorkCards.length - 1);
+      const perCard = visibleWorkCards.length > 6 ? 520 : 680;
+      return n * perCard;
+    }
+
+    function jumpToWorkCard(idx) {
+      if (!dmWorkSec || !visibleWorkCards.length || window.innerWidth < 960) return;
+      const N = Math.max(1, visibleWorkCards.length - 1);
+      const runway = getWorkRunwayPx();
+      const targetIdx = Math.min(N, Math.max(0, idx));
+      const p = 0.03 + (targetIdx / N) * 0.94;
+      const y = getDocOffsetTop(dmWorkSec) + p * runway;
+      window.scrollTo({ top: Math.round(y), behavior: 'smooth' });
+    }
+
+    function rebuildWorkHud() {
+      if (!dmHudDots) return;
+      dmHudDots.innerHTML = '';
+      visibleWorkCards.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dm-hud-dot' + (idx === 0 ? ' is-active' : '');
+        b.setAttribute('aria-label', `Jump to project ${idx + 1}`);
+        b.addEventListener('click', () => jumpToWorkCard(idx));
+        dmHudDots.appendChild(b);
+      });
+      if (dmHudCounter) {
+        dmHudCounter.textContent = `01 / ${String(visibleWorkCards.length).padStart(2, '0')}`;
+      }
+    }
 
     function applyProjectVisibility() {
       const matching = dmCards.filter(card => activeFilter === 'all' || card.dataset.cat === activeFilter);
       const limit = (activeFilter === 'all' && !showAllProjects) ? INITIAL_VISIBLE_CARDS : matching.length;
 
-      let visIdx = 0;
+      visibleWorkCards = [];
       dmCards.forEach(card => {
         const idxInMatch = matching.indexOf(card);
         const visible = idxInMatch !== -1 && idxInMatch < limit;
         card.classList.toggle('is-hidden', !visible);
         if (visible) {
-          card.style.setProperty('--stack-offset', String(Math.min(visIdx, 5)));
-          card.style.setProperty('--card-z', String(visIdx + 1));
-          const v = card.querySelector('video[data-src]');
-          if (v && !v.getAttribute('src')) {
-            v.setAttribute('src', v.dataset.src);
-            v.preload = 'metadata';
-          }
-          visIdx++;
+          visibleWorkCards.push(card);
         } else {
           const v = card.querySelector('video');
           if (v) v.pause();
         }
       });
 
-      if (dmMoreWrap && dmMoreBtn) {
+      if (dmWorkSec) {
+        dmWorkSec.style.setProperty('--dm-runway-px', `${getWorkRunwayPx()}px`);
+        requestAnimationFrame(() => { if (typeof refreshGlobalMetrics === 'function') refreshGlobalMetrics(); });
+      }
+
+      if (dmMoreBtn) {
         const remaining = matching.length - INITIAL_VISIBLE_CARDS;
         if (activeFilter !== 'all' || remaining <= 0) {
-          dmMoreWrap.style.display = 'none';
+          dmMoreBtn.style.display = 'none';
         } else {
-          dmMoreWrap.style.display = 'flex';
+          dmMoreBtn.style.display = 'inline-flex';
           dmMoreBtn.setAttribute('aria-expanded', String(showAllProjects));
           if (showAllProjects) {
-            dmMoreLabel.textContent = 'Show fewer projects';
-            dmMoreCount.textContent = 'Top 4';
+            dmMoreLabel.textContent = 'Show top 4';
+            dmMoreCount.textContent = '4';
             dmMoreArrow.textContent = '↑';
           } else {
-            dmMoreLabel.textContent = 'See all projects';
-            dmMoreCount.textContent = `+${remaining} more`;
+            dmMoreLabel.textContent = 'See all';
+            dmMoreCount.textContent = `+${remaining}`;
             dmMoreArrow.textContent = '→';
           }
         }
       }
+
+      rebuildWorkHud();
+      syncWorkCache();
+      workCur = -1;
+      kickWorkCarousel();
     }
 
     dmFilterBtns.forEach(btn => {
@@ -4295,6 +5138,9 @@
         activeFilter = btn.dataset.filter;
         dmFilterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
         applyProjectVisibility();
+        if (dmWorkSec && window.innerWidth >= 960) {
+          window.scrollTo({ top: Math.round(getDocOffsetTop(dmWorkSec) + 20), behavior: 'smooth' });
+        }
       });
     });
 
@@ -4302,36 +5148,319 @@
       dmMoreBtn.addEventListener('click', () => {
         showAllProjects = !showAllProjects;
         applyProjectVisibility();
-        if (!showAllProjects && dmWorkSec) {
-          dmWorkSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (dmWorkSec && window.innerWidth >= 960) {
+          jumpToWorkCard(0);
         }
       });
     }
 
-    applyProjectVisibility();
+    // AlmostHuman "Our Approach" scroll-driven vertical depth carousel (zero-reflow 60fps)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cachedWorkMeta = [];
+    let cachedCardH = 420;
+    let lastHudActiveIdx = -1;
 
-    // Lightweight IntersectionObserver: only load & play project videos currently visible on screen!
-    if ('IntersectionObserver' in window) {
-      const vidObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            if (!vid.getAttribute('src') && vid.dataset.src) {
-              vid.setAttribute('src', vid.dataset.src);
-            }
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        });
-      }, { rootMargin: '120px 0px', threshold: 0.12 });
-
-      document.querySelectorAll('#dmProjectStack video[data-src]').forEach(v => vidObserver.observe(v));
+    function syncWorkCache() {
+      cachedWorkMeta = visibleWorkCards.map((el, i) => {
+        el.style.zIndex = String(i + 1);
+        return {
+          el,
+          vid: el.querySelector('video'),
+          lastDim: -1,
+          lastVis: ''
+        };
+      });
+      if (visibleWorkCards.length && window.innerWidth >= 960) {
+        cachedCardH = visibleWorkCards[0].offsetHeight || 420;
+      }
+      lastHudActiveIdx = -1;
     }
 
-    // Global progressive bottom blur across all sections (fades out cleanly at bottom of footer)
-    const dmWorkSec = document.getElementById('work');
+    function measureWorkGoal() {
+      if (!dmWorkSec || !dmWorkStage) return;
+      const sr = dmWorkSec.getBoundingClientRect();
+      const tr = dmWorkStage.getBoundingClientRect();
+      const runway = Math.max(1, getWorkRunwayPx());
+      const p = clamp01((tr.top - sr.top) / runway);
+      const N = Math.max(0, visibleWorkCards.length - 1);
+      workGoal = clamp01((p - 0.03) / 0.94) * N;
+    }
+
+    function frameWorkCarousel() {
+      workRaf = 0;
+      if (!dmWorkSec || !dmWorkStage || !cachedWorkMeta.length) return;
+
+      const isDesktop = window.innerWidth >= 960 && !reducedMotion;
+      if (!isDesktop) {
+        cachedWorkMeta.forEach(({ el }) => {
+          el.style.transform = '';
+          el.style.opacity = '';
+          el.style.visibility = '';
+          el.style.zIndex = '';
+          el.style.setProperty('--dim', '0');
+        });
+        return;
+      }
+
+      measureWorkGoal();
+      workCur = workGoal;
+
+      const N = Math.max(0, cachedWorkMeta.length - 1);
+      const c = Math.max(0, workCur);
+      const n = Math.min(N, Math.floor(c));
+      const f = c - n;
+      const pe = N === 0 ? 0 : n + smoothstep((f - 0.06) / 0.88);
+
+      const activeIdx = Math.min(N, Math.max(0, Math.round(pe)));
+      if (activeIdx !== lastHudActiveIdx) {
+        lastHudActiveIdx = activeIdx;
+        if (dmHudCounter) {
+          dmHudCounter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(cachedWorkMeta.length).padStart(2, '0')}`;
+        }
+        if (dmHudDots) {
+          Array.from(dmHudDots.children).forEach((dot, idx) => {
+            dot.classList.toggle('is-active', idx === activeIdx);
+          });
+        }
+      }
+
+      // Exact gap so next card NEVER covers active card's bottom footer bar, while still peeking cleanly below!
+      const stepY = Math.round(cachedCardH * 1.03 + 18);
+
+      for (let i = 0; i < cachedWorkMeta.length; i++) {
+        const m = cachedWorkMeta[i];
+        const { el, vid } = m;
+        const d = i - pe;
+
+        if (d > 1.25 || d < -1.85) {
+          if (m.lastVis !== 'hidden') {
+            el.style.visibility = 'hidden';
+            el.style.opacity = '0';
+            el.style.willChange = 'auto';
+            m.lastVis = 'hidden';
+          }
+          if (vid && !vid.paused) vid.pause();
+          continue;
+        }
+
+        let y, s, o = 1, dim = 0;
+        if (d >= 0) {
+          y = d * stepY;
+          s = 1 + 0.05 * Math.min(d, 1);
+          o = d >= 1 ? 0.45 : 1 - d * 0.55;
+        } else {
+          const mm = Math.max(d, -1.8);
+          y = mm * 28;
+          s = 1 + mm * 0.045;
+          o = clamp01(1 + mm * 0.55);
+          dim = Math.min(0.26, -mm * 0.14);
+        }
+
+        if (vid) {
+          const shouldPlay = workInView && Math.abs(d) < 0.3;
+          if (shouldPlay) {
+            if (!vid.getAttribute('src') && vid.dataset.src) {
+              vid.setAttribute('src', vid.dataset.src);
+              vid.preload = 'metadata';
+            }
+            if (vid.paused) vid.play().catch(() => {});
+          } else if (!vid.paused) {
+            vid.pause();
+          }
+        }
+
+        if (m.lastVis !== 'visible') {
+          el.style.visibility = 'visible';
+          el.style.willChange = 'transform, opacity';
+          m.lastVis = 'visible';
+        }
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+        el.style.opacity = o.toFixed(3);
+        if (Math.abs(dim - m.lastDim) > 0.01) {
+          el.style.setProperty('--dim', dim.toFixed(2));
+          m.lastDim = dim;
+        }
+      }
+    }
+
+    function kickWorkCarousel() {
+      if (!workInView && workCur >= 0) return;
+      if (!workRaf) workRaf = requestAnimationFrame(frameWorkCarousel);
+    }
+
+    if (dmWorkSec && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        workInView = entries[0]?.isIntersecting ?? true;
+        if (workInView) kickWorkCarousel();
+        else {
+          dmCards.forEach(c => { const v = c.querySelector('video'); if (v && !v.paused) v.pause(); });
+        }
+      }, { rootMargin: '120px 0px' }).observe(dmWorkSec);
+    }
+
+    window.addEventListener('scroll', kickWorkCarousel, { passive: true });
+    window.addEventListener('resize', () => { syncWorkCache(); kickWorkCarousel(); }, { passive: true });
+    applyProjectVisibility();
+
+    /* =========================================================================
+       3. MY SERVICES — ALMOSTHUMAN CIRCULAR RING DIAL & ROTATING SPOKES (01–04)
+    ========================================================================= */
+    (() => {
+      const svcSec = document.getElementById('services');
+      const svcStage = document.getElementById('svcStage');
+      const processEl = document.getElementById('process');
+      if (!svcSec || !svcStage || reducedMotion) return;
+
+      const panels = Array.from(svcSec.querySelectorAll('.svc-detail')).sort((a, b) => +a.dataset.k - +b.dataset.k);
+      const dots = Array.from(svcSec.querySelectorAll('.svc-dot'));
+      const labs = Array.from(svcSec.querySelectorAll('.svc-lab'));
+      const N6 = panels.length - 1; // 3 (4 services: 01..04)
+
+      const CX = 210, CY = 210, RR = 165;
+      const ang = [0, 90, 180, 270, 360];
+      const normAng = (a) => ((a + 540) % 360) - 180;
+
+      // Scroll budgets inside the 4200px runway: 1500px reveal + 900px per service step
+      const REV = 1500;
+      const STEP = 900;
+
+      let tgt6 = 0, cur6 = -1, goalSt = 0, curSt = -1, raf6 = 0, lastT6 = 0;
+
+      function placeRing(st) {
+        const i0 = Math.min(N6, Math.floor(st));
+        const f = st - i0;
+        const th = ang[i0] + (ang[i0 + 1] - ang[i0]) * f;
+
+        dots.forEach((d, i) => {
+          const ph = normAng(ang[i] - th);
+          const r = ph * Math.PI / 180;
+          const s = Math.sin(r), c = Math.cos(r);
+          const t = Math.max(-1, Math.min(1, s * 2.2));
+          const x = CX + RR * s;
+          const y = CY - RR * c;
+          const act = Math.max(0, 1 - Math.abs(ph) / 56);
+
+          d.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+          d.style.setProperty('--act', act.toFixed(3));
+
+          const l = labs[i];
+          if (l) {
+            l.style.setProperty('--act', act.toFixed(3));
+            l.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(calc(${(-50 * (1 - t)).toFixed(1)}% + ${(t * 16).toFixed(1)}px), calc(${(-50 - 50 * c).toFixed(1)}% + ${(-c * 14).toFixed(1)}px))`;
+          }
+        });
+
+        if (window.innerWidth >= 960) {
+          panels.forEach((pn, k) => {
+            const d = k - st;
+            const a = Math.abs(d);
+            pn.style.visibility = a < 0.58 ? 'visible' : 'hidden';
+            pn.style.transform = a < 0.001 ? '' : `rotate(${(d * 34).toFixed(3)}deg)`;
+            pn.style.opacity = a < 0.001 ? '1' : Math.max(0, 1 - a * 1.9).toFixed(3);
+          });
+        } else {
+          panels.forEach(pn => {
+            pn.style.visibility = '';
+            pn.style.transform = '';
+            pn.style.opacity = '';
+          });
+        }
+      }
+
+      // Clicking any ring label smoothly scrolls straight to that service
+      labs.forEach((lab, idx) => {
+        lab.addEventListener('click', () => {
+          if (window.innerWidth < 960) return;
+          const targetScroll = getDocOffsetTop(svcSec) + REV + idx * STEP;
+          window.scrollTo({ top: Math.round(targetScroll), behavior: 'smooth' });
+        });
+      });
+
+      let svcInView = false;
+      let lastU6 = -1, lastPe6 = -1, lastCov6 = -1;
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          svcInView = entries[0]?.isIntersecting ?? false;
+          if (svcInView) {
+            svcStage.classList.add('is-entered');
+            kickSvc();
+          }
+        }, { rootMargin: '160px 0px' }).observe(svcSec);
+      } else {
+        svcInView = true;
+        svcStage.classList.add('is-entered');
+      }
+
+      function frameSvc() {
+        raf6 = 0;
+        if (window.innerWidth < 960) {
+          placeRing(0);
+          return;
+        }
+
+        const sr = svcSec.getBoundingClientRect();
+        const tr = svcStage.getBoundingClientRect();
+        const scrolled = Math.max(0, tr.top - sr.top);
+
+        const pr = clamp01(scrolled / REV);
+        tgt6 = clamp01((pr - 0.03) / 0.94);
+
+        const g = clamp01((scrolled - REV) / (STEP * N6 * 0.96));
+        goalSt = g * N6;
+
+        cur6 = tgt6;
+        curSt = goalSt;
+
+        const n = Math.min(N6, Math.floor(curSt));
+        const fr = curSt - n;
+        const pe = n >= N6 ? N6 : n + smoothstep((fr - 0.16) / 0.68);
+
+        const u = cur6;
+        const setVar = (name, val) => svcStage.style.setProperty(name, val.toFixed(4));
+        if (Math.abs(u - lastU6) > 0.0004) {
+          lastU6 = u;
+          setVar('--e67', smoothstep(u / 0.28));
+          setVar('--g67', smoothstep((u - 0.24) / 0.34));
+          setVar('--r1', smoothstep((u - 0.50) / 0.22));
+          setVar('--r2', smoothstep((u - 0.56) / 0.22));
+          setVar('--r3', smoothstep((u - 0.62) / 0.22));
+          setVar('--r4', smoothstep((u - 0.68) / 0.22));
+          setVar('--r5', smoothstep((u - 0.74) / 0.22));
+          svcStage.classList.toggle('is-go', u > 0.01);
+        }
+
+        if (processEl) {
+          const kc = clamp01(1 - processEl.getBoundingClientRect().top / Math.max(1, tr.height));
+          if (Math.abs(kc - lastCov6) > 0.001) {
+            lastCov6 = kc;
+            setVar('--cover', smoothstep(kc));
+          }
+        }
+
+        if (Math.abs(pe - lastPe6) > 0.0004) {
+          lastPe6 = pe;
+          placeRing(pe);
+        }
+      }
+
+      const kickSvc = () => {
+        if (!svcInView && cur6 >= 0) return;
+        if (!raf6) raf6 = requestAnimationFrame(frameSvc);
+      };
+      window.addEventListener('scroll', kickSvc, { passive: true });
+      window.addEventListener('resize', kickSvc, { passive: true });
+      placeRing(0);
+      kickSvc();
+    })();
+
+    // Global progressive bottom blur across all sections (cached docH + rAF throttled, zero per-scroll reflow!)
+    const awardsSec = document.getElementById('awards');
     const dmBottomBlur = document.getElementById('dmBottomBlur');
+    let cachedDocH = document.documentElement.scrollHeight;
+    let cachedWorkTop = 0;
+    let globalBlurRaf = 0;
+    let lastAwardsHidden = false;
 
     function getDocOffsetTop(el) {
       let y = 0;
@@ -4343,18 +5472,34 @@
       return y;
     }
 
+    function refreshGlobalMetrics() {
+      cachedDocH = document.documentElement.scrollHeight;
+      if (dmWorkSec) cachedWorkTop = getDocOffsetTop(dmWorkSec);
+    }
+
     function updateGlobalBlur() {
+      globalBlurRaf = 0;
       const sy = window.scrollY;
       const vh = window.innerHeight || 900;
-      const docH = document.documentElement.scrollHeight;
 
       if (dmBottomBlur) {
-        const atVeryBottom = sy + vh >= docH - 64;
+        const atVeryBottom = sy + vh >= cachedDocH - 64;
         dmBottomBlur.classList.toggle('is-hidden-end', atVeryBottom);
       }
+
+      // Hide sticky #awards once #work covers the viewport (exact rect inside rAF)
+      if (awardsSec && dmWorkSec) {
+        const workCovered = dmWorkSec.getBoundingClientRect().top <= -40;
+        if (workCovered !== lastAwardsHidden) {
+          lastAwardsHidden = workCovered;
+          awardsSec.style.visibility = workCovered ? 'hidden' : 'visible';
+        }
+      }
     }
-    window.addEventListener('scroll', updateGlobalBlur, { passive: true });
-    window.addEventListener('resize', updateGlobalBlur, { passive: true });
+    const scheduleGlobalBlur = () => { if (!globalBlurRaf) globalBlurRaf = requestAnimationFrame(updateGlobalBlur); };
+    window.addEventListener('scroll', scheduleGlobalBlur, { passive: true });
+    window.addEventListener('resize', () => { refreshGlobalMetrics(); scheduleGlobalBlur(); }, { passive: true });
+    refreshGlobalMetrics();
     updateGlobalBlur();
 
     /* =========================================================================
@@ -4535,28 +5680,45 @@
           }
         }
 
-        // 2. Inside #work: free-scroll through sticky project cards, then presentation-slide snap after "See all projects" -> #process!
+        // 2. Magnetic card snap inside #work + magnetic service dial snap inside #services (desktop)
+        const servicesEl = document.getElementById('services');
         const processEl = document.getElementById('process');
-        if (workEl && processEl) {
+        if (workEl && window.innerWidth >= 960 && visibleWorkCards.length > 1) {
           const wTop = getDocOffsetTop(workEl);
-          const procTop = getDocOffsetTop(processEl);
-          // Resting scroll position where last card + "See all projects" sit cleanly just before #process rises
-          const workEndY = Math.max(wTop, Math.round(procTop - vh + 24));
-
-          // Free scroll while browsing cards inside #work (above "See all projects")
-          if (sy >= wTop - 24 && sy < workEndY - 8) {
+          const runway = getWorkRunwayPx();
+          if (sy >= wTop - 16 && sy <= wTop + runway + 24) {
+            const N = visibleWorkCards.length - 1;
+            const p = clamp01((sy - wTop) / Math.max(1, runway));
+            const rawIdx = clamp01((p - 0.03) / 0.94) * N;
+            const frac = rawIdx - Math.floor(rawIdx);
+            let targetIdx = Math.round(rawIdx);
+            if (scrollDir > 0 && frac >= 0.14) targetIdx = Math.min(N, Math.ceil(rawIdx));
+            else if (scrollDir < 0 && frac <= 0.86) targetIdx = Math.max(0, Math.floor(rawIdx));
+            const targetP = 0.03 + (targetIdx / N) * 0.94;
+            const targetY = Math.round(wTop + targetP * runway);
+            if (Math.abs(targetY - sy) > 10) {
+              smoothScrollTo(targetY, 340, 520);
+            }
             return;
           }
+        }
 
-          // Presentation-slide curtain snap: stationary last card <-> #process ("How we work.") sliding all the way up to cover 100% of screen!
-          const processY = Math.round(procTop);
-          if (sy > workEndY + 8 && sy < processY - 8) {
-            if (scrollDir > 0 && sy >= workEndY + 35) {
-              smoothScrollTo(processY, 440, 580);
-            } else if (scrollDir < 0 && sy <= processY - 35) {
-              smoothScrollTo(workEndY, 440, 580);
-            } else {
-              smoothScrollTo(sy < (workEndY + processY) * 0.5 ? workEndY : processY);
+        if (servicesEl && processEl && window.innerWidth >= 960) {
+          const sTop = getDocOffsetTop(servicesEl);
+          const procTop = getDocOffsetTop(processEl);
+          if (sy >= sTop - 24 && sy < procTop - 16) {
+            const scrolled = sy - sTop;
+            const REV = 1500, STEP = 900, N6 = 3;
+            if (scrolled >= REV - 120 && scrolled <= REV + STEP * N6 + 120) {
+              const rawSt = clamp01((scrolled - REV) / (STEP * N6 * 0.96)) * N6;
+              const frac = rawSt - Math.floor(rawSt);
+              let targetSt = Math.round(rawSt);
+              if (scrollDir > 0 && frac >= 0.16) targetSt = Math.min(N6, Math.ceil(rawSt));
+              else if (scrollDir < 0 && frac <= 0.84) targetSt = Math.max(0, Math.floor(rawSt));
+              const targetY = Math.round(sTop + REV + targetSt * STEP * 0.96);
+              if (Math.abs(targetY - sy) > 12) {
+                smoothScrollTo(targetY, 360, 560);
+              }
             }
             return;
           }
