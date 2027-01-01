@@ -680,16 +680,14 @@
       position: relative;
       background: #ffffff;
       color: #0a0a0a;
-      padding: clamp(88px, 12vh, 152px) 0 clamp(96px, 13vh, 160px);
+      padding: clamp(88px, 11vh, 140px) 0 clamp(80px, 10vh, 128px);
       overflow: hidden;
-      z-index: 1;
+      z-index: 2;
     }
 
     @media (min-width: 960px) {
       .about-me-section {
-        position: sticky;
-        top: 0;
-        min-height: 100vh;
+        min-height: 92vh;
         display: flex;
         align-items: center;
       }
@@ -719,7 +717,7 @@
       width: 100%;
       max-width: 400px;
       aspect-ratio: 1 / 1;
-      border-radius: 24px;
+      border-radius: 0;
       overflow: hidden;
       position: relative;
       background: #f1f5f9;
@@ -816,30 +814,283 @@
       max-width: 560px;
     }
 
+    .about-journey {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid #e4e4e7;
+      max-width: 620px;
+    }
+
+    .about-journey-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #71717a;
+      margin-bottom: 18px;
+    }
+
     .about-me-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-      padding-top: 28px;
-      border-top: 1px solid #e4e4e7;
-      max-width: 560px;
+      gap: 20px;
+      position: relative;
     }
 
-    .about-stat strong {
+    /* Horizontal timeline connector line behind the 3 milestone nodes */
+    .about-me-stats::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 30%;
+      top: 5px;
+      height: 1px;
+      background: #d4d4d8;
+      z-index: 0;
+    }
+
+    .about-exp-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-exp-node {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #a1a1aa;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .about-exp-item.is-current .about-exp-node {
+      background: #0a0a0a;
+      border-color: #0a0a0a;
+      box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
+    }
+
+    .about-exp-logos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 44px;
+    }
+
+    .about-exp-logos img {
+      max-height: 38px;
+      max-width: 128px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .about-exp-role {
       display: block;
       font-family: var(--font-sans);
-      font-size: clamp(22px, 2.4vw, 30px);
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
       color: #0a0a0a;
+      line-height: 1.25;
     }
 
-    .about-stat span {
+    .about-exp-org {
       display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: #71717a;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+      .about-me-stats {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-left: 18px;
+      }
+      .about-me-stats::before {
+        left: 4px;
+        right: auto;
+        top: 6px;
+        bottom: 24px;
+        width: 1px;
+        height: auto;
+      }
+      .about-exp-node {
+        position: absolute;
+        left: -18px;
+        top: 6px;
+      }
+    }
+
+    /* =========================================================================
+       01B · AWARDS & RECOGNITION — COMPACT WHITE ARCHITECTURAL LEDGER
+    ========================================================================= */
+    .awards-section {
+      position: relative;
+      z-index: 3;
+      background-color: #ffffff;
+      background-image: linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 25% 100%;
+      color: #0b1120;
+      border-top: 1px solid #e2e8f0;
+      padding: clamp(44px, 5vw, 68px) 0 clamp(56px, 6vw, 84px);
+    }
+
+    .awards-top {
+      max-width: 1220px;
+      margin: 0 auto 24px;
+    }
+
+    .awards-top h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1.06;
+      color: #0a0a0a;
+      max-width: 24ch;
+    }
+
+    .awards-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+      max-width: 1220px;
+      margin: 0 auto;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (min-width: 960px) {
+      .awards-section {
+        position: sticky;
+        top: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+      .awards-section > .container {
+        width: 100%;
+      }
+      .awards-layout {
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        gap: 0;
+      }
+      .awards-photo-col {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 28px 12px 0;
+      }
+      .awards-photo-frame {
+        position: relative;
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+      }
+      .awards-photo-frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .awards-photo-frame {
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0;
+    }
+
+    .awards-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Right column: Compact year-grouped architectural ledger */
+    .awards-ledger {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .award-year-group {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 14px;
+      padding: 12px 0 12px 24px;
+      border-bottom: 1px solid #e2e8f0;
+      border-left: 1px solid #e2e8f0;
+      transition: background 0.18s ease;
+    }
+
+    .award-year-group:hover {
+      background: #f8fafc;
+    }
+
+    .award-year-num {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: #71717a;
+      padding-top: 2px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .award-year-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .award-entry-org {
+      display: block;
+      font-family: var(--font-sans);
       font-size: 12px;
       color: #71717a;
-      margin-top: 3px;
+      line-height: 1.35;
+      margin-bottom: 1px;
+    }
+
+    .award-entry-title {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: #0a0a0a;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 959px) {
+      .awards-photo-col {
+        padding-top: 18px;
+      }
+      .awards-photo-frame {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+      }
+      .award-year-group {
+        padding: 12px 0;
+        border-left: 0;
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 12px;
+      }
     }
 
     @media (min-width: 960px) {
@@ -2180,32 +2431,135 @@
     <div class="container">
       <div class="about-me-grid">
         <div class="founder-card" id="aboutMePortrait">
-          <div class="founder-portrait">
+          <div class="founder-portrait reveal">
             <img src="./assets/about-portrait.jpg" alt="I Kadek Bisma Yoga" />
           </div>
-          <div class="founder-caption">
+          <div class="founder-caption reveal reveal-delay-1">
             <strong>I Kadek Bisma Yoga</strong>
             <span>Independent Machine Learning Engineer</span>
           </div>
         </div>
 
         <div class="about-me-copy" id="aboutMeCopy">
-          <h2>About me</h2>
-          <p class="about-me-lead">
+          <h2 class="reveal">About me</h2>
+          <p class="about-me-lead reveal reveal-delay-1">
             I started building machine learning systems in Bali with one goal: turning complex AI research into fast, dependable products that actually ship. I work directly with founders and engineering teams—no agency layers, just clean models and production code.
           </p>
-          <div class="about-me-stats">
-            <div class="about-stat">
-              <strong>6+ yrs</strong>
-              <span>Production ML &amp; AI</span>
+          <div class="about-journey reveal reveal-delay-2">
+            <span class="about-journey-label">Work &amp; Learning Journey</span>
+            <div class="about-me-stats">
+              <div class="about-exp-item">
+                <span class="about-exp-node" aria-hidden="true"></span>
+                <div class="about-exp-logos">
+                  <img src="./assets/logo-bps.png" alt="BPS" />
+                </div>
+                <div>
+                  <span class="about-exp-role">IT Support</span>
+                  <span class="about-exp-org">BPS Kab. Karangasem</span>
+                </div>
+              </div>
+              <div class="about-exp-item">
+                <span class="about-exp-node" aria-hidden="true"></span>
+                <div class="about-exp-logos">
+                  <img src="./assets/logo-devoteam.png" alt="Devoteam" />
+                </div>
+                <div>
+                  <span class="about-exp-role">AI / ML Engineer</span>
+                  <span class="about-exp-org">Devoteam</span>
+                </div>
+              </div>
+              <div class="about-exp-item">
+                <span class="about-exp-node" aria-hidden="true"></span>
+                <div class="about-exp-logos">
+                  <img src="./assets/logo-pintarsaham.jpg" alt="PintarSaham" />
+                  <img src="./assets/logo-harsa.jpg" alt="Harsa Advisory" />
+                </div>
+                <div>
+                  <span class="about-exp-role">Research &amp; ML Engineer</span>
+                  <span class="about-exp-org">PintarSaham · Harsa Advisory</span>
+                </div>
+              </div>
             </div>
-            <div class="about-stat">
-              <strong>12+</strong>
-              <span>Systems deployed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       01B · AWARDS & RECOGNITION — CLEAN LINES ARCHITECTURAL LEDGER
+  ===================================================================== -->
+  <section class="awards-section" id="awards">
+    <div class="container">
+      <div class="awards-top reveal">
+        <h2>Recognized across national stages, year after year.</h2>
+      </div>
+
+      <div class="awards-layout">
+        <div class="awards-photo-col reveal reveal-delay-1">
+          <div class="awards-photo-frame">
+            <img src="./assets/about-award.jpg" alt="I Kadek Bisma Yoga — Award Achievement" style="object-position: center 24%;" />
+          </div>
+        </div>
+
+        <div class="awards-ledger">
+          <div class="award-year-group reveal">
+            <div class="award-year-num">2026</div>
+            <div class="award-year-items">
+              <div>
+                <span class="award-entry-org">LKTIN TANIN#7 · SEGRATRUK (AI &amp; IoT Smart Waste Management)</span>
+                <span class="award-entry-title">2nd Place, Best Implementation, Best Innovation &amp; Best Poster</span>
+              </div>
             </div>
-            <div class="about-stat">
-              <strong>&lt; 24h</strong>
-              <span>Direct response</span>
+          </div>
+
+          <div class="award-year-group reveal reveal-delay-1">
+            <div class="award-year-num">2025</div>
+            <div class="award-year-items">
+              <div>
+                <span class="award-entry-org">TEC · Institut Teknologi Bandung (ITB)</span>
+                <span class="award-entry-title">2nd Runner Up, TECHAMPIONS 2025 Mini Business Case Competition</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="award-year-group reveal reveal-delay-2">
+            <div class="award-year-num">2024</div>
+            <div class="award-year-items">
+              <div>
+                <span class="award-entry-org">BEM Fakultas Pertanian · Universitas Udayana</span>
+                <span class="award-entry-title">1st Place, PKM KPKM FP Competition</span>
+              </div>
+              <div>
+                <span class="award-entry-org">Udayana PKM Center · Universitas Udayana</span>
+                <span class="award-entry-title">2nd Place, PKM KC Udayana PKM Competition</span>
+              </div>
+              <div>
+                <span class="award-entry-org">Faculty of Economics and Business · Universitas Halu Oleo</span>
+                <span class="award-entry-title">Honorable Mention (1st Runner Up), Halu Oleo Management Business Case</span>
+              </div>
+              <div>
+                <span class="award-entry-org">Racana Udayana–Mahendradata</span>
+                <span class="award-entry-title">2nd Place, National-Level Infographic Business Plan Competition</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="award-year-group reveal reveal-delay-3">
+            <div class="award-year-num">2023</div>
+            <div class="award-year-items">
+              <div>
+                <span class="award-entry-org">SIC FMIPA Informatika · Universitas Udayana</span>
+                <span class="award-entry-title">3rd Place, SICKATHON 2023 Competition</span>
+              </div>
+              <div>
+                <span class="award-entry-org">Universitas Islam Bandung (UNISBA)</span>
+                <span class="award-entry-title">3rd Place, National-Level Statistics Infographics Data Challenge</span>
+              </div>
+              <div>
+                <span class="award-entry-org">FMIPA · Universitas Negeri Yogyakarta (UNY)</span>
+                <span class="award-entry-title">Honorable Mention (2nd Runner Up), Business Case Competition</span>
+              </div>
             </div>
           </div>
         </div>
@@ -3036,10 +3390,11 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('is-visible');
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     // Fixed Glass Navbar scroll state (glass blur when scrolled + auto dark glass over dark sections)
@@ -3974,10 +4329,9 @@
       document.querySelectorAll('#dmProjectStack video[data-src]').forEach(v => vidObserver.observe(v));
     }
 
-    // Global bottom blur + extra safety hide for sticky #about-me once #work covers viewport
+    // Global progressive bottom blur across all sections (fades out cleanly at bottom of footer)
     const dmWorkSec = document.getElementById('work');
     const dmBottomBlur = document.getElementById('dmBottomBlur');
-    const stickyAboutEl = document.getElementById('about-me');
 
     function getDocOffsetTop(el) {
       let y = 0;
@@ -3989,28 +4343,19 @@
       return y;
     }
 
-    function updateGlobalBlurAndStickyAbout() {
+    function updateGlobalBlur() {
       const sy = window.scrollY;
       const vh = window.innerHeight || 900;
       const docH = document.documentElement.scrollHeight;
 
-      // Keep progressive blur active across all sections; fade out cleanly only at very bottom of footer
       if (dmBottomBlur) {
         const atVeryBottom = sy + vh >= docH - 64;
         dmBottomBlur.classList.toggle('is-hidden-end', atVeryBottom);
       }
-
-      // Hide sticky #about-me once #work covers it (plus CSS .about-work-stage guarantees it unsticks after #work)
-      if (stickyAboutEl && dmWorkSec) {
-        const workDocTop = getDocOffsetTop(dmWorkSec);
-        const fullyCovered = sy > workDocTop + 20;
-        stickyAboutEl.style.visibility = fullyCovered ? 'hidden' : 'visible';
-        stickyAboutEl.style.pointerEvents = fullyCovered ? 'none' : '';
-      }
     }
-    window.addEventListener('scroll', updateGlobalBlurAndStickyAbout, { passive: true });
-    window.addEventListener('resize', updateGlobalBlurAndStickyAbout, { passive: true });
-    updateGlobalBlurAndStickyAbout();
+    window.addEventListener('scroll', updateGlobalBlur, { passive: true });
+    window.addEventListener('resize', updateGlobalBlur, { passive: true });
+    updateGlobalBlur();
 
     /* =========================================================================
        4. TESTIMONIAL SUBMISSION & EMAIL COPY TOAST
@@ -4168,21 +4513,25 @@
             }
             return;
           }
+        }
 
-          // 1B. Presentation-slide curtain snap: About Me <-> Proven Work Across / Every Domain
-          if (workEl) {
-            const workDocTop = getDocOffsetTop(workEl);
-            const workStartY = Math.max(aboutY + 120, workDocTop - 16);
-            if (sy > aboutY + 8 && sy < workStartY - 8) {
-              if (scrollDir > 0 && sy >= aboutY + 35) {
-                smoothScrollTo(workStartY, 420, 560);
-              } else if (scrollDir < 0 && sy <= workStartY - 35) {
-                smoothScrollTo(aboutY, 420, 560);
-              } else {
-                smoothScrollTo(sy < (aboutY + workStartY) * 0.5 ? aboutY : workStartY);
-              }
-              return;
+        // 1B. Presentation-slide curtain snap: Awards (#awards) <-> Selected Projects / Proven Work Across (#work)
+        const awardsEl = document.getElementById('awards');
+        const expEl = document.getElementById('experience');
+        const prevNonSticky = expEl || aboutMeEl;
+        if (awardsEl && prevNonSticky && workEl) {
+          // Compute static resting top of #awards from non-sticky section above it (sticky offsetTop shifts with scrollY!)
+          const awardsY = Math.round(getDocOffsetTop(prevNonSticky) + prevNonSticky.offsetHeight);
+          const workStartY = Math.max(awardsY + 120, Math.round(getDocOffsetTop(workEl) - 12));
+          if (sy > awardsY + 8 && sy < workStartY - 8) {
+            if (scrollDir > 0 && sy >= awardsY + 35) {
+              smoothScrollTo(workStartY, 420, 560);
+            } else if (scrollDir < 0 && sy <= workStartY - 35) {
+              smoothScrollTo(awardsY, 420, 560);
+            } else {
+              smoothScrollTo(sy < (awardsY + workStartY) * 0.5 ? awardsY : workStartY);
             }
+            return;
           }
         }
 
