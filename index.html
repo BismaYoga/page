@@ -133,8 +133,8 @@
       z-index: -1;
       pointer-events: none;
       opacity: 0;
-      backdrop-filter: blur(14px) saturate(135%);
-      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.30) 54%, rgba(255, 255, 255, 0) 100%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
@@ -480,7 +480,6 @@
       position: relative;
       z-index: 2;
       transform-origin: center center;
-      will-change: transform, opacity;
     }
 
     .hero-ml-stage {
@@ -504,6 +503,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
+      contain: layout style;
     }
 
     .hero-figma-frame {
@@ -517,7 +517,6 @@
       background: color-mix(in srgb, var(--frame-accent, #2563eb) 4%, transparent);
       border-radius: 0;
       pointer-events: none;
-      will-change: transform, width, height, opacity;
       transition: opacity 0.6s var(--ease-out), background 0.3s ease;
     }
 
@@ -647,7 +646,6 @@
       width: 14px;
       height: 16px;
       flex-shrink: 0;
-      filter: drop-shadow(0 1.5px 3px rgba(15, 23, 42, 0.16));
     }
 
     .hero-ml-cursor-tag {
@@ -706,11 +704,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      will-change: transform;
     }
 
     .about-me-copy {
-      will-change: transform;
+      position: relative;
     }
 
     .founder-portrait {
@@ -1187,14 +1184,13 @@
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
-      animation: pulseDot 2.2s infinite;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      animation: pulseDot 2.8s ease-in-out infinite;
     }
 
     @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.42; }
     }
 
     @media (min-width: 1024px) {
@@ -1649,8 +1645,8 @@
         rgba(248, 250, 252, 0.24) 50%,
         rgba(248, 250, 252, 0) 100%
       );
-      backdrop-filter: blur(11px) saturate(130%);
-      -webkit-backdrop-filter: blur(11px) saturate(130%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       mask-image: linear-gradient(to top, #000 0%, #000 32%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
       -webkit-mask-image: linear-gradient(to top, #000 0%, #000 32%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);
     }
@@ -1862,7 +1858,6 @@
         overflow: hidden;
         transform-origin: 50% 0;
         transform: translateY(calc(var(--cover) * -48px)) scale(calc(1 - var(--cover) * 0.05));
-        will-change: transform;
       }
       .svc-stage::after {
         content: "";
@@ -1882,7 +1877,6 @@
       background: #0b1120;
       clip-path: inset(0 calc(11% * (1 - var(--e67))) 0 calc(42% * (1 - var(--e67))));
       z-index: 1;
-      will-change: clip-path;
     }
 
     /* Left editorial intro (fades up & out as dark panel expands) */
@@ -1900,7 +1894,6 @@
       opacity: calc(1 - var(--e67) * 1.65);
       transform: translateY(calc(var(--e67) * -52px));
       pointer-events: none;
-      will-change: transform, opacity;
     }
 
     .svc-left-eye {
@@ -1945,7 +1938,6 @@
       overflow: hidden;
       z-index: 3;
       transform: translateX(calc(var(--e67) * 130%));
-      will-change: transform;
     }
 
     .svc-code pre {
@@ -1975,7 +1967,6 @@
       z-index: 8;
       transform-origin: 50% 50%;
       transform: translateY(calc(var(--g67) * 58vh)) scale(calc(1 + var(--g67) * 0.96));
-      will-change: transform, left;
       pointer-events: auto;
     }
 
@@ -2037,12 +2028,12 @@
       color: #60a5fa;
     }
 
-    .svc-stage:not(.is-go).is-entered .svc-lab {
+    .svc-stage:not(.is-go).is-entered.is-inview .svc-lab {
       animation: svcGlow 8s linear infinite;
       animation-delay: calc(1.2s + var(--i) * 2s);
     }
 
-    .svc-stage:not(.is-go).is-entered .svc-dot {
+    .svc-stage:not(.is-go).is-entered.is-inview .svc-dot {
       animation: svcPulse 8s linear infinite;
       animation-delay: calc(1.2s + var(--i) * 2s);
     }
@@ -2071,7 +2062,6 @@
       inset: 0;
       padding: clamp(86px, 9.5vh, 112px) clamp(24px, 4.4vw, 64px) 0;
       transform-origin: 50% 132%;
-      will-change: transform, opacity;
       pointer-events: none;
     }
 
@@ -2366,6 +2356,8 @@
       z-index: 7;
       background: var(--bg-hero);
       padding: clamp(64px, 7vw, 96px) 0;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 760px;
     }
 
     .client-logos {
@@ -2571,6 +2563,8 @@
       z-index: 8;
       background: var(--bg-white);
       padding: clamp(64px, 7vw, 100px) 0;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 680px;
     }
 
     .about-grid {
@@ -2693,6 +2687,8 @@
       color: var(--bg-white);
       padding: clamp(68px, 8vw, 108px) 0 40px;
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 560px;
     }
 
     .booking-pill {
@@ -3000,7 +2996,7 @@
       <div class="about-me-grid">
         <div class="founder-card" id="aboutMePortrait">
           <div class="founder-portrait reveal">
-            <img src="./assets/about-portrait.jpg" alt="I Kadek Bisma Yoga" />
+            <img src="./assets/about-portrait.jpg" alt="I Kadek Bisma Yoga" loading="lazy" decoding="async" />
           </div>
           <div class="founder-caption reveal reveal-delay-1">
             <strong>I Kadek Bisma Yoga</strong>
@@ -3019,7 +3015,7 @@
               <div class="about-exp-item">
                 <span class="about-exp-node" aria-hidden="true"></span>
                 <div class="about-exp-logos">
-                  <img src="./assets/logo-bps.png" alt="BPS" />
+                  <img src="./assets/logo-bps.png" alt="BPS" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <span class="about-exp-role">IT Support</span>
@@ -3029,7 +3025,7 @@
               <div class="about-exp-item">
                 <span class="about-exp-node" aria-hidden="true"></span>
                 <div class="about-exp-logos">
-                  <img src="./assets/logo-devoteam.png" alt="Devoteam" />
+                  <img src="./assets/logo-devoteam.png" alt="Devoteam" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <span class="about-exp-role">AI / ML Engineer</span>
@@ -3039,8 +3035,8 @@
               <div class="about-exp-item">
                 <span class="about-exp-node" aria-hidden="true"></span>
                 <div class="about-exp-logos">
-                  <img src="./assets/logo-pintarsaham.jpg" alt="PintarSaham" />
-                  <img src="./assets/logo-harsa.jpg" alt="Harsa Advisory" />
+                  <img src="./assets/logo-pintarsaham.jpg" alt="PintarSaham" loading="lazy" decoding="async" />
+                  <img src="./assets/logo-harsa.jpg" alt="Harsa Advisory" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <span class="about-exp-role">Research &amp; ML Engineer</span>
@@ -3066,7 +3062,7 @@
       <div class="awards-layout">
         <div class="awards-photo-col reveal reveal-delay-1">
           <div class="awards-photo-frame">
-            <img src="./assets/about-award.jpg" alt="I Kadek Bisma Yoga — Award Achievement" style="object-position: center 24%;" />
+            <img src="./assets/about-award.jpg" alt="I Kadek Bisma Yoga — Award Achievement" loading="lazy" decoding="async" style="object-position: center 24%;" />
           </div>
         </div>
 
@@ -4341,7 +4337,7 @@
         setTimeout(() => {
           if (prevItem && prevItem.parentNode) prevItem.remove();
         }, 820);
-      }, 3100);
+      }, 3600);
     }
 
     /* =========================================================================
@@ -4354,38 +4350,26 @@
       const frameLayer = document.getElementById('heroFrameLayer');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Subtle 48px dashed grid + soft grey hover cell trails
+      // 1. Subtle 48px dashed grid (drawn once to offscreen buffer) + lightweight hover cell trails
       if (hero && canvas) {
         const ctx = canvas.getContext('2d');
+        const staticGrid = document.createElement('canvas');
+        const sctx = staticGrid.getContext('2d');
         const cellSize = 48;
-        let width = 0, height = 0, dpr = 1;
+        let width = 0, height = 0;
         const activeCells = new Map();
         let gridRaf = 0;
 
         const drawGrid = () => {
           gridRaf = 0;
           ctx.clearRect(0, 0, width, height);
-
-          ctx.strokeStyle = 'rgba(11, 17, 32, 0.055)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([2, 3]);
-          ctx.beginPath();
-          for (let x = 0.5; x < width; x += cellSize) {
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, height);
-          }
-          for (let y = 0.5; y < height; y += cellSize) {
-            ctx.moveTo(0, y);
-            ctx.lineTo(width, y);
-          }
-          ctx.stroke();
-          ctx.setLineDash([]);
+          ctx.drawImage(staticGrid, 0, 0);
 
           activeCells.forEach((cell, key) => {
             ctx.fillStyle = `rgba(15, 23, 42, ${cell.alpha.toFixed(4)})`;
             ctx.fillRect(cell.cx * cellSize + 1, cell.cy * cellSize + 1, cellSize - 1, cellSize - 1);
-            cell.alpha *= 0.92;
-            if (cell.alpha < 0.002) activeCells.delete(key);
+            cell.alpha *= 0.84;
+            if (cell.alpha < 0.004) activeCells.delete(key);
           });
 
           if (activeCells.size > 0) {
@@ -4399,12 +4383,28 @@
 
         const resizeCanvas = () => {
           const rect = hero.getBoundingClientRect();
-          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          width = rect.width;
-          height = rect.height;
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          width = Math.round(rect.width);
+          height = Math.round(rect.height);
+          canvas.width = width;
+          canvas.height = height;
+          staticGrid.width = width;
+          staticGrid.height = height;
+
+          sctx.clearRect(0, 0, width, height);
+          sctx.strokeStyle = 'rgba(11, 17, 32, 0.055)';
+          sctx.lineWidth = 1;
+          sctx.setLineDash([2, 3]);
+          sctx.beginPath();
+          for (let x = 0.5; x < width; x += cellSize) {
+            sctx.moveTo(x, 0);
+            sctx.lineTo(x, height);
+          }
+          for (let y = 0.5; y < height; y += cellSize) {
+            sctx.moveTo(0, y);
+            sctx.lineTo(width, y);
+          }
+          sctx.stroke();
+          sctx.setLineDash([]);
           scheduleGrid();
         };
 
@@ -4413,9 +4413,9 @@
 
         let lastCellKey = '';
         hero.addEventListener('pointermove', (e) => {
-          const rect = hero.getBoundingClientRect();
-          const cx = Math.floor((e.clientX - rect.left) / cellSize);
-          const cy = Math.floor((e.clientY - rect.top) / cellSize);
+          if (window.scrollY > height) return;
+          const cx = Math.floor(e.clientX / cellSize);
+          const cy = Math.floor((e.clientY + window.scrollY) / cellSize);
           const key = `${cx},${cy}`;
           if (key !== lastCellKey) {
             lastCellKey = key;
@@ -4664,18 +4664,18 @@
         setTimeout(() => c.el.classList.add('is-ready'), 220 + idx * 160);
       });
 
-      // Calm local idle wandering when a cursor is not busy drawing (never jumps across screen!)
+      // Calm local idle wandering when a cursor is not busy drawing (low-power cadence)
       cursors.forEach((c, idx) => {
         async function idleLoop() {
-          await wait(1100 + idx * 650);
+          await wait(2400 + idx * 1100);
           while (true) {
             if (heroInView && !c.busy && !document.hidden && window.innerWidth >= 1120) {
               const pt = getLocalWanderPoint(c);
               const d = Math.hypot(pt.x - c.x, pt.y - c.y);
-              const dur = Math.max(950, Math.min(2400, d * 20));
+              const dur = Math.max(950, Math.min(2200, d * 20));
               await animateCursorTo(c, pt.x, pt.y, dur, easeInOutCubic);
             }
-            await wait(1400 + Math.random() * 1600);
+            await wait(4200 + Math.random() * 3200);
           }
         }
         idleLoop();
@@ -4718,28 +4718,31 @@
           <span class="figma-handle figma-handle--bl"></span>
           <span class="figma-handle figma-handle--br"></span>
           <div class="figma-frame-media">
-            <video src="${clip.src}" autoplay muted loop playsinline preload="metadata"></video>
+            <video muted loop playsinline preload="none"></video>
           </div>
           <span class="figma-frame-dim">0 × 0</span>
         `;
         frameLayer.appendChild(fEl);
         const dimSpan = fEl.querySelector('.figma-frame-dim');
         const vid = fEl.querySelector('video');
-        if (vid && heroInView) vid.play().catch(() => {});
 
         // Snap cursor cleanly to rect origin and drag diagonally strictly by progress e (0 -> 1)
+        let lastDimW = -10;
         setCursorPos(actor, rect.x, rect.y);
-        await animateCursorTo(actor, rect.x + rect.w, rect.y + rect.h, 860, easeOutCubic, (_nx, _ny, e) => {
+        await animateCursorTo(actor, rect.x + rect.w, rect.y + rect.h, 820, easeOutCubic, (_nx, _ny, e) => {
           const cw = Math.max(0, Math.round(rect.w * e));
           const ch = Math.max(0, Math.round(rect.h * e));
           fEl.style.width = `${cw}px`;
           fEl.style.height = `${ch}px`;
-          dimSpan.textContent = `${cw} × ${ch}`;
+          if (Math.abs(cw - lastDimW) >= 4 || e >= 1) {
+            lastDimW = cw;
+            dimSpan.textContent = `${cw} × ${ch}`;
+          }
         });
 
-        // Release & reveal crisp full-color video (restart cleanly at 0s so full 6s clip plays)
-        if (vid && heroInView) {
-          vid.currentTime = 0;
+        // Attach & start video decoder ONLY after draw completes (zero wasted decode during drag!)
+        if (vid && heroInView && !document.hidden) {
+          vid.src = clip.src;
           vid.play().catch(() => {});
         }
         fEl.classList.remove('is-drawing');
@@ -4768,10 +4771,10 @@
         occupiedZones.delete(zoneIdx);
       }
 
-      // Overlapping scheduler: 3 cursors roam randomly & neatly across all 4 safe corner zones (max 2 videos at once for smooth FPS)
-      const MAX_ACTIVE_FRAMES = 2;
+      // Low-power scheduler: max 1 active video decoder at a time so laptop GPU stays cool!
+      const MAX_ACTIVE_FRAMES = 1;
       async function runOverlappingScheduler() {
-        await wait(650);
+        await wait(900);
         let lastCursorId = '';
         let lastZoneIdx = -1;
 
@@ -4784,7 +4787,6 @@
               : allFreeZones;
 
             if (freeCursors.length && freeZones.length) {
-              // Pick a random free zone across all 4 corners, and a random free cursor to glide there cleanly
               const zIdx = freeZones[Math.floor(Math.random() * freeZones.length)];
               const actor = freeCursors[Math.floor(Math.random() * freeCursors.length)];
 
@@ -4793,10 +4795,17 @@
               spawnCursorFrame(actor, zIdx);
             }
           }
-          await wait(2400 + Math.random() * 900);
+          await wait(4200 + Math.random() * 1400);
         }
       }
       runOverlappingScheduler();
+
+      // Pause all videos immediately when switching tabs or minimizing Chrome
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          document.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
+        }
+      });
     })();
 
     /* =========================================================================
@@ -5382,6 +5391,7 @@
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
           svcInView = entries[0]?.isIntersecting ?? false;
+          svcStage.classList.toggle('is-inview', svcInView);
           if (svcInView) {
             svcStage.classList.add('is-entered');
             kickSvc();
@@ -5389,7 +5399,7 @@
         }, { rootMargin: '160px 0px' }).observe(svcSec);
       } else {
         svcInView = true;
-        svcStage.classList.add('is-entered');
+        svcStage.classList.add('is-entered', 'is-inview');
       }
 
       function frameSvc() {
@@ -5483,8 +5493,8 @@
       const vh = window.innerHeight || 900;
 
       if (dmBottomBlur) {
-        const atVeryBottom = sy + vh >= cachedDocH - 64;
-        dmBottomBlur.classList.toggle('is-hidden-end', atVeryBottom);
+        const hideBlur = sy < 40 || (sy + vh >= cachedDocH - 64);
+        dmBottomBlur.classList.toggle('is-hidden-end', hideBlur);
       }
 
       // Hide sticky #awards once #work covers the viewport (exact rect inside rAF)
