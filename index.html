@@ -149,6 +149,18 @@
       opacity: 1;
     }
 
+    /* Clean solid bar when over split white/dark section (#services intro) so white fog never smears over dark panel */
+    .site-nav.is-split::before {
+      opacity: 1;
+      height: 76px;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      mask-image: none;
+      -webkit-mask-image: none;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
     /* Seamless dark progressive blur when scrolled over dark sections (My Services / Footer) */
     .site-nav.is-dark {
       color: #ffffff;
@@ -1660,7 +1672,8 @@
       );
     }
 
-    .dm-bottom-blur.is-hidden-end {
+    .dm-bottom-blur.is-hidden-end,
+    .dm-bottom-blur.is-hidden-split {
       opacity: 0;
     }
 
@@ -4183,13 +4196,15 @@
       const vh = window.innerHeight || 900;
       siteNav.classList.toggle('is-scrolled', sy > 18);
 
+      const svcRect = svcStageNavEl ? svcStageNavEl.getBoundingClientRect() : null;
+      const svcE67 = svcStageNavEl ? parseFloat(svcStageNavEl.style.getPropertyValue('--e67') || '0') : 0;
+      const isSplitTop = Boolean(svcRect && window.innerWidth >= 960 && svcRect.top <= 36 && svcRect.bottom >= 36 && svcE67 <= 0.35);
+      const isSplitBottom = Boolean(svcRect && window.innerWidth >= 960 && svcRect.top <= vh - 36 && svcRect.bottom >= vh - 36 && svcE67 <= 0.35);
+
       const isPointOverDark = (py) => {
-        if (svcStageNavEl) {
-          const r = svcStageNavEl.getBoundingClientRect();
-          if (r.top <= py && r.bottom >= py) {
-            if (window.innerWidth < 960) return true;
-            if (parseFloat(svcStageNavEl.style.getPropertyValue('--e67') || '0') > 0.35) return true;
-          }
+        if (svcRect && svcRect.top <= py && svcRect.bottom >= py) {
+          if (window.innerWidth < 960) return true;
+          if (svcE67 > 0.35) return true;
         }
         return darkSections.some(sec => {
           const r = sec.getBoundingClientRect();
@@ -4197,9 +4212,11 @@
         });
       };
 
-      siteNav.classList.toggle('is-dark', isPointOverDark(36));
+      siteNav.classList.toggle('is-split', isSplitTop);
+      siteNav.classList.toggle('is-dark', !isSplitTop && isPointOverDark(36));
       if (bottomBlurNavEl) {
-        bottomBlurNavEl.classList.toggle('is-dark', isPointOverDark(vh - 36));
+        bottomBlurNavEl.classList.toggle('is-hidden-split', isSplitBottom);
+        bottomBlurNavEl.classList.toggle('is-dark', !isSplitBottom && isPointOverDark(vh - 36));
       }
     }
     const scheduleNavGlass = () => { if (!navRaf) navRaf = requestAnimationFrame(updateNavGlass); };
